@@ -41,9 +41,10 @@ tipos: [casa]
 palavras_excluir: [fração, "nua propriedade", "direitos sobre", "direitos de"]
 
 # ---- Quanto: capital TOTAL da operação até R$ 350 mil
+capital_min: 180000            # operação total entre R$ 180 mil e R$ 350 mil
 capital_max: 350000            # lance + comissão + ITBI + assessoria + registro + reforma + carregamento
 preco_max: 290000              # corte grosso; o robô recalcula o lance que cabe nos 350 mil
-preco_min: 0                   # TODO: confirmar capital mínimo com a Dra.
+preco_min: 120000              # corte grosso; o robô confere o total de R$ 180 mil
 desconto_min: 35
 
 roi_min: 30
@@ -53,7 +54,7 @@ meses_revenda: 12
 
 observacoes: |
   - Dossiê sempre endereçado a ROSEMIR E CLAUDINEI (os dois), no modelo de dossiê da Dra.
-  - Capital total da operação: até ~R$ 350 mil. O lance tem que ser bem menor que isso:
+  - Capital total da operação: de R$ 180 mil a ~R$ 350 mil. O lance tem que ser bem menor que isso:
     usar o "lance máx." do relatório, que já desconta todos os custos.
   - Caixa: somente casas.
   - Apartamento: só via leilão judicial/outros (fora da Caixa), e só se NÃO houver dívida

@@ -63,6 +63,7 @@ PADROES_CLIENTE = {
     "exige_fgts": False,
     "exige_financiamento": False,
     "roi_min": 30,
+    "capital_min": None,     # piso do custo TOTAL da operação
     "capital_max": None,     # teto do custo TOTAL da operação (lance + todos os custos)
     "meta_semanal": 3,
     "max_por_dia": 10,
@@ -564,6 +565,9 @@ def main() -> int:
             if c.get("capital_max") and (im["calc"].get("capital") or 0) > c["capital_max"]:
                 im["viavel"] = False
                 im["obs"] = f"custo total {brl(im['calc']['capital'])} passa do capital do cliente"
+            if c.get("capital_min") and (im["calc"].get("capital") or 0) < c["capital_min"]:
+                im["viavel"] = False
+                im["obs"] = f"custo total {brl(im['calc']['capital'])} abaixo do capital mínimo do cliente"
             im["reducao_preco"] = bool(anterior)
             novos.append(im)
         novos.sort(key=lambda x: (not x["viavel"], -(x["calc"]["roi"] or -9)))
