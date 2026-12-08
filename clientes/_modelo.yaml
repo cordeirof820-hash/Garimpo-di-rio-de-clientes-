@@ -1,0 +1,41 @@
+# MODELO — copie este arquivo como clientes/nome-do-cliente.yaml
+# Arquivos que começam com "_" são ignorados pelo robô.
+nome: "Nome do Cliente"
+ativo: true                 # false = pausa o garimpo deste cliente (não apaga o histórico)
+desde: 2026-12-08
+
+# ---- Onde
+ufs: [PR]                   # obrigatório: siglas dos estados
+cidades: [Curitiba, Pinhais, "São José dos Pinhais"]   # vazio = todas da UF
+bairros: []                 # vazio = todos
+bairros_excluir: []
+
+# ---- O quê
+tipos: [apartamento, casa]  # apartamento, casa, terreno, loja, sala, galpão, prédio, imóvel rural...
+modalidades: []             # vazio = todas. Ex.: ["Leilão SFI", "Licitação Aberta", "Venda Online", "Venda Direta Online"]
+area_min: null              # m² (privativa; se não houver, total/terreno)
+area_max: null
+quartos_min: null
+vagas_min: null
+palavras_incluir: []        # só aceita se a descrição tiver alguma dessas
+palavras_excluir: [fração, "nua propriedade", direitos]
+
+# ---- Quanto
+preco_min: 0
+preco_max: 400000
+desconto_min: 30            # % mínimo de desconto sobre a avaliação da Caixa
+exige_fgts: false
+exige_financiamento: false
+
+# ---- Meta e conta
+roi_min: 30                 # regra do escritório: só vai ao cliente ROI > 30%
+meta_semanal: 3             # mínimo de opções viáveis por semana
+max_por_dia: 10
+finalidade: revenda         # revenda | renda | moradia
+meses_revenda: 12
+reforma_m2: 300             # R$/m² de reforma no cenário conservador
+
+email: []                   # e-mails extras que recebem o relatório DESTE cliente (opcional)
+
+observacoes: |
+  Instruções livres do cliente (o robô não lê; servem para a Dra. e para a viabilidade).

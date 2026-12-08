@@ -1,0 +1,23 @@
+# Configuração geral do robô (vale para todos os clientes)
+custos:                       # premissas da PRÉ-TRIAGEM (conservadoras)
+  comissao_leiloeiro: 0.05    # venda direta Caixa = 0 automaticamente
+  itbi: 0.03                  # padrão para cidades fora da lista abaixo
+  itbi_por_cidade:            # ITBI sobre o lance (STJ Tema 1.113)
+    Curitiba: 0.027
+  registro_fixo: 10000        # custas, registro e certidões (POP Etapa 7)
+  assessoria: 0.06            # 6% do lance (POP Etapa 7)
+  corretagem_revenda: 0.06
+  ir_ganho_capital: 0.15
+  desconto_liquidez: 0.10     # avaliação Caixa -> preço realista de venda
+  carregamento_mensal: 0.004  # condomínio + IPTU por mês (% do valor de venda)
+
+email:
+  ativo: false                # mude para true depois de criar a senha de app do Gmail
+  de: "seu-email@gmail.com"
+  para: ["seu-email@gmail.com"]
+  smtp: smtp.gmail.com
+  porta: 465
+  # a senha NÃO fica aqui: vai no segredo GARIMPO_SMTP_SENHA
+
+pausa_entre_requisicoes: 1.5
+dias_uteis_minimos: 5       # leilão mais cedo que isso não entra como viável (POP: prazo de análise)

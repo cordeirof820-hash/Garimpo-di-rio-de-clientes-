@@ -1,0 +1,13 @@
+nome: "Exemplo — Cliente Curitiba (apague ou ajuste)"
+ativo: true
+desde: 2026-12-08
+ufs: [PR]
+cidades: [Curitiba, Pinhais, "São José dos Pinhais", Colombo]
+tipos: [apartamento, casa]
+palavras_excluir: [fração, "nua propriedade", direitos]
+preco_max: 350000
+desconto_min: 30
+roi_min: 30
+meta_semanal: 3
+observacoes: |
+  Cliente de revenda (flip), não aceita imóvel ocupado, paga à vista.
