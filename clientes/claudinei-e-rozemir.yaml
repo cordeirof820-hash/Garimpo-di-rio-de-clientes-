@@ -1,4 +1,4 @@
-nome: "Rosemir e Claudinei"      # sempre os dois no dossiê e nas comunicações
+nome: "Claudinei e Rozemir"      # sempre os dois no dossiê (grafia do relatório de 06/11/2026)
 ativo: true
 desde: 2026-12-08
 
@@ -51,10 +51,12 @@ aceita_ocupado: true           # robô soma R$ 10 mil de desocupação e +6 mese
 roi_min: 30
 meta_semanal: 3
 finalidade: revenda            # TODO: confirmar
-meses_revenda: 12
+meses_revenda: 12              # Caixa; leilão judicial costuma ser 18-24 meses
+reforma_fixa: 20000            # como no relatório de 06/11/2026
+carregamento_mensal_fixo: 800  # IPTU + manutenção por mês
 
 observacoes: |
-  - Dossiê sempre endereçado a ROSEMIR E CLAUDINEI (os dois), no modelo de dossiê da Dra.
+  - Dossiê sempre endereçado a CLAUDINEI E ROZEMIR (os dois), no modelo de dossiê da Dra.
   - Capital total da operação: de R$ 180 mil a ~R$ 350 mil. O lance tem que ser bem menor que isso:
     usar o "lance máx." do relatório, que já desconta todos os custos.
   - Aceitam imóvel OCUPADO. No dossiê: certidão/condição de ocupação, ação de imissão na posse

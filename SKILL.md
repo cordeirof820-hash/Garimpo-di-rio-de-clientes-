@@ -73,7 +73,18 @@ Ao pedido "o que saiu hoje para fulano?":
 - Deixar claro que é **pré-triagem automática**: ROI calculado sobre a avaliação da Caixa com 10% de
   desconto de liquidez e custos padrão do `config.yaml`. Não é viabilidade.
 
-## 5. Da pré-triagem para a viabilidade
+## 5. Da pré-triagem para a viabilidade (dossiê)
+
+Dois modelos de dossiê, conforme a modalidade (ver pasta `modelos/`):
+- **Caixa / extrajudicial** → `modelos/dossie-caixa.md` (modelo "Viabilidade Araucária").
+  O robô já gera sozinho, para cada imóvel viável, um **rascunho em PDF com o timbrado**
+  em `relatorios/<data>/dossies/<cliente>/`: foto, endereço, leilão, dados do anúncio
+  (matrícula, inscrição, FGTS, regras de condomínio e tributos). Ficam em vermelho "A APURAR":
+  antigo proprietário, processos (TJPR + eproc), IPTU/lixo e comparáveis.
+- **Leilão judicial** → `modelos/dossie-judicial.md` (relatório de 06/11/2026), feito com a
+  skill `advogado-leilao-judicial` a partir da íntegra do processo.
+
+### Passagem para a skill de viabilidade
 
 Para cada imóvel que a Dra. escolher, chamar a skill **`viabilidade-leilao-cliente`** (planilha + PDF)
 levando: link, nº do imóvel, dados do CSV e as `observacoes` do cliente. A análise de edital,

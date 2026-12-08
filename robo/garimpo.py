@@ -73,6 +73,9 @@ PADROES_CLIENTE = {
     "finalidade": "revenda",
     "meses_revenda": 12,
     "reforma_m2": 300,
+    "reforma_fixa": None,             # R$ fixo de reforma (substitui o R$/m²)
+    "carregamento_mensal_fixo": None, # R$/mês de IPTU + manutenção (substitui o %)
+    "pre_dossie": True,               # gera rascunho de dossiê dos viáveis
     "email": [],
 }
 
@@ -228,24 +231,48 @@ def extrair_descricao(desc: str) -> dict:
 
 
 def detalhe_caixa(imovel: dict) -> dict:
-    """Melhor esforço: lê a página do imóvel (data do leilão, FGTS, financiamento)."""
+    """Melhor esforço: lê a página do imóvel na Caixa."""
     try:
         bruto = baixar(imovel["link"], tentativas=2).decode("latin-1", errors="replace")
     except Exception as e:  # noqa: BLE001
         return {"detalhe_erro": str(e)[:120]}
-    t = norm(re.sub(r"<[^>]+>", " ", html.unescape(bruto)))
-    datas = re.findall(r"data do (?:1|2|primeiro|segundo)?\S*\s*leilao\s*-?\s*(\d{2}/\d{2}/\d{4})", t)
+    return ler_detalhe(bruto)
+
+
+def ler_detalhe(bruto: str) -> dict:
+    """Extrai os campos do card da Caixa (modelo do dossiê Araucária)."""
+    txt = html.unescape(re.sub(r"<[^>]+>", "\n", bruto))
+    txt = "\n".join(l.strip() for l in txt.splitlines() if l.strip())
+    t = norm(txt)
+
+    def campo(rotulo, texto=txt):
+        m = re.search(rotulo + r"\s*[:\-]?\s*([^\n]+)", texto, flags=re.I)
+        return m.group(1).strip() if m else None
+
+    datas = re.findall(r"data do (?:1|2|primeiro|segundo)?\S*\s*leilao\s*-?\s*(\d{2}/\d{2}/\d{4}(?:\s*-\s*\d{2}h\d{2})?)", t)
     if not datas:
         datas = re.findall(r"(\d{2}/\d{2}/\d{4})\s*-?\s*\d{2}h", t)
-    info = {
-        "datas_leilao": sorted(set(datas)),
+    datas = [d.split(" ")[0] for d in datas]
+    datas_hora = re.findall(r"(Data do [12]\S* Leil[ãa]o\s*-\s*\d{2}/\d{2}/\d{4}\s*-\s*\d{2}h\d{2})", txt, flags=re.I)
+    return {
+        "datas_leilao": sorted(set(datas), key=lambda d: d[6:] + d[3:5] + d[:2]),
+        "datas_texto": datas_hora,
+        "leiloeiro": campo(r"Leiloeiro\(a\)") or campo("Leiloeiro"),
+        "edital": campo("Edital"),
+        "matricula": campo(r"Matr[íi]cula\(s\)"),
+        "comarca": campo("Comarca"),
+        "oficio": campo(r"Of[íi]cio"),
+        "inscricao": campo(r"Inscri[çc][ãa]o imobili[áa]ria"),
+        "minimo_1": campo(r"Valor m[íi]nimo de venda 1[ºo°] Leil[ãa]o"),
+        "minimo_2": campo(r"Valor m[íi]nimo de venda 2[ºo°] Leil[ãa]o"),
+        "regra_condominio": campo(r"Condom[íi]nio(?! ?MON)"),
+        "regra_tributos": campo("Tributos"),
         "fgts": None if "fgts" not in t else not re.search(r"nao (?:aceita|permite)[^.]{0,40}fgts", t),
         "financiamento": None if "financiamento" not in t else
                          not re.search(r"(?:nao|sem)[^.]{0,30}financiamento", t),
-        "ocupado": True if "ocupado" in t and "desocupado" not in t else
+        "ocupado": True if re.search(r"\bocupado", t) and "desocupado" not in t else
                    (False if "desocupado" in t else None),
     }
-    return info
 
 
 def proxima_data(datas, hoje):
@@ -324,10 +351,12 @@ def roi_estimado(im: dict, c: dict, custos: dict) -> dict:
     comissao = 0 if venda_direta else custos["comissao_leiloeiro"]
     area = im["area_privativa"] or im["area_total"] or 0
     ocupado = (im.get("detalhe") or {}).get("ocupado") is True
-    reforma = area * c["reforma_m2"] + (c["custo_desocupacao"] if ocupado else 0)
+    reforma = (c["reforma_fixa"] if c.get("reforma_fixa") is not None else area * c["reforma_m2"]) \
+        + (c["custo_desocupacao"] if ocupado else 0)
     venda = aval * (1 - custos["desconto_liquidez"])
     meses = c["meses_revenda"] + (c["meses_extra_ocupado"] if ocupado else 0)
-    carregamento = venda * custos["carregamento_mensal"] * meses
+    carregamento = (c["carregamento_mensal_fixo"] if c.get("carregamento_mensal_fixo") is not None
+                    else venda * custos["carregamento_mensal"]) * meses
 
     itbi = {norm(k): v for k, v in (custos.get("itbi_por_cidade") or {}).items()}.get(
         norm(im["cidade"]), custos["itbi"])
@@ -455,6 +484,9 @@ def gerar_relatorio(hoje: dt.date, resultados: list[dict], falhas: list[str]) ->
         if r.get("aviso"):
             partes.append(f"<p class='alerta'>{html.escape(r['aviso'])}</p>")
         partes.append(tabela_html(r["novos"]))
+        if r.get("dossies"):
+            partes.append("<p>Rascunhos de dossiê (modelo Araucária): " + ", ".join(
+                f"<a href='dossies/{c['slug']}/{d.name}'>{html.escape(d.name)}</a>" for d in r["dossies"]) + "</p>")
         if r["cortes"]:
             resumo = ", ".join(f"{k}: {v}" for k, v in sorted(r["cortes"].items(), key=lambda x: -x[1])[:6])
             partes.append(f"<p><small>Cortados pelos filtros (região do cliente): {html.escape(resumo)}</small></p>")
@@ -615,7 +647,16 @@ def main() -> int:
         if vs < c["meta_semanal"] and hoje.weekday() >= 3:
             aviso = (f"Abaixo da meta ({vs}/{c['meta_semanal']}) na quinta/sexta: "
                      "considerar ampliar cidades, faixa de preço ou tipos deste cliente.")
-        resultados.append({"cliente": c, "novos": novos, "cortes": cortes,
+        dossies = []
+        if c["pre_dossie"]:
+            from dossie import gerar_pre_dossie
+            pasta_d = PASTA_RELATORIOS / hoje.isoformat() / "dossies" / c["slug"]
+            for im in [n for n in novos if n["viavel"]][: c["max_por_dia"]]:
+                try:
+                    dossies.append(gerar_pre_dossie(im, c, pasta_d, baixar_foto=not a.csv_dir))
+                except Exception as e:  # noqa: BLE001
+                    print("Falha no pré-dossiê", im["id"], e)
+        resultados.append({"cliente": c, "novos": novos, "cortes": cortes, "dossies": dossies,
                            "qtd_viaveis_hoje": qtd_v, "viaveis_semana": vs, "aviso": aviso})
         print(f"{c['nome']}: {len(novos)} novos, {qtd_v} viáveis (semana {vs}/{c['meta_semanal']})")
 
