@@ -63,6 +63,7 @@ PADROES_CLIENTE = {
     "exige_fgts": False,
     "exige_financiamento": False,
     "roi_min": 30,
+    "capital_max": None,     # teto do custo TOTAL da operação (lance + todos os custos)
     "meta_semanal": 3,
     "max_por_dia": 10,
     "finalidade": "revenda",
@@ -341,6 +342,10 @@ def roi_estimado(im: dict, c: dict, custos: dict) -> dict:
     for _ in range(40):
         mid = (lo + hi) / 2
         lo, hi = (mid, hi) if conta(mid)[0] >= alvo else (lo, mid)
+    if c.get("capital_max"):
+        # o capital cresce em linha reta com o lance: maior lance que cabe no capital do cliente
+        base, um = conta(0)[1], conta(1)[1] - conta(0)[1]
+        lo = min(lo, max((c["capital_max"] - base) / um, 0))
     return {"roi": roi, "capital": capital, "lucro": lucro,
             "venda_estimada": venda, "lance_max_roi": lo}
 
@@ -556,6 +561,9 @@ def main() -> int:
             im = dict(im)
             im["calc"] = roi_estimado(im, c, cfg["custos"])
             im["viavel"] = im["calc"]["roi"] is not None and im["calc"]["roi"] >= c["roi_min"] / 100
+            if c.get("capital_max") and (im["calc"].get("capital") or 0) > c["capital_max"]:
+                im["viavel"] = False
+                im["obs"] = f"custo total {brl(im['calc']['capital'])} passa do capital do cliente"
             im["reducao_preco"] = bool(anterior)
             novos.append(im)
         novos.sort(key=lambda x: (not x["viavel"], -(x["calc"]["roi"] or -9)))

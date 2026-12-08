@@ -1,0 +1,65 @@
+nome: "Rosemir e Claudinei"      # sempre os dois no dossiê e nas comunicações
+ativo: true
+desde: 2026-12-08
+
+# ---- Onde: Curitiba + Região Metropolitana (29 municípios) + Ponta Grossa
+ufs: [PR]
+cidades:
+  - Curitiba
+  - Adrianópolis
+  - Agudos do Sul
+  - Almirante Tamandaré
+  - Araucária
+  - Balsa Nova
+  - Bocaiúva do Sul
+  - Campina Grande do Sul
+  - Campo do Tenente
+  - Campo Largo
+  - Campo Magro
+  - Cerro Azul
+  - Colombo
+  - Contenda
+  - Doutor Ulysses
+  - Fazenda Rio Grande
+  - Itaperuçu
+  - Lapa
+  - Mandirituba
+  - Piên
+  - Pinhais
+  - Piraquara
+  - Quatro Barras
+  - Quitandinha
+  - Rio Branco do Sul
+  - Rio Negro
+  - São José dos Pinhais
+  - Tijucas do Sul
+  - Tunas do Paraná
+  - Ponta Grossa
+
+# ---- O quê: na Caixa, só CASAS (o robô garimpa a Caixa)
+tipos: [casa]
+palavras_excluir: [fração, "nua propriedade", "direitos sobre", "direitos de"]
+
+# ---- Quanto: capital TOTAL da operação até R$ 350 mil
+capital_max: 350000            # lance + comissão + ITBI + assessoria + registro + reforma + carregamento
+preco_max: 290000              # corte grosso; o robô recalcula o lance que cabe nos 350 mil
+preco_min: 0                   # TODO: confirmar capital mínimo com a Dra.
+desconto_min: 35
+
+roi_min: 30
+meta_semanal: 3
+finalidade: revenda            # TODO: confirmar
+meses_revenda: 12
+
+observacoes: |
+  - Dossiê sempre endereçado a ROSEMIR E CLAUDINEI (os dois), no modelo de dossiê da Dra.
+  - Capital total da operação: até ~R$ 350 mil. O lance tem que ser bem menor que isso:
+    usar o "lance máx." do relatório, que já desconta todos os custos.
+  - Caixa: somente casas.
+  - Apartamento: só via leilão judicial/outros (fora da Caixa), e só se NÃO houver dívida
+    alta de condomínio -> conferir na Justiça Estadual (TJPR) ação de cobrança/execução do
+    condomínio e o último cálculo com data-base (POP Etapa 4).
+  - Imóvel da Caixa: SEMPRE buscar no eproc da Justiça Federal (TRF4/JFPR) ações dos
+    ex-proprietários da matrícula (o casal, os dois, nome e CPF) contra a Caixa:
+    anulação do leilão/consolidação, revisão de contrato, consignação, usucapião.
+    Analisar o processo inteiro (POP Etapas 5 e 6). Sem isso, o imóvel não vai para o dossiê.
