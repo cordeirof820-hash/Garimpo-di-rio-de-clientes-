@@ -63,6 +63,9 @@ PADROES_CLIENTE = {
     "exige_fgts": False,
     "exige_financiamento": False,
     "roi_min": 30,
+    "aceita_ocupado": False,
+    "custo_desocupacao": 10000,   # honorários + custas da imissão na posse (estimativa)
+    "meses_extra_ocupado": 6,     # prazo extra até ter o imóvel livre
     "capital_min": None,     # piso do custo TOTAL da operação
     "capital_max": None,     # teto do custo TOTAL da operação (lance + todos os custos)
     "meta_semanal": 3,
@@ -320,9 +323,10 @@ def roi_estimado(im: dict, c: dict, custos: dict) -> dict:
     venda_direta = "direta" in norm(im["modalidade"])
     comissao = 0 if venda_direta else custos["comissao_leiloeiro"]
     area = im["area_privativa"] or im["area_total"] or 0
-    reforma = area * c["reforma_m2"]
+    ocupado = (im.get("detalhe") or {}).get("ocupado") is True
+    reforma = area * c["reforma_m2"] + (c["custo_desocupacao"] if ocupado else 0)
     venda = aval * (1 - custos["desconto_liquidez"])
-    meses = c["meses_revenda"]
+    meses = c["meses_revenda"] + (c["meses_extra_ocupado"] if ocupado else 0)
     carregamento = venda * custos["carregamento_mensal"] * meses
 
     itbi = {norm(k): v for k, v in (custos.get("itbi_por_cidade") or {}).items()}.get(
@@ -583,6 +587,15 @@ def main() -> int:
         # exigências que só aparecem no detalhe
         for im in novos:
             det = im.get("detalhe") or {}
+            if det.get("ocupado") is True:
+                # refaz a conta com desocupação e prazo extra
+                im["calc"] = roi_estimado(im, c, cfg["custos"])
+                im["viavel"] = im["calc"]["roi"] is not None and im["calc"]["roi"] >= c["roi_min"] / 100
+                if not c["aceita_ocupado"]:
+                    im["viavel"], im["obs"] = False, "ocupado (cliente não aceita)"
+                elif c.get("capital_max") and (im["calc"].get("capital") or 0) > c["capital_max"]:
+                    im["viavel"] = False
+                    im["obs"] = "ocupado: com desocupação passa do capital do cliente"
             prox = proxima_data(det.get("datas_leilao"), hoje)
             if det.get("datas_leilao") and prox is None:
                 im["viavel"], im["obs"] = False, "datas de leilão já passaram"

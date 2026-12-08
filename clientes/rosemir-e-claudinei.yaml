@@ -47,6 +47,7 @@ preco_max: 290000              # corte grosso; o robô recalcula o lance que cab
 preco_min: 120000              # corte grosso; o robô confere o total de R$ 180 mil
 desconto_min: 35
 
+aceita_ocupado: true           # robô soma R$ 10 mil de desocupação e +6 meses quando o anúncio diz "ocupado"
 roi_min: 30
 meta_semanal: 3
 finalidade: revenda            # TODO: confirmar
@@ -56,6 +57,8 @@ observacoes: |
   - Dossiê sempre endereçado a ROSEMIR E CLAUDINEI (os dois), no modelo de dossiê da Dra.
   - Capital total da operação: de R$ 180 mil a ~R$ 350 mil. O lance tem que ser bem menor que isso:
     usar o "lance máx." do relatório, que já desconta todos os custos.
+  - Aceitam imóvel OCUPADO. No dossiê: certidão/condição de ocupação, ação de imissão na posse
+    (art. 30 da Lei 9.514 na Caixa), prazo e custo, e cobrança da taxa de ocupação (art. 37-A).
   - Caixa: somente casas.
   - Apartamento: só via leilão judicial/outros (fora da Caixa), e só se NÃO houver dívida
     alta de condomínio -> conferir na Justiça Estadual (TJPR) ação de cobrança/execução do
