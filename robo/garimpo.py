@@ -38,6 +38,7 @@ PASTA_DADOS = RAIZ / "dados"
 PASTA_RELATORIOS = RAIZ / "relatorios"
 ARQ_CONFIG = RAIZ / "config.yaml"
 ARQ_HISTORICO = PASTA_DADOS / "historico.json"
+ARQ_LEILOEIROS = PASTA_DADOS / "leiloeiros_junta.csv"   # relação oficial da Junta Comercial
 
 URL_LISTA = "https://venda-imoveis.caixa.gov.br/listaweb/Lista_imoveis_{uf}.csv"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -68,7 +69,8 @@ PADROES_CLIENTE = {
     "meses_extra_ocupado": 6,     # prazo extra até ter o imóvel livre
     "capital_min": None,     # piso do custo TOTAL da operação
     "capital_max": None,     # teto do custo TOTAL da operação (lance + todos os custos)
-    "meta_semanal": 3,
+    "meta_semanal": 6,       # viáveis na PRÉ-TRIAGEM por semana (funil: ~1 em 5-6 sobrevive à análise)
+    "meta_participacao": 1,  # imóveis prontos para dar lance por semana (meta final do escritório)
     "max_por_dia": 10,
     "finalidade": "revenda",
     "meses_revenda": 12,
@@ -296,6 +298,31 @@ def dias_uteis(de: dt.date, ate: dt.date) -> int:
     return n
 
 
+def carregar_leiloeiros() -> dict:
+    """Relação da Junta Comercial (JUCEPAR etc.): nome;matricula;junta;situacao;site"""
+    if not ARQ_LEILOEIROS.exists():
+        return {}
+    out = {}
+    with open(ARQ_LEILOEIROS, encoding="utf-8-sig") as f:
+        for row in csv.DictReader(f, delimiter=";"):
+            nome = norm(row.get("nome"))
+            if nome and "cancel" not in norm(row.get("situacao")) and "suspen" not in norm(row.get("situacao")):
+                out[nome] = row
+    return out
+
+
+def leiloeiro_registrado(nome: str | None, lista: dict):
+    """True = está na relação da Junta; False = não está; None = não dá para saber."""
+    if not nome or not lista:
+        return None
+    n = norm(nome)
+    if n in lista:
+        return True
+    # tolera abreviações: todas as palavras do nome da lista presentes no anúncio, ou vice-versa
+    pal = set(n.split())
+    return any(set(k.split()) <= pal or pal <= set(k.split()) for k in lista)
+
+
 # --------------------------------------------------------------- filtragem
 def bate(valor: str, opcoes: list) -> bool:
     if not opcoes:
@@ -446,6 +473,8 @@ def tabela_html(itens: list[dict]) -> str:
             extras.append("FGTS: " + ("sim" if det["fgts"] else "não"))
         if det.get("financiamento") is not None:
             extras.append("Financ.: " + ("sim" if det["financiamento"] else "não"))
+        if det.get("leiloeiro"):
+            extras.append("Leiloeiro: " + html.escape(det["leiloeiro"]) + {True: " (Junta ✔)", False: " (NÃO consta na Junta)"}.get(det.get("leiloeiro_junta"), " (Junta: conferir)"))
         if it.get("obs"):
             extras.append("<b>" + html.escape(it["obs"]) + "</b>")
         if det.get("ocupado") is not None:
@@ -579,6 +608,11 @@ def main() -> int:
             falhas.append(f"{uf}: {e}")
             print("FALHA", uf, e)
 
+    leiloeiros = carregar_leiloeiros()
+    if not leiloeiros:
+        falhas.append("relação de leiloeiros da Junta Comercial ausente (dados/leiloeiros_junta.csv): "
+                      "registro do leiloeiro NÃO foi conferido")
+
     # 2) filtra por cliente
     cache_det, resultados = {}, []
     sem = semana(hoje)
@@ -619,6 +653,11 @@ def main() -> int:
         # exigências que só aparecem no detalhe
         for im in novos:
             det = im.get("detalhe") or {}
+            if det.get("leiloeiro"):
+                reg = leiloeiro_registrado(det["leiloeiro"], leiloeiros)
+                det["leiloeiro_junta"] = reg
+                if reg is False:
+                    im["viavel"], im["obs"] = False, "leiloeiro não consta na relação da Junta Comercial"
             if det.get("ocupado") is True:
                 # refaz a conta com desocupação e prazo extra
                 im["calc"] = roi_estimado(im, c, cfg["custos"])
@@ -645,8 +684,9 @@ def main() -> int:
         vs = hc["viaveis_por_semana"][sem]
         aviso = None
         if vs < c["meta_semanal"] and hoje.weekday() >= 3:
-            aviso = (f"Abaixo da meta ({vs}/{c['meta_semanal']}) na quinta/sexta: "
-                     "considerar ampliar cidades, faixa de preço ou tipos deste cliente.")
+            aviso = (f"Funil abaixo da meta ({vs}/{c['meta_semanal']} viáveis na pré-triagem) na quinta/sexta: "
+                     f"sem isso, a meta de {c['meta_participacao']} imóvel pronto para lance na semana fica em risco. "
+                     "Ampliar cidades, faixa de preço ou tipos deste cliente.")
         dossies = []
         if c["pre_dossie"]:
             from dossie import gerar_pre_dossie

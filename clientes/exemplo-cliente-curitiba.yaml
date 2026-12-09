@@ -8,6 +8,7 @@ palavras_excluir: [fração, "nua propriedade", direitos]
 preco_max: 350000
 desconto_min: 30
 roi_min: 30
-meta_semanal: 3
+meta_semanal: 6
+meta_participacao: 1
 observacoes: |
   Cliente de revenda (flip), não aceita imóvel ocupado, paga à vista.

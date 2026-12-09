@@ -29,7 +29,8 @@ exige_financiamento: false
 
 # ---- Meta e conta
 roi_min: 30                 # regra do escritório: só vai ao cliente ROI > 30%
-meta_semanal: 3             # mínimo de opções viáveis por semana
+meta_semanal: 6             # viáveis na pré-triagem por semana (funil)
+meta_participacao: 1        # imóvel pronto para dar lance por semana
 max_por_dia: 10
 finalidade: revenda         # revenda | renda | moradia
 meses_revenda: 12

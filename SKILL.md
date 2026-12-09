@@ -56,7 +56,20 @@ imóvel rural, outros (o robô compara pelo começo da descrição).
 - Mudou o perfil: editar só o campo que mudou.
 - "Quais clientes estão ativos?": listar os `clientes/*.yaml` com `ativo: true` (ler só `nome` e `ativo`).
 
-## 3. Meta: pelo menos 3 opções viáveis por semana, por cliente
+## 3. Meta: pelo menos 1 imóvel PRONTO PARA LANCE por semana, por cliente
+
+Funil: de cada 5–6 viáveis na pré-triagem, em geral só 1 sobrevive à análise do POP
+(matrícula, processos, débitos). Por isso o robô persegue **6 viáveis por semana por cliente**
+(`meta_semanal`) para garantir **1 participação** (`meta_participacao`). Busca ativa e massiva:
+quanto mais fontes, mais folga no funil.
+
+### Só leiloeiro registrado na Junta Comercial
+Regra do escritório: só entram lotes de **leiloeiro oficial matriculado na Junta Comercial**
+(JUCEPAR no PR). A relação oficial fica em `dados/leiloeiros_junta.csv`
+(colunas: nome;matricula;junta;situacao;site) e deve ser atualizada todo mês. Leiloeiro fora da
+relação = não viável. Sem a relação, o relatório avisa que o registro NÃO foi conferido.
+
+### Meta antiga (referência)
 
 - **Viável** = passou nos filtros do cliente **e** ROI estimado ≥ `roi_min` (padrão 30%, regra do escritório).
 - O robô conta as viáveis por semana (segunda a domingo) e mostra "X de 3" no relatório.

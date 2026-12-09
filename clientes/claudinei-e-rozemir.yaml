@@ -49,7 +49,8 @@ desconto_min: 35
 
 aceita_ocupado: true           # robô soma R$ 10 mil de desocupação e +6 meses quando o anúncio diz "ocupado"
 roi_min: 35                    # mínimo dos clientes (acima da regra de 30% do escritório)
-meta_semanal: 3
+meta_semanal: 6
+meta_participacao: 1
 finalidade: revenda            # confirmado
 pagamento: a vista             # confirmado: à vista (sem financiamento/FGTS)
 meses_revenda: 12              # Caixa; leilão judicial costuma ser 18-24 meses
