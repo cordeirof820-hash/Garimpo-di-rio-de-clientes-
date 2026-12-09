@@ -1,4 +1,4 @@
-nome: "Claudinei e Rozemir"      # sempre os dois no dossiê (grafia do relatório de 06/11/2026)
+nome: "Rozemir e Claudinei"      # grafia confirmada pela Dra.; sempre os dois no dossiê
 ativo: true
 desde: 2026-12-08
 
@@ -58,7 +58,7 @@ reforma_fixa: 20000            # como no relatório de 06/11/2026
 carregamento_mensal_fixo: 800  # IPTU + manutenção por mês
 
 observacoes: |
-  - Dossiê sempre endereçado a CLAUDINEI E ROZEMIR (os dois), no modelo de dossiê da Dra.
+  - Dossiê sempre endereçado a ROZEMIR E CLAUDINEI (os dois), no modelo de dossiê da Dra.
   - Capital total da operação: de R$ 180 mil a ~R$ 350 mil. O lance tem que ser bem menor que isso:
     usar o "lance máx." do relatório, que já desconta todos os custos.
   - Aceitam imóvel OCUPADO. No dossiê: certidão/condição de ocupação, ação de imissão na posse
