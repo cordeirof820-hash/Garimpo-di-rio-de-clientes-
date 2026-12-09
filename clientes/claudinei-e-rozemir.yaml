@@ -48,9 +48,10 @@ preco_min: 120000              # corte grosso; o robô confere o total de R$ 180
 desconto_min: 35
 
 aceita_ocupado: true           # robô soma R$ 10 mil de desocupação e +6 meses quando o anúncio diz "ocupado"
-roi_min: 30
+roi_min: 35                    # mínimo dos clientes (acima da regra de 30% do escritório)
 meta_semanal: 3
-finalidade: revenda            # TODO: confirmar
+finalidade: revenda            # confirmado
+pagamento: a vista             # confirmado: à vista (sem financiamento/FGTS)
 meses_revenda: 12              # Caixa; leilão judicial costuma ser 18-24 meses
 reforma_fixa: 20000            # como no relatório de 06/11/2026
 carregamento_mensal_fixo: 800  # IPTU + manutenção por mês
@@ -61,6 +62,7 @@ observacoes: |
     usar o "lance máx." do relatório, que já desconta todos os custos.
   - Aceitam imóvel OCUPADO. No dossiê: certidão/condição de ocupação, ação de imissão na posse
     (art. 30 da Lei 9.514 na Caixa), prazo e custo, e cobrança da taxa de ocupação (art. 37-A).
+  - Pagamento À VISTA, finalidade REVENDA, ROI mínimo 35%.
   - Caixa: somente casas.
   - Apartamento: só via leilão judicial/outros (fora da Caixa), e só se NÃO houver dívida
     alta de condomínio -> conferir na Justiça Estadual (TJPR) ação de cobrança/execução do
