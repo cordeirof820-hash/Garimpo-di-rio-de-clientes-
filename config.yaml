@@ -28,9 +28,9 @@ junta_exigida: JUCEPAR
 # Fontes do garimpo. "pronta" = o robô já lê; "a_montar" = leitor em construção.
 # Para montar um leitor: rodar o workflow "Coletar amostras" no GitHub e me mandar o resultado.
 fontes:
-  - {nome: Caixa (venda-imoveis), site: "https://venda-imoveis.caixa.gov.br", status: pronta}
-  - {nome: Kronberg Leilões (Helcio Kronberg), site: "https://www.hkleiloes.com.br", status: a_montar}
-  - {nome: Portal Zuk, site: "https://www.portalzuk.com.br", status: a_montar}
-  - {nome: Topo Leilões, site: "https://www.topoleiloes.com.br", status: a_montar}   # confirmar endereço
-  - {nome: Mega Leilões, site: "https://www.megaleiloes.com.br", status: a_montar}
-  - {nome: Superbid (?), site: "https://www.superbid.net", status: a_confirmar}       # "Seu Bebê"? confirmar com a Dra.
+  - {nome: "Caixa (venda-imoveis)", site: "https://venda-imoveis.caixa.gov.br", status: pronta}
+  - {nome: "Kronberg Leilões (Helcio Kronberg)", site: "https://www.hkleiloes.com.br", status: a_montar}
+  - {nome: "Portal Zuk", site: "https://www.portalzuk.com.br", status: a_montar}
+  - {nome: "Topo Leilões", site: "https://www.topoleiloes.com.br", status: a_montar}   # confirmar endereço
+  - {nome: "Mega Leilões", site: "https://www.megaleiloes.com.br", status: a_montar}
+  - {nome: "Superbid (?)", site: "https://www.superbid.net", status: a_confirmar}       # "Seu Bebê"? confirmar com a Dra.
