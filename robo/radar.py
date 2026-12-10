@@ -51,6 +51,7 @@ def Paragraph(texto, *a, **k):  # noqa: N802
 
 MODELOS = g.RAIZ / "modelos"
 PASTA_RADAR = g.PASTA_RELATORIOS / "radar"
+ARQ_DATAS = g.PASTA_DADOS / "datas_caixa.csv"   # nº Caixa;data (preenchido pela equipe ou pelo robô local)
 MAX_ITENS = 8            # radar curto: o diferencial é o filtro, não o volume
 FAIXA_ACOMPANHAR = 0.75  # lance máximo >= 75% do preço: vale acompanhar (preço pode cair)
 
@@ -93,6 +94,25 @@ def valor_mercado(im: dict) -> tuple[float | None, int, str]:
     return valor, n, metodo
 
 
+def carregar_datas() -> dict:
+    """Datas de leilão/licitação da Caixa: o site da Caixa bloqueia a nuvem, então a data vem
+    deste arquivo (equipe abre o link da Caixa e anota, ou o robô roda num computador local)."""
+    if not ARQ_DATAS.exists():
+        return {}
+    out = {}
+    for linha in ARQ_DATAS.read_text(encoding="utf-8-sig").splitlines()[1:]:
+        p = [x.strip() for x in linha.split(";")]
+        if len(p) >= 2 and p[0] and p[1]:
+            out[p[0]] = p[1]
+    return out
+
+
+def texto_data(b: dict, datas: dict) -> str | None:
+    if "direta" in g.norm(b.get("modalidade") or ""):
+        return "Venda direta: Compra imediata, sem data de leilão"
+    return datas.get(b.get("id_caixa") or "") or b.get("data_leilao")
+
+
 def para_robo(im: dict) -> dict:
     """Converte o anúncio coletado no formato que o garimpo.py usa."""
     end = (im.get("endereco") or "").replace("Baixar edital e anexos", "").replace(
@@ -128,12 +148,11 @@ def alertas(im: dict, r: dict, c: dict) -> list[str]:
         a.append("Somente à vista.")
     if not im.get("id_caixa"):
         a.append("Anúncio sem número da Caixa: conferir a origem antes de seguir.")
-    a.append("Data do leilão/licitação: conferir no link da Caixa.")
     return a
 
 
 def classificar(lista: list[dict], c: dict, custos: dict) -> list[dict]:
-    vistos, out = set(), []
+    vistos, out, datas = set(), [], carregar_datas()
     for bruto in lista:
         chave = bruto.get("id_caixa") or bruto["chave"]
         if chave in vistos:
@@ -161,7 +180,7 @@ def classificar(lista: list[dict], c: dict, custos: dict) -> list[dict]:
         if not status:
             continue
         out.append({"bruto": bruto, "im": im, "calc": r, "mercado": mercado, "n_comps": n,
-                    "metodo": metodo, "status": status, "alertas": alertas(bruto, r, c)})
+                    "metodo": metodo, "status": status, "data": texto_data(bruto, datas), "alertas": alertas(bruto, r, c)})
     out.sort(key=lambda x: (x["status"] != "PRÉ-VIÁVEL", -x["calc"]["roi"]))
     return out[:MAX_ITENS]
 
@@ -220,6 +239,7 @@ def cartao(n: int, it: dict, c: dict) -> list:
                                                        f"{'<br/>' + b['descricao'] if b.get('descricao') else ''}", S["c"])],
         [Paragraph("<b>Venda</b>", S["cb"]), Paragraph(f"Caixa · {im['modalidade'] or 'a conferir'}"
                                                       f"{' · nº ' + b['id_caixa'] if b.get('id_caixa') else ''}", S["c"])],
+        [Paragraph("<b>Data</b>", S["cb"]), Paragraph(f"<b>{it['data']}</b>", S["c"])],
         [Paragraph("<b>Preço</b>", S["cb"]), Paragraph(f"<b>{g.brl(im['preco'])}</b>", S["c"])],
         [Paragraph("<b>Mercado (estim.)</b>", S["cb"]),
          Paragraph(f"{g.brl(it['mercado'])} <font color='#6b6b6b'>({it['n_comps']} anúncios; {it['metodo']})</font>", S["c"])],
@@ -300,6 +320,18 @@ def main() -> int:
         if not c.get("ativo", True) or c["slug"].startswith("exemplo"):
             continue
         itens = classificar(lista, c, cfg["custos"])
+        faltam = [it for it in itens if not it["data"]]
+        if faltam:
+            # relatório vai pronto: sem data, o imóvel não entra no PDF; a lista sai para a equipe
+            arq = PASTA_RADAR / f"{hoje}_{c['slug']}_FALTA_DATA.csv"
+            arq.parent.mkdir(parents=True, exist_ok=True)
+            with open(arq, "w", encoding="utf-8-sig") as f:
+                f.write("numero_caixa;data;link_caixa;endereco\n")
+                for it in faltam:
+                    b = it["bruto"]
+                    f.write(f"{b.get('id_caixa') or ''};;{b.get('link_caixa') or b['link']};{it['im']['endereco']}\n")
+            print(f"  {len(faltam)} imóvel(is) sem data -> {arq} (preencher e copiar para {ARQ_DATAS})")
+            itens = [it for it in itens if it["data"]]
         pdf = gerar_pdf(c, itens, hoje, len({x.get("id_caixa") or x["chave"] for x in lista}),
                         PASTA_RADAR / f"{hoje}_{c['slug']}.pdf")
         with open(pdf.with_suffix(".csv"), "w", newline="", encoding="utf-8-sig") as f:
