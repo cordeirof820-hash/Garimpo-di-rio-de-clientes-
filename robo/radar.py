@@ -53,6 +53,7 @@ MODELOS = g.RAIZ / "modelos"
 PASTA_RADAR = g.PASTA_RELATORIOS / "radar"
 ARQ_DATAS = g.PASTA_DADOS / "datas_caixa.csv"   # nº Caixa;data (preenchido pela equipe ou pelo robô local)
 MAX_ITENS = 8            # radar curto: o diferencial é o filtro, não o volume
+MIN_COMPARAVEIS = 6     # mínimo de anúncios do mesmo bairro/metragem para estimar a venda
 ROI_MIN_ESCRITORIO = 30  # regra da Dra.: abaixo de 30% o imóvel nunca aparece (cliente pode exigir mais)
 
 PRETO, CINZA, OURO = HexColor("#222222"), HexColor("#6b6b6b"), HexColor("#a8843c")
@@ -74,9 +75,11 @@ S = {
 def valor_mercado(im: dict) -> tuple[float | None, int, str]:
     """Estimativa CONSERVADORA (margem de gordura): 1º quartil (P25) do R$/m² dos anúncios
     comuns do mesmo bairro, com área parecida (70% a 140%) e quartos parecidos (±1).
-    Teto de segurança: no máximo 2x o preço da Caixa (bairros com casas de alto padrão
-    distorcem a média). Sem base suficiente devolve None (A APURAR), nunca inventa."""
+    Exige no mínimo MIN_COMPARAVEIS anúncios; sem base suficiente devolve None e o imóvel
+    não entra no radar (nunca inventa)."""
     area, q = im.get("area"), im.get("quartos")
+    if area and area < 25 and (q or 0) >= 2:
+        return None, 0, "área do anúncio inconsistente"  # ex.: 20 m² com 4 quartos
     comps = [c for c in im.get("comparaveis", [])
              if c.get("preco") and c["preco"] > 30000 and not c.get("leilao")
              and (not q or not c.get("quartos") or abs(c["quartos"] - q) <= 1)]
@@ -85,16 +88,17 @@ def valor_mercado(im: dict) -> tuple[float | None, int, str]:
         # mesma metragem primeiro (±25%); se houver poucos anúncios, abre para 70%-140%
         for lo, hi, rot in ((0.75, 1.25, "mesma metragem"), (0.7, 1.4, "metragem parecida")):
             par = [c["preco"] / c["area"] for c in comps if c.get("area") and lo * area <= c["area"] <= hi * area]
-            if len(par) >= 4:
+            if len(par) >= MIN_COMPARAVEIS:
                 valor, n = statistics.quantiles(par, n=4)[0] * area, len(par)
                 metodo = f"P25 do R$/m² dos anúncios do bairro, {rot}"
                 break
     if valor is None and q:
         mq = [c["preco"] for c in comps if c.get("quartos") == q]
-        if len(mq) >= 4:
+        if len(mq) >= MIN_COMPARAVEIS:
             valor, n, metodo = statistics.quantiles(mq, n=4)[0], len(mq), f"P25 dos anúncios com {q} quartos"
-    if valor and im.get("preco") and valor > 2 * im["preco"]:
-        valor, metodo = 2 * im["preco"], metodo + "; limitado a 2x o preço (bairro heterogêneo: conferir avaliação da Caixa)"
+    if valor and n < MIN_COMPARAVEIS:
+        # poucos anúncios parecidos: sem base segura, o imóvel não entra no radar
+        return None, n, "comparáveis insuficientes"
     return valor, n, metodo
 
 
@@ -129,13 +133,15 @@ def para_robo(im: dict) -> dict:
         "area_terreno": im.get("area_maior") if im["tipo"] == "Casa" else None,
         "quartos": im.get("quartos"), "vagas": im.get("vagas"), "descricao": im.get("descricao") or "",
         "link": im.get("link_caixa") or im.get("link"), "detalhe": {"ocupado": im.get("ocupado")},
+        # casa em condomínio (ex.: "CASA 04 COND ROMA"): mesma reserva de condomínio do apartamento
+        "em_condominio": bool(re.search(r"\bCOND\b|CONDOMINIO|CONDOMÍNIO|\bCASA \d+", end.upper())),
     }
 
 
 def alertas(im: dict, r: dict, c: dict) -> list[str]:
     a = []
     cond = g.norm(im.get("regra_condominio") or "")
-    if im["tipo"] == "Apartamento":
+    if im["tipo"] == "Apartamento" or para_robo(im)["em_condominio"]:
         if "10%" in cond:
             a.append("Condomínio: comprador paga até 10% da avaliação (reserva incluída na conta). "
                      "Consultar dívida no TJPR: se for menor, a conta melhora; vale acordo com o condomínio.")
@@ -147,7 +153,10 @@ def alertas(im: dict, r: dict, c: dict) -> list[str]:
     if im.get("ocupado") is True:
         a.append("Ocupado: conta já inclui desocupação e +6 meses.")
     elif im.get("ocupado") is None:
-        a.append("Ocupação não informada no anúncio: conferir no edital (conta feita como desocupado).")
+        a.append("Ocupação: O anúncio não informa; a pré-viabilidade considera desocupado.")
+    if im.get("preco") and r.get("venda_estimada") and im["preco"] < 0.35 * r["venda_estimada"] / 0.9:
+        a.append("Preço muito abaixo dos anúncios do bairro: Na pré-análise documental, confirmar o padrão e o "
+                 "estado do imóvel e a localização exata dentro do bairro.")
     if im.get("so_a_vista"):
         a.append("Somente à vista.")
     if not im.get("id_caixa"):
@@ -272,7 +281,7 @@ def gerar_pdf(c: dict, itens: list[dict], hoje: dt.date, total: int, destino: Pa
     nome = c["nome"].upper()
     e = [Paragraph("RADAR SEMANAL DE OPORTUNIDADES", S["tit"]),
          Paragraph(f"{nome} · semana de {hoje:%d/%m/%Y}", S["sub"]), Spacer(1, 10)]
-    criterios = (f"Curitiba, Região Metropolitana e Ponta Grossa · {', '.join(c['tipos']).replace('casa', 'casas').replace('apartamento', 'apartamentos')}"
+    criterios = (f"Curitiba, Região Metropolitana, Ponta Grossa e Litoral · {', '.join(c['tipos']).replace('casa', 'casas').replace('apartamento', 'apartamentos')}"
                  f" · operação de {g.brl(c.get('capital_min'))} a {g.brl(c.get('capital_max'))} · ROI mínimo {c['roi_min']}% · "
                  f"{c.get('pagamento', '')} · {c.get('finalidade', '')}")
     e.append(Paragraph(
@@ -295,7 +304,7 @@ def gerar_pdf(c: dict, itens: list[dict], hoje: dt.date, total: int, destino: Pa
     e.append(Spacer(1, 6))
     e.append(Paragraph(
         "Pré-viabilidade automática, com valores estimados: valor de mercado conservador (1º quartil dos "
-        "anúncios do bairro, limitado a 2x o preço); custos de comissão, assessoria, ITBI, registro, reforma, despesas mensais, desocupação, "
+        "anúncios do bairro, mesma metragem, com no mínimo 6 anúncios); custos de comissão, assessoria, ITBI, registro, reforma, despesas mensais, desocupação, "
         "corretagem e IR; em apartamentos da Caixa, reserva de 10% da avaliação para condomínio. "
         "Não substitui a viabilidade completa nem a análise jurídica, que é feita antes de qualquer lance. "
         "Não há garantia de resultado.", S["nota"]))

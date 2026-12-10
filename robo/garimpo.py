@@ -393,7 +393,7 @@ def roi_estimado(im: dict, c: dict, custos: dict) -> dict:
                     else venda * custos["carregamento_mensal"]) * meses
 
     condominio = 0.0
-    if "apart" in norm(im.get("tipo") or "") and c.get("reserva_condominio_apto"):
+    if ("apart" in norm(im.get("tipo") or "") or im.get("em_condominio")) and c.get("reserva_condominio_apto"):
         condominio = aval * c["reserva_condominio_apto"]
         if im.get("divida_condominio") is not None:   # valor apurado na consulta pública
             condominio = min(im["divida_condominio"], condominio)
