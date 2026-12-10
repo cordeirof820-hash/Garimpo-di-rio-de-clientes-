@@ -1,0 +1,587 @@
+#!/usr/bin/env python3
+"""Gera vídeos de anúncio (MP4) a partir de um roteiro em JSON.
+
+Uso:
+    python render_anuncio.py roteiro.json --saida pasta/ [--formatos 9x16,16x9] [--sem-voz] [--rascunho]
+
+O roteiro (veja exemplos/roteiro-exemplo.json) traz as cenas, a fala de cada uma
+(locução automática via edge-tts, quando houver internet) e a assinatura do escritório.
+
+Saídas por formato: <slug>_<formato>.mp4, capa_<formato>.jpg e <slug>.srt.
+Depende só de Pillow, numpy e ffmpeg. edge-tts é opcional (locução).
+"""
+import argparse
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unicodedata
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+FONTES = os.path.join(AQUI, "..", "assets", "fonts")
+FPS = 30
+
+# Paleta do escritório: só cinza-escuro e dourado (nunca vermelho ou azul).
+PRETO = (26, 26, 26)
+GRAFITE = (38, 38, 40)
+CINZA_CLARO = (200, 200, 200)
+BRANCO = (245, 245, 242)
+DOURADO = (201, 162, 74)
+DOURADO_ESCURO = (138, 104, 36)
+DOURADO_CLARO = (247, 226, 160)
+
+FORMATOS = {
+    # largura, altura, zona segura (topo, base) onde o texto pode ficar
+    "9x16": (1080, 1920, 260, 1480),
+    "16x9": (1920, 1080, 70, 960),
+    "1x1": (1080, 1080, 70, 960),
+    "4x5": (1080, 1350, 90, 1180),
+}
+
+
+# ---------------------------------------------------------------- utilidades
+def fonte(peso, tam):
+    nomes = {"regular": "Poppins-Regular.ttf", "semibold": "Poppins-SemiBold.ttf",
+             "bold": "Poppins-Bold.ttf", "extrabold": "Poppins-ExtraBold.ttf"}
+    caminho = os.path.join(FONTES, nomes[peso])
+    if not os.path.exists(caminho):
+        caminho = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    return ImageFont.truetype(caminho, tam)
+
+
+def slug(txt):
+    txt = unicodedata.normalize("NFKD", txt).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", txt.lower()).strip("-")[:50] or "anuncio"
+
+
+def quebrar(texto, f, largura_max):
+    """Quebra o texto em linhas que caibam em largura_max (respeita \\n manual)."""
+    linhas = []
+    for paragrafo in texto.split("\n"):
+        atual = ""
+        for palavra in paragrafo.split():
+            teste = (atual + " " + palavra).strip()
+            if f.getlength(teste) <= largura_max or not atual:
+                atual = teste
+            else:
+                linhas.append(atual)
+                atual = palavra
+        if atual:
+            linhas.append(atual)
+    return linhas
+
+
+def ease_out(x):
+    x = max(0.0, min(1.0, x))
+    return 1 - (1 - x) ** 3
+
+
+def gradiente_dourado(w, h):
+    """Dourado espelhado: claro -> dourado -> brilho no meio -> dourado escuro."""
+    paradas = [(0.0, DOURADO_CLARO), (0.35, DOURADO), (0.5, (255, 240, 190)),
+               (0.62, DOURADO), (1.0, DOURADO_ESCURO)]
+    ys = np.linspace(0, 1, h)
+    cor = np.zeros((h, 3))
+    for i in range(len(paradas) - 1):
+        a, ca = paradas[i]
+        b, cb = paradas[i + 1]
+        m = (ys >= a) & (ys <= b)
+        t = ((ys[m] - a) / (b - a))[:, None]
+        cor[m] = np.array(ca) * (1 - t) + np.array(cb) * t
+    arr = np.repeat(cor[:, None, :], w, axis=1).astype(np.uint8)
+    return Image.fromarray(arr, "RGB")
+
+
+def caixa_texto(linha, f):
+    """bbox com altura fixa por fonte (acentos e descendentes), para as linhas ficarem alinhadas."""
+    l, _, r, _ = f.getbbox(linha)
+    _, t, _, b = f.getbbox("ÁÉÇÃgjpqy|")
+    return l, t, r, b
+
+
+def texto_dourado(linha, f, pad_x=0, pad_y=0):
+    """Imagem RGBA com o texto em dourado espelhado."""
+    l, t, r, b = caixa_texto(linha, f)
+    w, h = r - l + 2 * pad_x, b - t + 2 * pad_y
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).text((pad_x - l, pad_y - t), linha, font=f, fill=255)
+    img = gradiente_dourado(w, h).convert("RGBA")
+    img.putalpha(mask)
+    return img
+
+
+def texto_simples(linha, f, cor, sombra=True):
+    l, t, r, b = caixa_texto(linha, f)
+    w, h = r - l + 8, b - t + 8
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    if sombra:
+        d.text((4 - l, 6 - t), linha, font=f, fill=(0, 0, 0, 150))
+    d.text((2 - l, 2 - t), linha, font=f, fill=cor + (255,))
+    return img
+
+
+def texto_misto(linha, f, destaque=""):
+    """Linha em branco com as palavras do destaque em dourado espelhado (funciona mesmo
+    quando o destaque foi quebrado em duas linhas)."""
+    alvo = {re.sub(r"\W", "", w.lower()) for w in destaque.split()}
+    base = texto_simples(linha, f, BRANCO)
+    if not alvo:
+        return base
+    l, t, r, b = caixa_texto(linha, f)
+    img = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    x = 2 - l
+    for n, palavra in enumerate(linha.split(" ")):
+        pedaco = palavra + (" " if n < len(linha.split(" ")) - 1 else "")
+        if re.sub(r"\W", "", palavra.lower()) in alvo:
+            ouro = texto_dourado(palavra, f)
+            pl = caixa_texto(palavra, f)[0]
+            img.alpha_composite(ouro, (max(0, int(x + pl)), 2))
+        else:
+            ImageDraw.Draw(img).text((x + 2, 6 - t), palavra, font=f, fill=(0, 0, 0, 150))
+            ImageDraw.Draw(img).text((x, 2 - t), palavra, font=f, fill=BRANCO + (255,))
+        x += f.getlength(pedaco)
+    return img
+
+
+def caixa_headline(linha, f, borda_dourada=False):
+    """Linha de headline: caixa preta (#1A1A1A) com letra dourada espelhada."""
+    txt = texto_dourado(linha, f)
+    px, py = int(f.size * 0.45), int(f.size * 0.32)
+    w, h = txt.width + 2 * px, txt.height + 2 * py
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=int(f.size * 0.18), fill=PRETO + (240,),
+                        outline=(DOURADO + (255,)) if borda_dourada else None, width=3)
+    img.alpha_composite(txt, (px, py))
+    return img
+
+
+# ---------------------------------------------------------------- elementos
+class Elemento:
+    """Imagem RGBA posicionada que entra com animação num instante da cena."""
+
+    def __init__(self, img, x, y, entra=0.0, anim="sobe", dur=0.45):
+        self.img, self.x, self.y = img, int(x), int(y)
+        self.entra, self.anim, self.dur = entra, anim, dur
+
+    def desenhar(self, canvas, t):
+        p = (t - self.entra) / self.dur
+        if p <= 0:
+            return
+        k = ease_out(p)
+        img, x, y = self.img, self.x, self.y
+        if self.anim == "sobe":
+            y += int((1 - k) * 50)
+        elif self.anim == "zoom" and k < 1:
+            s = 0.75 + 0.25 * k
+            nw, nh = max(1, int(img.width * s)), max(1, int(img.height * s))
+            x += (img.width - nw) // 2
+            y += (img.height - nh) // 2
+            img = img.resize((nw, nh), Image.LANCZOS)
+        elif self.anim == "esquerda":
+            x -= int((1 - k) * 80)
+        if k < 1:
+            img = img.copy()
+            img.putalpha(img.getchannel("A").point(lambda v: int(v * k)))
+        canvas.alpha_composite(img, (x, y))
+
+
+def empilhar(imgs, W, y_centro, espaco, entra0=0.0, passo=0.35, anim="sobe", alinhar="centro", x0=None):
+    altura = sum(i.height for i in imgs) + espaco * (len(imgs) - 1)
+    y = int(y_centro - altura / 2)
+    els = []
+    for n, img in enumerate(imgs):
+        x = (W - img.width) // 2 if alinhar == "centro" else x0
+        els.append(Elemento(img, x, y, entra0 + n * passo, anim))
+        y += img.height + espaco
+    return els, altura
+
+
+# ---------------------------------------------------------------- cenas
+def fundo_base(W, H):
+    """Grafite com vinheta suave e leve brilho dourado no alto."""
+    yy, xx = np.mgrid[0:H, 0:W]
+    cx, cy = W / 2, H * 0.38
+    dist = np.sqrt(((xx - cx) / W) ** 2 + ((yy - cy) / H) ** 2)
+    v = np.clip(1 - dist * 1.3, 0, 1)[..., None]
+    base = np.array(PRETO) * (1 - v) + np.array(GRAFITE) * v
+    brilho = np.clip(1 - dist * 3.2, 0, 1)[..., None] * 0.10
+    base = base * (1 - brilho) + np.array(DOURADO) * brilho
+    return Image.fromarray(base.astype(np.uint8), "RGB")
+
+
+def preparar_imagem(caminho, W, H):
+    img = Image.open(caminho).convert("RGB")
+    esc = max(W * 1.12 / img.width, H * 1.12 / img.height)
+    img = img.resize((int(img.width * esc), int(img.height * esc)), Image.LANCZOS)
+    # escurece e dessatura um pouco para o texto ler bem (paleta sóbria)
+    cinza = img.convert("L").convert("RGB")
+    img = Image.blend(img, cinza, 0.35)
+    escuro = Image.new("RGB", img.size, PRETO)
+    return Image.blend(img, escuro, 0.62)
+
+
+def fundo_quadro(cena_fundo, W, H, t, dur):
+    if cena_fundo is None:
+        return None
+    img = cena_fundo
+    # Ken Burns: zoom lento de 1.00 a 1.08
+    z = 1 + 0.08 * (t / max(dur, 0.1))
+    s = min(img.width / W, img.height / H) / z
+    cw, ch = int(W * s), int(H * s)
+    x0, y0 = (img.width - cw) // 2, (img.height - ch) // 2
+    return img.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.BILINEAR)
+
+
+def montar_cena(cena, fmt, marca):
+    W, H, topo, base = FORMATOS[fmt]
+    vertical = H > W
+    larg = W * (0.84 if vertical else 0.70)
+    meio = (topo + base) / 2
+    tipo = cena.get("tipo", "texto")
+    u = W / 1080 if vertical else H / 1080  # unidade de escala
+    els = []
+
+    if tipo == "gancho":
+        f = fonte("bold", int((74 if vertical else 76) * u))
+        linhas = quebrar(cena["texto"].upper(), f, larg - 2 * f.size * 0.45)
+        imgs = [caixa_headline(l, f) for l in linhas]
+        e, _ = empilhar(imgs, W, meio - 40 * u, int(14 * u), 0.05, 0.30, "zoom")
+        els += e
+
+    elif tipo == "texto":
+        f = fonte("bold", int(64 * u))
+        linhas = quebrar(cena["texto"], f, larg)
+        imgs = [texto_misto(l, f, cena.get("destaque", "")) for l in linhas]
+        e, alt = empilhar(imgs, W, meio, int(10 * u), 0.15, 0.22, "sobe")
+        if cena.get("titulo"):
+            ft = fonte("semibold", int(40 * u))
+            tit = texto_simples(cena["titulo"].upper(), ft, DOURADO, sombra=False)
+            els.append(Elemento(tit, (W - tit.width) // 2, meio - alt / 2 - tit.height - 40 * u, 0.0, "sobe"))
+        els += e
+
+    elif tipo == "lista":
+        if cena.get("titulo"):
+            ft = fonte("bold", int(54 * u))
+            linhas_t = quebrar(cena["titulo"].upper(), ft, larg)
+            for n, l in enumerate(linhas_t):
+                tit = texto_dourado(l, ft, 4, 4)
+                els.append(Elemento(tit, (W - tit.width) // 2, topo + 60 * u + n * 70 * u, 0.0, "sobe"))
+        fn = fonte("extrabold", int(66 * u))
+        fi = fonte("semibold", int(48 * u))
+        itens = cena["itens"]
+        linhas_por_item = [quebrar(i, fi, larg - 130 * u) for i in itens]
+        alt_item = [len(ls) * fi.size * 1.25 for ls in linhas_por_item]
+        total = sum(alt_item) + 50 * u * (len(itens) - 1)
+        y = meio + 50 * u - total / 2
+        x0 = (W - larg) / 2
+        passo = cena.get("intervalo", max(0.6, (cena.get("_dur", 6) - 1.0) / max(1, len(itens))))
+        for n, (item, ls) in enumerate(zip(itens, linhas_por_item)):
+            ent = 0.4 + n * passo
+            num = texto_dourado(f"{n + 1}º", fn, 2, 2)
+            els.append(Elemento(num, x0, y - 6 * u, ent, "esquerda"))
+            yy = y
+            for l in ls:
+                im = texto_simples(l, fi, BRANCO)
+                els.append(Elemento(im, x0 + 130 * u, yy, ent + 0.08, "esquerda"))
+                yy += fi.size * 1.25
+            y += alt_item[n] + 50 * u
+
+    elif tipo == "numero":
+        fn = fonte("extrabold", int((230 if vertical else 210) * u))
+        num = texto_dourado(cena["destaque"], fn, 6, 6)
+        f = fonte("semibold", int(54 * u))
+        linhas = [texto_simples(l, f, BRANCO) for l in quebrar(cena.get("texto", ""), f, larg)]
+        alt = num.height + 40 * u + sum(i.height + 8 * u for i in linhas)
+        y = meio - alt / 2
+        els.append(Elemento(num, (W - num.width) // 2, y, 0.05, "zoom", 0.55))
+        y += num.height + 40 * u
+        for n, im in enumerate(linhas):
+            els.append(Elemento(im, (W - im.width) // 2, y, 0.5 + n * 0.18, "sobe"))
+            y += im.height + 8 * u
+
+    elif tipo == "cta":
+        fnome = fonte("bold", int(62 * u))
+        farea = fonte("regular", int(36 * u))
+        foab = fonte("regular", int(30 * u))
+        fcta = fonte("bold", int(46 * u))
+        blocos = []
+        if cena.get("texto"):
+            fch = fonte("bold", int(58 * u))
+            for l in quebrar(cena["texto"], fch, larg):
+                blocos.append((texto_simples(l, fch, BRANCO), 0.0))
+            blocos.append((Image.new("RGBA", (1, int(40 * u))), 0.0))
+        blocos.append((texto_dourado(marca["nome"].upper(), fnome, 4, 4), 0.35))
+        if marca.get("area"):
+            blocos.append((texto_simples(marca["area"], farea, CINZA_CLARO), 0.5))
+        if marca.get("oab"):
+            blocos.append((texto_simples(marca["oab"], foab, CINZA_CLARO, sombra=False), 0.6))
+        blocos.append((Image.new("RGBA", (1, int(50 * u))), 0.6))
+        botao = caixa_headline(cena.get("botao", "AGENDE A ANÁLISE DO SEU CASO").upper(), fcta, True)
+        blocos.append((botao, 0.9))
+        if marca.get("contato"):
+            blocos.append((Image.new("RGBA", (1, int(24 * u))), 0.9))
+            blocos.append((texto_simples(marca["contato"], farea, BRANCO), 1.1))
+        alt = sum(b[0].height + 10 * u for b in blocos)
+        y = meio - alt / 2
+        for img, ent in blocos:
+            els.append(Elemento(img, (W - img.width) // 2, y, ent, "zoom" if img is botao else "sobe"))
+            y += img.height + 10 * u
+    else:
+        raise ValueError(f"tipo de cena desconhecido: {tipo}")
+    return els
+
+
+def legenda_img(texto, fmt):
+    W, H, topo, base = FORMATOS[fmt]
+    vertical = H > W
+    u = W / 1080 if vertical else H / 1080
+    f = fonte("semibold", int(40 * u))
+    linhas = quebrar(texto, f, W * (0.80 if vertical else 0.62))
+    lh = int(f.size * 1.3)
+    w = int(max(f.getlength(l) for l in linhas) + 48 * u)
+    h = lh * len(linhas) + int(28 * u)
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=int(16 * u), fill=(0, 0, 0, 165))
+    for n, l in enumerate(linhas):
+        lw = f.getlength(l)
+        d.text(((w - lw) / 2, 12 * u + n * lh), l, font=f, fill=BRANCO + (255,))
+    y = (base + 40 * u) if vertical else (H - h - 40 * u)
+    return img, (W - w) // 2, int(y)
+
+
+def blocos_legenda(fala, dur, max_palavras=6):
+    """Divide a fala em pedaços curtos, com tempo proporcional ao nº de caracteres."""
+    palavras = fala.split()
+    if not palavras:
+        return []
+    pedacos, atual = [], []
+    for p in palavras:
+        atual.append(p)
+        if len(atual) >= max_palavras or re.search(r"[.!?,:;]$", p) and len(atual) >= 3:
+            pedacos.append(" ".join(atual))
+            atual = []
+    if atual:
+        pedacos.append(" ".join(atual))
+    total = sum(len(p) for p in pedacos)
+    t, out = 0.0, []
+    for p in pedacos:
+        d = dur * len(p) / total
+        out.append((t, t + d, p))
+        t += d
+    return out
+
+
+# ---------------------------------------------------------------- áudio
+def duracao_audio(caminho):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                        "-of", "default=nw=1:nk=1", caminho], capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
+def gerar_voz(texto, voz, velocidade, destino):
+    exe = shutil.which("edge-tts")
+    cmd = [exe] if exe else [sys.executable, "-m", "edge_tts"]
+    cmd += ["--voice", voz, f"--rate={velocidade}", "--text", texto, "--write-media", destino]
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        return r.returncode == 0 and os.path.exists(destino) and os.path.getsize(destino) > 1000
+    except Exception:
+        return False
+
+
+def montar_audio(trechos, total, musica, saida, tmp):
+    """trechos: [(inicio_s, arquivo)]. Gera trilha final normalizada a -14 LUFS."""
+    if not trechos and not musica:
+        return None
+    entradas, filtros, rotulos = [], [], []
+    for n, (ini, arq) in enumerate(trechos):
+        entradas += ["-i", arq]
+        ms = int(ini * 1000)
+        filtros.append(f"[{n}:a]aresample=48000,adelay={ms}|{ms},apad[v{n}]")
+        rotulos.append(f"[v{n}]")
+    if musica:
+        k = len(trechos)
+        entradas += ["-stream_loop", "-1", "-i", musica]
+        vol = "0.12" if trechos else "0.6"
+        filtros.append(f"[{k}:a]aresample=48000,volume={vol},afade=t=out:st={max(0, total - 1.5)}:d=1.5[m]")
+        rotulos.append("[m]")
+    mix = f"{''.join(rotulos)}amix=inputs={len(rotulos)}:normalize=0:duration=longest," \
+          f"atrim=0:{total},loudnorm=I=-14:TP=-1.5:LRA=11[out]"
+    filtros.append(mix)
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", *entradas, "-filter_complex", ";".join(filtros),
+           "-map", "[out]", "-ar", "48000", "-ac", "2", saida]
+    subprocess.run(cmd, check=True)
+    return saida
+
+
+# ---------------------------------------------------------------- render
+def srt_tempo(s):
+    h, s = divmod(s, 3600)
+    m, s = divmod(s, 60)
+    return f"{int(h):02d}:{int(m):02d}:{int(s):02d},{int(round((s % 1) * 1000)):03d}"
+
+
+def renderizar(roteiro, fmt, cenas_info, audio, saida_mp4, capa, rascunho, legendas_on):
+    W, H, topo, base = FORMATOS[fmt]
+    if rascunho:
+        W, H = W // 2, H // 2
+    marca = roteiro["marca"]
+    canvas_base = fundo_base(*FORMATOS[fmt][:2])
+    total = sum(c["_dur"] for c in cenas_info)
+    vertical = FORMATOS[fmt][1] > FORMATOS[fmt][0]
+    u = FORMATOS[fmt][0] / 1080 if vertical else FORMATOS[fmt][1] / 1080
+    # marca d'água discreta no alto
+    fm = fonte("semibold", int(26 * u))
+    selo = texto_dourado(marca.get("selo", marca["nome"]).upper(), fm, 2, 2)
+    selo_y = int((topo - 90 * u) if vertical else 34 * u)
+
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
+    if audio:
+        cmd += ["-i", audio, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k", "-shortest"]
+    cmd += ["-c:v", "libx264", "-preset", "veryfast" if rascunho else "medium", "-crf", "20",
+            "-pix_fmt", "yuv420p", "-movflags", "+faststart", saida_mp4]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+
+    t_global = 0.0
+    capa_salva = False
+    for c in cenas_info:
+        dur = c["_dur"]
+        els = montar_cena(c, fmt, marca)
+        fundo_img = preparar_imagem(c["imagem"], *FORMATOS[fmt][:2]) if c.get("imagem") else None
+        legs = blocos_legenda(c.get("fala", ""), dur) if legendas_on else []
+        leg_cache = {}
+        n_frames = int(round(dur * FPS))
+        for i in range(n_frames):
+            t = i / FPS
+            bg = fundo_quadro(fundo_img, *FORMATOS[fmt][:2], t, dur) or canvas_base
+            frame = bg.convert("RGBA")
+            frame.alpha_composite(selo, ((frame.width - selo.width) // 2, selo_y))
+            for e in els:
+                e.desenhar(frame, t)
+            for (a, b, txt) in legs:
+                if a <= t < b:
+                    if txt not in leg_cache:
+                        leg_cache[txt] = legenda_img(txt, fmt)
+                    li, lx, ly = leg_cache[txt]
+                    frame.alpha_composite(li, (lx, ly))
+            # barra de progresso dourada fina
+            d = ImageDraw.Draw(frame)
+            prog = (t_global + t) / total
+            yb = frame.height - int(10 * u)
+            d.rectangle([0, yb, int(frame.width * prog), frame.height], fill=DOURADO + (255,))
+            if c.get("tipo") == "gancho" and not capa_salva and t >= 1.4:
+                frame.convert("RGB").save(capa, quality=92)
+                capa_salva = True
+            out = frame.convert("RGB")
+            if rascunho:
+                out = out.resize((W, H), Image.BILINEAR)
+            proc.stdin.write(out.tobytes())
+        t_global += dur
+    proc.stdin.close()
+    proc.wait()
+    if proc.returncode != 0:
+        raise RuntimeError("ffmpeg falhou ao gerar o vídeo")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("roteiro")
+    ap.add_argument("--saida", required=True)
+    ap.add_argument("--formatos", help="ex.: 9x16,16x9 (padrão: o que está no roteiro)")
+    ap.add_argument("--sem-voz", action="store_true", help="não gerar locução automática")
+    ap.add_argument("--sem-legenda", action="store_true")
+    ap.add_argument("--rascunho", action="store_true", help="metade da resolução, mais rápido")
+    a = ap.parse_args()
+
+    with open(a.roteiro, encoding="utf-8") as fh:
+        roteiro = json.load(fh)
+    base_dir = os.path.dirname(os.path.abspath(a.roteiro))
+    os.makedirs(a.saida, exist_ok=True)
+    formatos = (a.formatos or ",".join(roteiro.get("formatos", ["9x16"]))).split(",")
+    for f in formatos:
+        if f not in FORMATOS:
+            sys.exit(f"formato inválido: {f} (use {', '.join(FORMATOS)})")
+    nome = slug(roteiro.get("titulo", "anuncio"))
+    tmp = tempfile.mkdtemp(prefix="anuncio_")
+
+    cenas = roteiro["cenas"]
+    for c in cenas:
+        if c.get("imagem") and not os.path.isabs(c["imagem"]):
+            c["imagem"] = os.path.join(base_dir, c["imagem"])
+
+    # 1) Locução: arquivo pronto (voz da própria advogada) > voz automática > sem voz
+    voz_cfg = roteiro.get("voz", {})
+    audio_pronto = voz_cfg.get("arquivo")
+    trechos = []
+    usou_voz = False
+    if audio_pronto:
+        audio_pronto = audio_pronto if os.path.isabs(audio_pronto) else os.path.join(base_dir, audio_pronto)
+        for c in cenas:
+            c["_dur"] = float(c.get("duracao", 4))
+        trechos = [(0.0, audio_pronto)]
+        usou_voz = True
+    else:
+        falhou = False
+        for n, c in enumerate(cenas):
+            dur_min = float(c.get("duracao", 3))
+            c["_dur"] = dur_min
+            if a.sem_voz or falhou or not c.get("fala") or voz_cfg.get("ativa") is False:
+                continue
+            arq = os.path.join(tmp, f"voz{n}.mp3")
+            if gerar_voz(c["fala"], voz_cfg.get("nome", "pt-BR-FranciscaNeural"),
+                         voz_cfg.get("velocidade", "+8%"), arq):
+                c["_voz"] = arq
+                c["_dur"] = max(dur_min, duracao_audio(arq) + 0.35)
+                usou_voz = True
+            else:
+                falhou = True
+                print("AVISO: locução automática indisponível (sem internet ou edge-tts ausente). "
+                      "O vídeo sai sem voz, só com legendas.", file=sys.stderr)
+        t = 0.0
+        for c in cenas:
+            if c.get("_voz"):
+                trechos.append((t + 0.15, c["_voz"]))
+            t += c["_dur"]
+    total = sum(c["_dur"] for c in cenas)
+
+    musica = roteiro.get("musica")
+    if musica and not os.path.isabs(musica):
+        musica = os.path.join(base_dir, musica)
+    audio = montar_audio(trechos, total, musica, os.path.join(tmp, "trilha.m4a"), tmp) \
+        if (trechos or musica) else None
+
+    # 2) Legenda .srt (para subir junto no YouTube/Meta)
+    srt = []
+    t0 = 0.0
+    for c in cenas:
+        for a_, b_, txt in blocos_legenda(c.get("fala", ""), c["_dur"]):
+            srt.append(f"{len(srt) + 1}\n{srt_tempo(t0 + a_)} --> {srt_tempo(t0 + b_)}\n{txt}\n")
+        t0 += c["_dur"]
+    with open(os.path.join(a.saida, f"{nome}.srt"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(srt))
+
+    # 3) Vídeos
+    for fmt in formatos:
+        mp4 = os.path.join(a.saida, f"{nome}_{fmt}.mp4")
+        capa = os.path.join(a.saida, f"capa_{fmt}.jpg")
+        renderizar(roteiro, fmt, cenas, audio, mp4, capa, a.rascunho, not a.sem_legenda)
+        print(f"OK {mp4}  ({total:.1f} s, {'com' if usou_voz else 'sem'} voz)")
+    shutil.rmtree(tmp, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    main()

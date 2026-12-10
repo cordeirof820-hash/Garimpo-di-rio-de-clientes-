@@ -1,0 +1,34 @@
+# Publicidade da advocacia em anúncio de vídeo — checklist
+
+Base: Código de Ética e Disciplina da OAB (arts. 39 a 47) e Provimento 205/2021 do Conselho Federal.
+Resumo prático para criativos pagos. Na dúvida sobre um caso concreto, aponte o risco para a Dra. decidir:
+não afirme que algo é "liberado" sem certeza.
+
+## Pode
+- Anúncio pago e impulsionamento de **conteúdo informativo** nas redes e no Google/YouTube.
+- Informar áreas de atuação, explicar direitos, procedimentos e cuidados ("o que conferir no edital").
+- Chamada sóbria para contato: "Agende a análise do seu caso", "Fale com a equipe", "Saiba mais".
+- Nome da advogada/sociedade, nº da OAB, contato, endereço eletrônico, logomarca discreta.
+- Imagem da própria advogada, do escritório, ilustrações e banco de imagens neutras.
+
+## Não pode (trocar por versão permitida)
+| Evitar | Por quê | Usar no lugar |
+|---|---|---|
+| "Garantimos", "ganhe sua causa", "imóvel garantido", "100% seguro" | promessa de resultado | "decida com mais segurança", "entenda seus direitos" |
+| Preço, honorários, parcelamento, "consulta grátis", desconto | mercantilização / captação | "agende a análise do seu caso" |
+| "Só hoje", "últimas vagas", contagem regressiva | urgência/escassez artificial | prazo real e legal, se houver (ex.: prazo do edital) |
+| "O melhor", "o nº 1", "o mais rápido", comparação com colegas | autoengrandecimento / concorrência desleal | descrever o serviço |
+| Depoimento ou caso de cliente com resultado, valores ganhos | captação + sigilo | conteúdo educativo |
+| Ostentação (carros, dinheiro, luxo) | vedado pelo provimento | cenário sóbrio |
+| Sensacionalismo, medo exagerado ("vai perder tudo!") | tom não sóbrio | dúvida real e informativa |
+| Oferecer serviço junto com outra atividade (corretagem, imobiliária) | atividade não advocatícia | separar |
+| Pagar comissão a não advogado por lead | captação indevida | — |
+
+## Precisão jurídica
+- Números (prazos, alíquotas, percentuais) só se estiverem corretos e vigentes. Preferir "em muitos editais"
+  a um número absoluto quando o valor varia caso a caso.
+- Nada que pareça consultoria individual na tela ("no seu caso você tem direito a...").
+
+## Itens obrigatórios do card final
+- Nome (pessoa ou sociedade) e nº de inscrição na OAB.
+- Linguagem informativa e discreta.
