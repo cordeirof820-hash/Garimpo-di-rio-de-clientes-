@@ -7,7 +7,7 @@ Uso:
 O roteiro (veja exemplos/roteiro-exemplo.json) traz as cenas, a fala de cada uma
 (locução automática via edge-tts, quando houver internet) e a assinatura do escritório.
 
-Saídas por formato: <slug>_<formato>.mp4, capa_<formato>.jpg e <slug>.srt.
+Saídas por formato: <slug>_<formato>.mp4, capa_<slug>_<formato>.jpg e <slug>.srt.
 Depende só de Pillow, numpy e ffmpeg. edge-tts é opcional (locução).
 """
 import argparse
@@ -361,17 +361,15 @@ def legenda_img(texto, fmt):
 
 def blocos_legenda(fala, dur, max_palavras=6):
     """Divide a fala em pedaços curtos, com tempo proporcional ao nº de caracteres."""
-    palavras = fala.split()
-    if not palavras:
+    frases = [f for f in re.split(r"(?<=[.!?])\s+", fala.strip()) if f]
+    if not frases:
         return []
-    pedacos, atual = [], []
-    for p in palavras:
-        atual.append(p)
-        if len(atual) >= max_palavras or re.search(r"[.!?,:;]$", p) and len(atual) >= 3:
-            pedacos.append(" ".join(atual))
-            atual = []
-    if atual:
-        pedacos.append(" ".join(atual))
+    pedacos = []
+    for frase in frases:
+        ws = frase.split()
+        n = math.ceil(len(ws) / max_palavras)  # pedaços equilibrados, sem sobrar palavra solta
+        tam = math.ceil(len(ws) / n)
+        pedacos += [" ".join(ws[i:i + tam]) for i in range(0, len(ws), tam)]
     total = sum(len(p) for p in pedacos)
     t, out = 0.0, []
     for p in pedacos:
@@ -577,7 +575,7 @@ def main():
     # 3) Vídeos
     for fmt in formatos:
         mp4 = os.path.join(a.saida, f"{nome}_{fmt}.mp4")
-        capa = os.path.join(a.saida, f"capa_{fmt}.jpg")
+        capa = os.path.join(a.saida, f"capa_{nome}_{fmt}.jpg")
         renderizar(roteiro, fmt, cenas, audio, mp4, capa, a.rascunho, not a.sem_legenda)
         print(f"OK {mp4}  ({total:.1f} s, {'com' if usou_voz else 'sem'} voz)")
     shutil.rmtree(tmp, ignore_errors=True)

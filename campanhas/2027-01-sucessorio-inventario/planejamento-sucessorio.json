@@ -1,0 +1,22 @@
+{
+  "titulo": "Planejamento sucessorio ITCMD PR",
+  "formatos": ["9x16", "16x9"],
+  "marca": {"nome": "Fernanda Cordeiro", "selo": "Fernanda Cordeiro Advocacia",
+            "area": "Advogada | Planejamento Sucessório e Inventário", "oab": "OAB/PR 00.000",
+            "contato": "Fale com a equipe pelo WhatsApp"},
+  "voz": {"nome": "pt-BR-FranciscaNeural", "velocidade": "+8%"},
+  "cenas": [
+    {"tipo": "gancho", "texto": "Vai deixar imóveis\npara os seus filhos?",
+     "fala": "Vai deixar imóveis para os seus filhos? Fique atento ao imposto sobre herança e doação.", "duracao": 3.5},
+    {"tipo": "numero", "destaque": "ATÉ 8%",
+     "texto": "é o teto do ITCMD. No Paraná, hoje, a alíquota é de 4%.",
+     "fala": "No Paraná, o ITCMD hoje é de quatro por cento. A reforma tributária obriga os estados a adotar alíquotas progressivas, e o teto é de oito por cento.", "duracao": 5},
+    {"tipo": "lista", "titulo": "Planejamento sucessório",
+     "itens": ["Doação com reserva de usufruto", "Organização dos bens em vida", "Prevenção de conflitos na família"],
+     "fala": "Com o planejamento sucessório, você pode doar com reserva de usufruto, organizar os bens em vida e prevenir conflitos na família.", "duracao": 6},
+    {"tipo": "texto", "texto": "Planejar enquanto a regra atual vale pode fazer diferença para a sua família.",
+     "destaque": "regra atual", "fala": "Planejar enquanto a regra atual vale pode fazer diferença para a sua família.", "duracao": 4},
+    {"tipo": "cta", "texto": "Quer planejar a sucessão da sua família?", "botao": "Agende a análise do seu caso",
+     "fala": "Agende a análise do seu caso com a nossa equipe.", "duracao": 4}
+  ]
+}
