@@ -53,7 +53,7 @@ MODELOS = g.RAIZ / "modelos"
 PASTA_RADAR = g.PASTA_RELATORIOS / "radar"
 ARQ_DATAS = g.PASTA_DADOS / "datas_caixa.csv"   # nº Caixa;data (preenchido pela equipe ou pelo robô local)
 MAX_ITENS = 8            # radar curto: o diferencial é o filtro, não o volume
-FAIXA_ACOMPANHAR = 0.75  # lance máximo >= 75% do preço: vale acompanhar (preço pode cair)
+ROI_MIN_ESCRITORIO = 30  # regra da Dra.: abaixo de 30% o imóvel nunca aparece (cliente pode exigir mais)
 
 PRETO, CINZA, OURO = HexColor("#222222"), HexColor("#6b6b6b"), HexColor("#a8843c")
 VERDE, AMARELO, VERMELHO = HexColor("#2e7d32"), HexColor("#b7791f"), HexColor("#b3261e")
@@ -171,17 +171,15 @@ def classificar(lista: list[dict], c: dict, custos: dict) -> list[dict]:
         roi, lmax = r["roi"], r["lance_max_roi"]
         if c.get("capital_max") and r["capital"] > c["capital_max"]:
             status = None
-        elif roi >= c["roi_min"] / 100:
+        elif roi >= max(c["roi_min"], ROI_MIN_ESCRITORIO) / 100:
             status = "PRÉ-VIÁVEL"
-        elif lmax >= FAIXA_ACOMPANHAR * im["preco"]:
-            status = "ACOMPANHAR"
         else:
             status = None
         if not status:
             continue
         out.append({"bruto": bruto, "im": im, "calc": r, "mercado": mercado, "n_comps": n,
                     "metodo": metodo, "status": status, "data": texto_data(bruto, datas), "alertas": alertas(bruto, r, c)})
-    out.sort(key=lambda x: (x["status"] != "PRÉ-VIÁVEL", -x["calc"]["roi"]))
+    out.sort(key=lambda x: -x["calc"]["roi"])
     return out[:MAX_ITENS]
 
 
@@ -283,9 +281,8 @@ def gerar_pdf(c: dict, itens: list[dict], hoje: dt.date, total: int, destino: Pa
         "<b>Como usar:</b> vejam as fotos e a localização e nos digam quais interessam. Para esses, "
         "fazemos a análise documental (edital, matrícula, ocupação, processos e dívidas) e, perto da data, "
         "a viabilidade completa para o lance. "
-        f"<font color='{VERDE.hexval()}'><b>PRÉ-VIÁVEL</b></font> = no preço atual a conta já fecha. "
-        f"<font color='{AMARELO.hexval()}'><b>ACOMPANHAR</b></font> = fecha se o preço cair um pouco "
-        "(2º leilão, venda direta ou proposta).", S["txt"]))
+        f"Todos os imóveis abaixo são <font color='{VERDE.hexval()}'><b>PRÉ-VIÁVEIS</b></font>: no preço "
+        "atual a conta já fecha com o retorno mínimo.", S["txt"]))
     e.append(Spacer(1, 10))
     if not itens:
         e.append(Paragraph("Nesta semana nenhum imóvel chegou perto do retorno mínimo. Seguimos monitorando.", S["txt"]))

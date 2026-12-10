@@ -8,3 +8,5 @@
 4. Timbrado só quando a Dra. disser que é do escritório.
 5. A lista crua (CSV) é ferramenta interna; ao cliente vai o Radar com foto, data do leilão e
    pré-viabilidade.
+6. ROI mínimo do escritório: 30%. Imóvel abaixo disso nunca vai para o cliente (nem como
+   "acompanhar"). Cliente pode exigir mais (Rozemir e Claudinei: 35%).

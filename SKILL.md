@@ -154,7 +154,7 @@ Três degraus, para não gastar viabilidade em leilão que some:
    bairro; `robo/radar.py` gera um PDF por cliente com até 8 imóveis: foto, descrição,
    endereço + mapa, link da Caixa e do anúncio, valor de mercado conservador (P25 do bairro,
    teto de 2x o preço), lance máximo para o ROI do cliente, ROI no preço, capital total e alertas.
-   - PRÉ-VIÁVEL: fecha no preço atual. ACOMPANHAR: lance máximo >= 75% do preço.
+   - Só entra imóvel PRÉ-VIÁVEL: ROI no preço atual >= mínimo do cliente e NUNCA abaixo de 30%.
    - Apartamento da Caixa: reserva de 10% da avaliação para condomínio (regra do edital);
      se o edital diz condomínio integral, alerta para consultar o TJPR.
 2. **Pré-viabilidade de 1 página**: só nos imóveis que o cliente marcar (edital, matrícula,
