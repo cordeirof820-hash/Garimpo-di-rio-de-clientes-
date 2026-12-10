@@ -71,7 +71,9 @@ meses_revenda_por_cidade:      # litoral: revenda mais lenta e sazonal
   Morretes: 18
   Guaraqueçaba: 18
 meses_revenda: 12              # Caixa; leilão judicial costuma ser 18-24 meses
-reforma_fixa: 20000            # como no relatório de 06/11/2026
+reforma_fixa: 20000            # padrão (casa maior / apartamento)
+reforma_casa_simples: 5000     # regra da Dra. (10/12/2026): casa simples = R$ 5 mil de reforma
+area_max_casa_simples: 90      # casa simples: até 90 m² construídos            # como no relatório de 06/11/2026
 carregamento_mensal_fixo: 800  # IPTU + manutenção por mês
 
 observacoes: |

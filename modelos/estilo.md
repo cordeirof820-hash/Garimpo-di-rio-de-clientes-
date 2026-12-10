@@ -16,3 +16,4 @@
    1º quartil (P25) do R$/m² dos anúncios comparáveis × área, e na conta ainda sai 10%
    (desconto de venda rápida). Teto: 2x o preço da Caixa. Na planilha de viabilidade, nunca
    lançar o valor médio de anúncio como valor de venda.
+8. Reforma: casa simples (até 90 m² construídos) = R$ 5 mil. Casa maior ou apartamento: R$ 20 mil (perfil do cliente).

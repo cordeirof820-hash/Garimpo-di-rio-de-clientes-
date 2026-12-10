@@ -381,7 +381,10 @@ def roi_estimado(im: dict, c: dict, custos: dict) -> dict:
     comissao = 0 if venda_direta else custos["comissao_leiloeiro"]
     area = im["area_privativa"] or im["area_total"] or 0
     ocupado = (im.get("detalhe") or {}).get("ocupado") is True
-    reforma = (c["reforma_fixa"] if c.get("reforma_fixa") is not None else area * c["reforma_m2"]) \
+    casa_simples = ("casa" in norm(im.get("tipo") or "") and c.get("reforma_casa_simples") is not None
+                    and area and area <= c.get("area_max_casa_simples", 90))
+    reforma = (c["reforma_casa_simples"] if casa_simples
+               else c["reforma_fixa"] if c.get("reforma_fixa") is not None else area * c["reforma_m2"]) \
         + (c["custo_desocupacao"] if ocupado else 0)
     venda = aval * (1 - custos["desconto_liquidez"])
     meses_cid = {norm(k): v for k, v in (c.get("meses_revenda_por_cidade") or {}).items()}
