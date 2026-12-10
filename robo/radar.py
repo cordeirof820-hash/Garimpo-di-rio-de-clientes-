@@ -121,6 +121,13 @@ def texto_data(b: dict, datas: dict) -> str | None:
     return datas.get(b.get("id_caixa") or "") or b.get("data_leilao")
 
 
+def texto_venda(b: dict) -> str:
+    """Quem vende e como: Caixa (via Chaves na Mão) ou o leiloeiro (Mega, Zuk...)."""
+    if b.get("fonte", "chavesnamao") == "chavesnamao":
+        return f"Caixa · {b.get('modalidade') or 'Leilão'}" + (f" · nº {b['id_caixa']}" if b.get("id_caixa") else "")
+    return f"{b.get('vendedor') or b['fonte']} · {b.get('modalidade') or 'Leilão'}"
+
+
 def para_robo(im: dict) -> dict:
     """Converte o anúncio coletado no formato que o garimpo.py usa."""
     end = (im.get("endereco") or "").replace("Baixar edital e anexos", "").replace(
@@ -134,7 +141,8 @@ def para_robo(im: dict) -> dict:
         "quartos": im.get("quartos"), "vagas": im.get("vagas"), "descricao": im.get("descricao") or "",
         "link": im.get("link_caixa") or im.get("link"), "detalhe": {"ocupado": im.get("ocupado")},
         # casa em condomínio (ex.: "CASA 04 COND ROMA"): mesma reserva de condomínio do apartamento
-        "em_condominio": bool(re.search(r"\bCOND\b|CONDOMINIO|CONDOMÍNIO|\bCASA \d+", end.upper())),
+        "em_condominio": bool(re.search(r"\bCOND\b|CONDOMINIO|CONDOMÍNIO|\bCASA (?:N[º°O]\.? ?)?\d+|RESIDENCIAL|SOBRADO N",
+                                        (end + " " + (im.get("descricao") or "")).upper())),
     }
 
 
@@ -142,7 +150,10 @@ def alertas(im: dict, r: dict, c: dict) -> list[str]:
     a = []
     cond = g.norm(im.get("regra_condominio") or "")
     if im["tipo"] == "Apartamento" or para_robo(im)["em_condominio"]:
-        if "10%" in cond:
+        if im.get("fonte", "chavesnamao") != "chavesnamao":
+            a.append("Condomínio: Conferir no edital quem paga a dívida de condomínio e consultar o TJPR; "
+                     "a conta já reserva 10% da avaliação.")
+        elif "10%" in cond:
             a.append("Condomínio: comprador paga até 10% da avaliação (reserva incluída na conta). "
                      "Consultar dívida no TJPR: se for menor, a conta melhora; vale acordo com o condomínio.")
         else:
@@ -159,7 +170,7 @@ def alertas(im: dict, r: dict, c: dict) -> list[str]:
                  "estado do imóvel e a localização exata dentro do bairro.")
     if im.get("so_a_vista"):
         a.append("Somente à vista.")
-    if not im.get("id_caixa"):
+    if im.get("fonte", "chavesnamao") == "chavesnamao" and not im.get("id_caixa"):
         a.append("Anúncio sem número da Caixa: conferir a origem antes de seguir.")
     return a
 
@@ -248,8 +259,7 @@ def cartao(n: int, it: dict, c: dict) -> list:
                                                          f'{_link(mapa, "ver no mapa")}', S["c"])],
         [Paragraph("<b>Imóvel</b>", S["cb"]), Paragraph(f"{area}{' · ' + qv if qv else ''}"
                                                        f"{'<br/>' + b['descricao'] if b.get('descricao') else ''}", S["c"])],
-        [Paragraph("<b>Venda</b>", S["cb"]), Paragraph(f"Caixa · {im['modalidade'] or 'a conferir'}"
-                                                      f"{' · nº ' + b['id_caixa'] if b.get('id_caixa') else ''}", S["c"])],
+        [Paragraph("<b>Venda</b>", S["cb"]), Paragraph(texto_venda(b), S["c"])],
         [Paragraph("<b>Data</b>", S["cb"]), Paragraph(f"<b>{it['data']}</b>", S["c"])],
         [Paragraph("<b>Preço</b>", S["cb"]), Paragraph(f"<b>{g.brl(im['preco'])}</b>", S["c"])],
         [Paragraph("<b>Mercado (estim.)</b>", S["cb"]),
@@ -261,7 +271,8 @@ def cartao(n: int, it: dict, c: dict) -> list:
                    f"capital total {g.brl(r['capital'])}", S["c"])],
         [Paragraph("<b>Links</b>", S["cb"]),
          Paragraph(" · ".join(x for x in [_link(b["link_caixa"], "página na Caixa") if b.get("link_caixa") else "",
-                                          _link(b["link"], "anúncio com fotos")] if x), S["c"])],
+                                          _link(b["link"], "anúncio com fotos" if b.get("fonte", "chavesnamao") == "chavesnamao"
+                                                else "página do leiloeiro")] if x), S["c"])],
     ]
     t_dados = Table(dados, colWidths=[3.0 * cm, 7.6 * cm])
     t_dados.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -285,7 +296,7 @@ def gerar_pdf(c: dict, itens: list[dict], hoje: dt.date, total: int, destino: Pa
                  f" · operação de {g.brl(c.get('capital_min'))} a {g.brl(c.get('capital_max'))} · ROI mínimo {c['roi_min']}% · "
                  f"{c.get('pagamento', '')} · {c.get('finalidade', '')}")
     e.append(Paragraph(
-        f"Selecionamos para vocês os imóveis em leilão e venda da Caixa que passaram no nosso filtro "
+        f"Selecionamos para vocês os imóveis em leilão (Caixa, bancos e leiloeiros do Paraná) que passaram no nosso filtro "
         f"(<i>{criterios}</i>). Analisamos {total} imóveis nesta semana; abaixo estão os melhores, já com a "
         f"<b>pré-viabilidade</b>: o valor de mercado estimado, o <b>lance máximo</b> que mantém o retorno "
         f"mínimo depois de todos os custos, e os pontos de atenção.", S["txt"]))
