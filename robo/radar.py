@@ -133,12 +133,23 @@ def texto_venda(b: dict) -> str:
     return f"{b.get('vendedor') or b['fonte']} · {b.get('modalidade') or 'Leilão'}"
 
 
+def forma_pagamento(b: dict) -> str | None:
+    """Parcelamento/financiamento: Caixa que não é 'somente à vista' aceita financiamento;
+    leilão judicial aceita proposta parcelada (art. 895 do CPC)."""
+    if b.get("fonte", "chavesnamao") == "chavesnamao":
+        return None if b.get("so_a_vista") else "Financiamento: A Caixa aceita financiamento neste imóvel (conferir no edital)."
+    txt = g.norm(f"{b.get('modalidade') or ''} {b.get('vendedor') or ''} {b.get('titulo') or ''}")
+    if re.search(r"judicial|vara|tribunal|justica|trabalho", txt) and "extrajudicial" not in txt:
+        return "Parcelamento: Leilão judicial aceita proposta parcelada (art. 895 do CPC); conferir as condições no edital."
+    return None
+
+
 def para_robo(im: dict) -> dict:
     """Converte o anúncio coletado no formato que o garimpo.py usa."""
     end = (im.get("endereco") or "").replace("Baixar edital e anexos", "").replace(
         "Baixar matrícula do imóvel", "").strip()
     return {
-        "id": im.get("id_caixa") or im["chave"], "uf": "PR", "cidade": im.get("cidade") or "",
+        "id": im.get("id_caixa") or im["chave"], "uf": im.get("uf") or "PR", "cidade": im.get("cidade") or "",
         "bairro": im.get("bairro") or "", "endereco": end, "tipo": im["tipo"],
         "modalidade": im.get("modalidade") or "", "preco": im.get("preco"), "avaliacao": None,
         "desconto": None, "area_privativa": im.get("area"), "area_total": im.get("area_maior"),
@@ -175,6 +186,8 @@ def alertas(im: dict, r: dict, c: dict) -> list[str]:
                  "estado do imóvel e a localização exata dentro do bairro.")
     if im.get("so_a_vista"):
         a.append("Somente à vista.")
+    if c.get("exige_parcelamento_ou_financiamento") and forma_pagamento(im):
+        a.append(forma_pagamento(im))
     if im.get("fonte", "chavesnamao") == "chavesnamao" and not im.get("id_caixa"):
         a.append("Anúncio sem número da Caixa: conferir a origem antes de seguir.")
     return a
@@ -196,6 +209,8 @@ def classificar(lista: list[dict], c: dict, custos: dict) -> list[dict]:
         corte = g.motivo_corte(im, {**c, "preco_min": 0, "desconto_min": 0})
         if (im["preco"] or 0) < c.get("lance_min", LANCE_MIN_ESCRITORIO):
             continue    # imóvel barato demais para o escritório (6% da arrematação)
+        if c.get("exige_parcelamento_ou_financiamento") and not forma_pagamento(bruto):
+            continue    # cliente só compra parcelado (judicial) ou financiado
         if corte or not mercado:
             continue
         r = g.roi_estimado(im, c, custos)
@@ -299,7 +314,7 @@ def gerar_pdf(c: dict, itens: list[dict], hoje: dt.date, total: int, destino: Pa
     nome = c["nome"].upper()
     e = [Paragraph("RADAR SEMANAL DE OPORTUNIDADES", S["tit"]),
          Paragraph(f"{nome} · semana de {hoje:%d/%m/%Y}", S["sub"]), Spacer(1, 10)]
-    criterios = (f"Curitiba, Região Metropolitana, Ponta Grossa e Litoral · {', '.join(c['tipos']).replace('casa', 'casas').replace('apartamento', 'apartamentos')}"
+    criterios = (f"{c.get('regiao_texto') or ', '.join(c['cidades'][:6])} · {', '.join(c['tipos']).replace('casa', 'casas').replace('apartamento', 'apartamentos')}"
                  f" · operação de {g.brl(c.get('capital_min'))} a {g.brl(c.get('capital_max'))} · ROI mínimo {c['roi_min']}% · "
                  f"{c.get('pagamento', '')} · {c.get('finalidade', '')}")
     e.append(Paragraph(

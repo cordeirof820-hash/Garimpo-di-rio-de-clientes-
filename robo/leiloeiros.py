@@ -51,10 +51,10 @@ def slug(txt: str) -> str:
 
 
 # ------------------------------------------------------------------ Mega Leilões
-def mega(max_paginas: int = 40) -> list[dict]:
+def mega(uf: str = "pr", max_paginas: int = 40) -> list[dict]:
     out, vistos = [], set()
     for pg in range(1, max_paginas + 1):
-        s = baixar(f"https://www.megaleiloes.com.br/imoveis/pr?pagina={pg}")
+        s = baixar(f"https://www.megaleiloes.com.br/imoveis/{uf}?pagina={pg}")
         cards = re.split(r'<div class="col-sm-6 col-md-4 col-lg-3" data-key="', s)[1:]
         novos = [c for c in cards if c.split('"', 1)[0] not in vistos]
         if not novos:          # sem página nova (o site repete a última)
@@ -80,7 +80,7 @@ def mega(max_paginas: int = 40) -> list[dict]:
             inst = re.search(r'card-instance-title"><a[^>]*>([^<]+)</a>', c)
             atual = datas[-1] if datas else None
             out.append({
-                "chave": "mega-" + c.split('"', 1)[0], "fonte": "Mega Leilões", "vendedor": "Mega Leilões",
+                "chave": "mega-" + c.split('"', 1)[0], "uf": uf.upper(), "fonte": "Mega Leilões", "vendedor": "Mega Leilões",
                 "tipo": tipo, "cidade": cidade.title() if cidade.isupper() else cidade,
                 "bairro": partes[1] if len(partes) >= 4 else "", "titulo": titulo, "endereco": "",
                 "modalidade": (inst.group(1).strip() if inst else "Leilão"),
@@ -96,12 +96,12 @@ def mega(max_paginas: int = 40) -> list[dict]:
 
 
 # ------------------------------------------------------------------- Portal Zuk
-def zuk(cidades: list[str]) -> list[dict]:
+def zuk(cidades: list[tuple[str, str]]) -> list[dict]:
     out = []
-    for cid in cidades:
-        s = baixar(f"https://www.portalzuk.com.br/leilao-de-imoveis/c/todos-imoveis/pr/regiao/{slug(cid)}")
+    for uf, cid in cidades:
+        s = baixar(f"https://www.portalzuk.com.br/leilao-de-imoveis/c/todos-imoveis/{uf}/regiao/{slug(cid)}")
         for c in s.split('<div class="card-property card_lotes_div"')[1:]:
-            m = re.search(r'href="(https://www.portalzuk.com.br/imovel/pr/[^"]+)"[^>]*?title="([^"]*)"', c, re.S)
+            m = re.search(r'href="(https://www.portalzuk.com.br/imovel/[a-z]{2}/[^"]+)"[^>]*?title="([^"]*)"', c, re.S)
             tp = re.search(r'card-property-price-lote">([^<]+)<', c)
             if not m or not tp:
                 continue
@@ -118,7 +118,7 @@ def zuk(cidades: list[str]) -> list[dict]:
             vend = re.search(r"- ([^-|]+?) \| Z\d+", m.group(2))
             ps = [g.num_br(v) for _, v, _ in precos] or ([g.num_br(valor.group(1))] if valor else [])
             out.append({
-                "chave": "zuk-" + m.group(1).rsplit("/", 1)[-1], "fonte": "Portal Zuk",
+                "chave": "zuk-" + m.group(1).rsplit("/", 1)[-1], "uf": uf.upper(), "fonte": "Portal Zuk",
                 "vendedor": "Portal Zuk" + (f" ({vend.group(1).strip()})" if vend else ""),
                 "tipo": tipo, "cidade": cid, "bairro": addr.group(1).strip() if addr else "",
                 "titulo": html.unescape(m.group(2)).strip(), "endereco": limpo(addr.group(2)) if addr else "",
@@ -170,17 +170,20 @@ def main() -> int:
     ap.add_argument("--cliente")
     a = ap.parse_args()
     clientes = [c for c in g.carregar_clientes(a.cliente) if c.get("ativo", True) and not c["slug"].startswith("exemplo")]
-    cidades = sorted({x for c in clientes for x in c["cidades"]})
-    alvo = {g.norm(x) for x in cidades}
-    unicos = {i["chave"]: i for i in mega() + zuk(cidades)}
-    itens = [i for i in unicos.values() if g.norm(i["cidade"]) in alvo and i.get("preco")]
+    # (uf, cidade) de cada cliente: a UF vem do campo ufs do cliente (PR, SC...)
+    pares = sorted({((c.get("ufs") or ["PR"])[0].lower(), x) for c in clientes for x in c["cidades"]})
+    cidades = [x for _, x in pares]
+    alvo = {(uf.upper(), g.norm(x)) for uf, x in pares}
+    brutos = [i for uf in sorted({u for u, _ in pares}) for i in mega(uf)] + zuk(pares)
+    unicos = {i["chave"]: i for i in brutos}
+    itens = [i for i in unicos.values() if (i["uf"], g.norm(i["cidade"])) in alvo and i.get("preco")]
     for i in itens:
         if i["fonte"] == "Portal Zuk":
             zuk_detalhe(i)
     # comparáveis: anúncios comuns do mesmo bairro (Chaves na Mão), pelo robô em node
     pedidos = []
     for i in itens:
-        base = f"https://www.chavesnamao.com.br/{'casas' if i['tipo'] == 'Casa' else 'apartamentos'}-a-venda/pr-{slug(i['cidade'])}/"
+        base = f"https://www.chavesnamao.com.br/{'casas' if i['tipo'] == 'Casa' else 'apartamentos'}-a-venda/{i['uf'].lower()}-{slug(i['cidade'])}/"
         if i["bairro"]:       # regra do escritório: comparáveis só do MESMO bairro
             pedidos.append({"chave": i["chave"], "urls": [base + slug(i["bairro"]) + "/"]})
     tmp = Path(a.saida).with_suffix(".pedidos.json")
@@ -190,7 +193,7 @@ def main() -> int:
     subprocess.run(["node", str(Path(__file__).with_name("comparaveis.js")), str(tmp), str(res)], check=False)
     comps = json.loads(res.read_text(encoding="utf-8")) if res.exists() else {}
     for i in itens:
-        marca = f"pr-{slug(i['cidade'])}-{slug(i['bairro'])}-" if i["bairro"] else None
+        marca = f"{i['uf'].lower()}-{slug(i['cidade'])}-{slug(i['bairro'])}-" if i["bairro"] else None
         i["comparaveis"] = [x for x in comps.get(i["chave"], []) if marca and marca in x["link"]]
     tmp.unlink(missing_ok=True)
     res.unlink(missing_ok=True)

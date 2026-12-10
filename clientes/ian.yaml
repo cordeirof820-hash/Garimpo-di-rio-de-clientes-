@@ -1,0 +1,53 @@
+nome: "Ian"
+ativo: true
+desde: 2026-12-10
+# Padrão passado pela Dra. em 10/12/2026 (áudio)
+ufs: [PR]
+regiao_texto: "Curitiba e Região Metropolitana (sem Ponta Grossa)"
+cidades:
+  - Curitiba
+  - Adrianópolis
+  - Agudos do Sul
+  - Almirante Tamandaré
+  - Araucária
+  - Balsa Nova
+  - Bocaiúva do Sul
+  - Campina Grande do Sul
+  - Campo do Tenente
+  - Campo Largo
+  - Campo Magro
+  - Cerro Azul
+  - Colombo
+  - Contenda
+  - Doutor Ulysses
+  - Fazenda Rio Grande
+  - Itaperuçu
+  - Lapa
+  - Mandirituba
+  - Piên
+  - Pinhais
+  - Piraquara
+  - Quatro Barras
+  - Quitandinha
+  - Rio Branco do Sul
+  - Rio Negro
+  - São José dos Pinhais
+  - Tijucas do Sul
+  - Tunas do Paraná
+tipos: [casa, apartamento]
+exige_parcelamento_ou_financiamento: true   # SÓ imóvel parcelado (leilão judicial, art. 895 CPC) ou financiado
+lance_min: 180000              # regra do escritório
+roi_min: 30                    # mínimo do escritório (Ian não informou outro)
+aceita_ocupado: true
+finalidade: revenda
+pagamento: parcelado ou financiado
+meses_revenda: 18              # judicial costuma demorar mais
+reforma_fixa: 20000
+reforma_casa_simples: 5000
+area_max_casa_simples: 90
+carregamento_mensal_fixo: 800
+palavras_excluir: [fração, "nua propriedade", "direitos sobre", "direitos de"]
+observacoes: |
+  - Só imóveis que aceitem PARCELAMENTO (leilão judicial) ou FINANCIAMENTO.
+  - Judicial: são os mais complexos; análise completa do processo antes de qualquer lance.
+  - Imóveis um pouco mais caros. Pode ser apartamento. Curitiba e região. NÃO quer Ponta Grossa.

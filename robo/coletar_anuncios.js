@@ -28,7 +28,7 @@ function lerDetalhe(t, u, foto) {
   const s = t.replace(/\s+/g, ' ');
   const g = (rx) => { const m = s.match(rx); return m ? m : null; };
   const mod = g(/(Leilão|Licitação Aberta|Venda Direta Online|Venda Online)R\$ ?([\d.]+)/);
-  const end = g(/Baixar (?:edital e anexos|matrícula do imóvel)([A-ZÀ-Ú0-9][^]*? - PARANA)/);
+  const end = g(/Baixar (?:edital e anexos|matrícula do imóvel)([A-ZÀ-Ú0-9][^]*? - (?:PARANA|SANTA CATARINA))/);
   const util = g(/(\d+(?:,\d+)?) m² úteis/), tot = g(/(\d+(?:,\d+)?) m² totais/);
   const areas = [util && numBR(util[1]), tot && numBR(tot[1])].filter(Boolean);
   const cond = g(/Condomínio: ([^.]*)\./);
@@ -59,7 +59,7 @@ function lerDetalhe(t, u, foto) {
 
 (async () => {
   const [saida, ...cidades] = process.argv.slice(2);
-  if (!saida || !cidades.length) { console.error('uso: node coletar_anuncios.js saida.json pr-cidade ...'); process.exit(2); }
+  if (!saida || !cidades.length) { console.error('uso: node coletar_anuncios.js saida.json pr-cidade sc-cidade ...'); process.exit(2); }
   const opts = process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {};
   const b = await chromium.launch(opts);
   const p = await b.newPage({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36' });
@@ -112,8 +112,8 @@ function lerDetalhe(t, u, foto) {
       const d = lerDetalhe(t, a.card.link, foto);
       if (!d.preco) d.preco = a.card.preco;
       if (!d.quartos) d.quartos = a.card.quartos;
-      const tit = a.card.titulo.match(/(Casa|Apartamento|Sobrado|Terreno|Cobertura)[^—|]*? no ([^,]+), ([^-]+) - PR/);
-      out.push({ chave: k, fonte: 'chavesnamao', tipo: a.tipo === 'casas' ? 'Casa' : 'Apartamento',
+      const tit = a.card.titulo.match(/(Casa|Apartamento|Sobrado|Terreno|Cobertura)[^—|]*? no ([^,]+), ([^-]+) - (PR|SC)/);
+      out.push({ chave: k, fonte: 'chavesnamao', uf: a.cidade_slug.slice(0, 2).toUpperCase(), tipo: a.tipo === 'casas' ? 'Casa' : 'Apartamento',
         cidade: tit ? tit[3].trim() : '', bairro: tit ? tit[2].trim() : a.bairro_slug, titulo: a.card.titulo,
         ...d, comparaveis: a.comparaveis.slice(0, 80) });
     } catch (e) { falhas.push(`${a.card.link}: ${e.message.slice(0, 80)}`); }

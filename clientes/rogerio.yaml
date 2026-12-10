@@ -1,0 +1,23 @@
+nome: "Rogério"
+ativo: true
+desde: 2026-12-10
+# Padrão passado pela Dra. em 10/12/2026 (áudio)
+ufs: [SC]
+regiao_texto: "Joinville, Penha e Itajaí (SC)"
+cidades:
+  - Joinville
+  - Penha
+  - Itajaí
+tipos: [casa, apartamento]
+lance_min: 180000              # regra do escritório
+roi_min: 30                    # mínimo do escritório (Rogério não informou outro)
+aceita_ocupado: true
+finalidade: revenda
+meses_revenda: 12
+reforma_fixa: 20000
+reforma_casa_simples: 5000
+area_max_casa_simples: 90
+carregamento_mensal_fixo: 800
+palavras_excluir: [fração, "nua propriedade", "direitos sobre", "direitos de"]
+observacoes: |
+  - Região: Joinville, Penha, Itajaí e arredores (SC).
