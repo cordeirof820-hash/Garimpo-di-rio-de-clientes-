@@ -51,6 +51,9 @@ PADROES_CLIENTE = {
     "bairros": [],
     "bairros_excluir": [],
     "tipos": [],
+    # Caixa: dívida de condomínio fica com o arrematante até 10% da avaliação (a Caixa paga o
+    # que passar disso). Sem o valor real apurado, o robô reserva os 10% em apartamento.
+    "reserva_condominio_apto": 0.10,
     "modalidades": [],
     "preco_min": 0,
     "preco_max": None,
@@ -385,13 +388,19 @@ def roi_estimado(im: dict, c: dict, custos: dict) -> dict:
     carregamento = (c["carregamento_mensal_fixo"] if c.get("carregamento_mensal_fixo") is not None
                     else venda * custos["carregamento_mensal"]) * meses
 
+    condominio = 0.0
+    if "apart" in norm(im.get("tipo") or "") and c.get("reserva_condominio_apto"):
+        condominio = aval * c["reserva_condominio_apto"]
+        if im.get("divida_condominio") is not None:   # valor apurado na consulta pública
+            condominio = min(im["divida_condominio"], condominio)
+
     itbi = {norm(k): v for k, v in (custos.get("itbi_por_cidade") or {}).items()}.get(
         norm(im["cidade"]), custos["itbi"])
 
     def conta(l):
         # POP Etapa 7: ITBI sobre o lance (STJ Tema 1.113), custas fixas, assessoria 6%
         capital = (l * (1 + comissao + itbi + custos["assessoria"])
-                   + custos["registro_fixo"] + reforma + carregamento)
+                   + custos["registro_fixo"] + reforma + carregamento + condominio)
         liquido = venda * (1 - custos["corretagem_revenda"])
         ganho = liquido - capital
         ir = max(ganho, 0) * custos["ir_ganho_capital"]
@@ -408,7 +417,7 @@ def roi_estimado(im: dict, c: dict, custos: dict) -> dict:
         base, um = conta(0)[1], conta(1)[1] - conta(0)[1]
         lo = min(lo, max((c["capital_max"] - base) / um, 0))
     return {"roi": roi, "capital": capital, "lucro": lucro,
-            "venda_estimada": venda, "lance_max_roi": lo}
+            "venda_estimada": venda, "lance_max_roi": lo, "condominio": condominio}
 
 
 # ------------------------------------------------------------- estado/histórico

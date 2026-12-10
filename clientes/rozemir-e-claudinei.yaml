@@ -36,8 +36,9 @@ cidades:
   - Tunas do Paraná
   - Ponta Grossa
 
-# ---- O quê: na Caixa, só CASAS (o robô garimpa a Caixa)
-tipos: [casa]
+# ---- O quê: casas e apartamentos (apartamento só com pouca dívida de condomínio)
+tipos: [casa, apartamento]
+reserva_condominio_apto: 0.10  # Caixa: arrematante paga condomínio até 10% da avaliação
 palavras_excluir: [fração, "nua propriedade", "direitos sobre", "direitos de"]
 
 # ---- Quanto: capital TOTAL da operação até R$ 350 mil
@@ -64,10 +65,12 @@ observacoes: |
   - Aceitam imóvel OCUPADO. No dossiê: certidão/condição de ocupação, ação de imissão na posse
     (art. 30 da Lei 9.514 na Caixa), prazo e custo, e cobrança da taxa de ocupação (art. 37-A).
   - Pagamento À VISTA, finalidade REVENDA, ROI mínimo 35%.
-  - Caixa: somente casas.
-  - Apartamento: só via leilão judicial/outros (fora da Caixa), e só se NÃO houver dívida
-    alta de condomínio -> conferir na Justiça Estadual (TJPR) ação de cobrança/execução do
-    condomínio e o último cálculo com data-base (POP Etapa 4).
+  - Casas e APARTAMENTOS (atualizado em 10/12/2026). Apartamento: sempre consultar na
+    consulta pública do TJPR ação de cobrança/execução do condomínio e o último cálculo com
+    data-base (POP Etapa 4). Separar por amostragem os que parecem interessantes.
+  - Caixa/apartamento: o arrematante paga a dívida de condomínio até 10% do valor de
+    avaliação, o que costuma derrubar o ROI. Vale a pena quando a dívida apurada é pequena;
+    nesse caso, avaliar acordo com o condomínio.
   - Imóvel da Caixa: SEMPRE buscar no eproc da Justiça Federal (TRF4/JFPR) ações dos
     ex-proprietários da matrícula (o casal, os dois, nome e CPF) contra a Caixa:
     anulação do leilão/consolidação, revisão de contrato, consignação, usucapião.
