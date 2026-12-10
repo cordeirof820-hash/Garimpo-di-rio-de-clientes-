@@ -25,3 +25,6 @@
     vizinhos), mesma metragem e MESMO PADRÃO. Casa antiga/ruim não se compara com casa nova: se o preço sair
     abaixo de 40% da estimativa, o imóvel não vai ao radar; vai para a lista interna CONFERIR_PADRAO
     (olhar a foto e comparar com as casas antigas do bairro).
+
+11. Valor mínimo de arrematação: R$ 180 mil (a assessoria é 6% da arrematação; abaixo disso o trabalho
+    não compensa). Preferência por CASAS. Vale para o radar de todos os clientes, salvo pedido da Dra.

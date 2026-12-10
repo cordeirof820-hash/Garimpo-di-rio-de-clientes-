@@ -54,6 +54,7 @@ PASTA_RADAR = g.PASTA_RELATORIOS / "radar"
 ARQ_DATAS = g.PASTA_DADOS / "datas_caixa.csv"   # nº Caixa;data (preenchido pela equipe ou pelo robô local)
 MAX_ITENS = 8            # radar curto: o diferencial é o filtro, não o volume
 MIN_COMPARAVEIS = 6     # mínimo de anúncios do mesmo bairro/metragem para estimar a venda
+LANCE_MIN_ESCRITORIO = 180000  # regra da Dra.: assessoria é 6% da arrematação; abaixo disso não compensa
 ROI_MIN_ESCRITORIO = 30  # regra da Dra.: abaixo de 30% o imóvel nunca aparece (cliente pode exigir mais)
 
 PRETO, CINZA, OURO = HexColor("#222222"), HexColor("#6b6b6b"), HexColor("#a8843c")
@@ -193,6 +194,8 @@ def classificar(lista: list[dict], c: dict, custos: dict) -> list[dict]:
             im["desconto"] = (1 - im["preco"] / mercado) * 100
         # no radar quem decide é a conta (ROI e capital), não os cortes grossos de preço/desconto
         corte = g.motivo_corte(im, {**c, "preco_min": 0, "desconto_min": 0})
+        if (im["preco"] or 0) < c.get("lance_min", LANCE_MIN_ESCRITORIO):
+            continue    # imóvel barato demais para o escritório (6% da arrematação)
         if corte or not mercado:
             continue
         r = g.roi_estimado(im, c, custos)

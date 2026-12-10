@@ -53,7 +53,8 @@ palavras_excluir: [fração, "nua propriedade", "direitos sobre", "direitos de"]
 capital_min: 180000            # operação total entre R$ 180 mil e R$ 350 mil
 capital_max: 350000            # lance + comissão + ITBI + assessoria + registro + reforma + carregamento
 preco_max: 290000              # corte grosso; o robô recalcula o lance que cabe nos 350 mil
-preco_min: 120000              # corte grosso; o robô confere o total de R$ 180 mil
+preco_min: 180000              # regra da Dra. (10/12/2026): só imóvel com arrematação acima de R$ 180 mil
+lance_min: 180000
 desconto_min: 35
 
 aceita_ocupado: true           # robô soma R$ 10 mil de desocupação e +6 meses quando o anúncio diz "ocupado"
