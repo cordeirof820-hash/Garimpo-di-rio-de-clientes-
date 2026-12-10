@@ -24,6 +24,9 @@ import unicodedata
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ilustracoes  # noqa: E402
+
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FONTES = os.path.join(AQUI, "..", "assets", "fonts")
 FPS = 30
@@ -241,6 +244,18 @@ def fundo_quadro(cena_fundo, W, H, t, dur):
     return img.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.BILINEAR)
 
 
+def layout_ilustracao(fmt, tipo):
+    """(tamanho_px, centro, topo_do_texto) da ilustração; topo_do_texto só vale no vertical."""
+    W, H, topo, base = FORMATOS[fmt]
+    if H > W:
+        u = W / 1080
+        if tipo == "cta":
+            return int(500 * u), (W / 2, topo + 250 * u), topo + 520 * u
+        return int(720 * u), (W / 2, topo + 370 * u), topo + 730 * u
+    u = H / 1080
+    return int(660 * u), (W * 0.25, H / 2), None
+
+
 def montar_cena(cena, fmt, marca):
     W, H, topo, base = FORMATOS[fmt]
     vertical = H > W
@@ -249,76 +264,94 @@ def montar_cena(cena, fmt, marca):
     tipo = cena.get("tipo", "texto")
     u = W / 1080 if vertical else H / 1080  # unidade de escala
     els = []
+    AX, AW, tam = 0, W, 1.0  # área do texto (desloca quando há ilustração)
+    if cena.get("ilustracao"):
+        if vertical:
+            meio = (layout_ilustracao(fmt, tipo)[2] + base) / 2
+            tam = 0.92 if tipo != "cta" else 0.86
+        else:
+            AX, AW, tam = int(W * 0.46), int(W * 0.50), 0.88
+            larg = AW * 0.94
+
+    def F(peso, n):
+        return fonte(peso, int(n * u * tam))
 
     if tipo == "gancho":
-        f = fonte("bold", int((74 if vertical else 76) * u))
+        f = F("bold", 74 if vertical else 76)
         linhas = quebrar(cena["texto"].upper(), f, larg - 2 * f.size * 0.45)
         imgs = [caixa_headline(l, f) for l in linhas]
-        e, _ = empilhar(imgs, W, meio - 40 * u, int(14 * u), 0.05, 0.30, "zoom")
+        e, _ = empilhar(imgs, AW, meio - 20 * u, int(14 * u), 0.0, 0.18, "zoom")
         els += e
 
     elif tipo == "texto":
-        f = fonte("bold", int(64 * u))
+        f = F("bold", 64)
         linhas = quebrar(cena["texto"], f, larg)
         imgs = [texto_misto(l, f, cena.get("destaque", "")) for l in linhas]
-        e, alt = empilhar(imgs, W, meio, int(10 * u), 0.15, 0.22, "sobe")
+        e, alt = empilhar(imgs, AW, meio, int(10 * u), 0.15, 0.22, "sobe")
         if cena.get("titulo"):
-            ft = fonte("semibold", int(40 * u))
+            ft = F("semibold", 40)
             tit = texto_simples(cena["titulo"].upper(), ft, DOURADO, sombra=False)
-            els.append(Elemento(tit, (W - tit.width) // 2, meio - alt / 2 - tit.height - 40 * u, 0.0, "sobe"))
+            els.append(Elemento(tit, (AW - tit.width) // 2, meio - alt / 2 - tit.height - 40 * u, 0.0, "sobe"))
         els += e
 
     elif tipo == "lista":
-        if cena.get("titulo"):
-            ft = fonte("bold", int(54 * u))
-            linhas_t = quebrar(cena["titulo"].upper(), ft, larg)
-            for n, l in enumerate(linhas_t):
-                tit = texto_dourado(l, ft, 4, 4)
-                els.append(Elemento(tit, (W - tit.width) // 2, topo + 60 * u + n * 70 * u, 0.0, "sobe"))
-        fn = fonte("extrabold", int(66 * u))
-        fi = fonte("semibold", int(48 * u))
+        fn = F("extrabold", 66)
+        fi = F("semibold", 48)
+        ft = F("bold", 54)
+        linhas_t = quebrar(cena["titulo"].upper(), ft, larg) if cena.get("titulo") else []
+        alt_t = len(linhas_t) * ft.size * 1.3 + (40 * u if linhas_t else 0)
         itens = cena["itens"]
-        linhas_por_item = [quebrar(i, fi, larg - 130 * u) for i in itens]
+        linhas_por_item = [quebrar(i, fi, larg - 130 * u * tam) for i in itens]
         alt_item = [len(ls) * fi.size * 1.25 for ls in linhas_por_item]
-        total = sum(alt_item) + 50 * u * (len(itens) - 1)
-        y = meio + 50 * u - total / 2
-        x0 = (W - larg) / 2
+        total = sum(alt_item) + 44 * u * tam * (len(itens) - 1)
+        y = meio - (total + alt_t) / 2
+        for n, l in enumerate(linhas_t):
+            tit = texto_dourado(l, ft, 4, 4)
+            els.append(Elemento(tit, (AW - tit.width) // 2, y + n * ft.size * 1.3, 0.0, "sobe"))
+        y += alt_t
+        x0 = (AW - larg) / 2
         passo = cena.get("intervalo", max(0.6, (cena.get("_dur", 6) - 1.0) / max(1, len(itens))))
         for n, (item, ls) in enumerate(zip(itens, linhas_por_item)):
-            ent = 0.4 + n * passo
+            ent = 0.3 + n * passo
             num = texto_dourado(f"{n + 1}º", fn, 2, 2)
             els.append(Elemento(num, x0, y - 6 * u, ent, "esquerda"))
             yy = y
             for l in ls:
                 im = texto_simples(l, fi, BRANCO)
-                els.append(Elemento(im, x0 + 130 * u, yy, ent + 0.08, "esquerda"))
+                els.append(Elemento(im, x0 + 130 * u * tam, yy, ent + 0.08, "esquerda"))
                 yy += fi.size * 1.25
-            y += alt_item[n] + 50 * u
+            y += alt_item[n] + 44 * u * tam
 
     elif tipo == "numero":
-        fn = fonte("extrabold", int((230 if vertical else 210) * u))
+        fn = F("extrabold", 230 if vertical else 210)
         num = texto_dourado(cena["destaque"], fn, 6, 6)
-        f = fonte("semibold", int(54 * u))
+        f = F("semibold", 54)
         linhas = [texto_simples(l, f, BRANCO) for l in quebrar(cena.get("texto", ""), f, larg)]
         alt = num.height + 40 * u + sum(i.height + 8 * u for i in linhas)
         y = meio - alt / 2
-        els.append(Elemento(num, (W - num.width) // 2, y, 0.05, "zoom", 0.55))
+        els.append(Elemento(num, (AW - num.width) // 2, y, 0.05, "zoom", 0.55))
         y += num.height + 40 * u
         for n, im in enumerate(linhas):
-            els.append(Elemento(im, (W - im.width) // 2, y, 0.5 + n * 0.18, "sobe"))
+            els.append(Elemento(im, (AW - im.width) // 2, y, 0.5 + n * 0.18, "sobe"))
             y += im.height + 8 * u
 
     elif tipo == "cta":
-        fnome = fonte("bold", int(62 * u))
-        farea = fonte("regular", int(36 * u))
-        foab = fonte("regular", int(30 * u))
-        fcta = fonte("bold", int(46 * u))
+        fnome = F("bold", 62)
+        farea = F("regular", 36)
+        foab = F("regular", 30)
+        fcta = F("bold", 46)
         blocos = []
         if cena.get("texto"):
-            fch = fonte("bold", int(58 * u))
+            fch = F("bold", 58)
             for l in quebrar(cena["texto"], fch, larg):
                 blocos.append((texto_simples(l, fch, BRANCO), 0.0))
-            blocos.append((Image.new("RGBA", (1, int(40 * u))), 0.0))
+            blocos.append((Image.new("RGBA", (1, int(30 * u))), 0.0))
+        for n, extra in enumerate(cena.get("extras", [])):
+            fx = F("semibold", 40)
+            for l in quebrar(extra, fx, larg):
+                blocos.append((texto_misto(l, fx, cena.get("destaque", "")), 0.15 + n * 0.15))
+        if cena.get("extras"):
+            blocos.append((Image.new("RGBA", (1, int(30 * u))), 0.3))
         blocos.append((texto_dourado(marca["nome"].upper(), fnome, 4, 4), 0.35))
         if marca.get("area"):
             blocos.append((texto_simples(marca["area"], farea, CINZA_CLARO), 0.5))
@@ -333,10 +366,12 @@ def montar_cena(cena, fmt, marca):
         alt = sum(b[0].height + 10 * u for b in blocos)
         y = meio - alt / 2
         for img, ent in blocos:
-            els.append(Elemento(img, (W - img.width) // 2, y, ent, "zoom" if img is botao else "sobe"))
+            els.append(Elemento(img, (AW - img.width) // 2, y, ent, "zoom" if img is botao else "sobe"))
             y += img.height + 10 * u
     else:
         raise ValueError(f"tipo de cena desconhecido: {tipo}")
+    for e in els:
+        e.x += AX
     return els
 
 
@@ -461,6 +496,10 @@ def renderizar(roteiro, fmt, cenas_info, audio, saida_mp4, capa, rascunho, legen
         els = montar_cena(c, fmt, marca)
         fundo_img = preparar_imagem(c["imagem"], *FORMATOS[fmt][:2]) if c.get("imagem") else None
         legs = blocos_legenda(c.get("fala", ""), dur) if legendas_on else []
+        ilus = c.get("ilustracao") or []
+        if isinstance(ilus, str):
+            ilus = [ilus]
+        ilus_px, ilus_c, _ = layout_ilustracao(fmt, c.get("tipo"))
         leg_cache = {}
         n_frames = int(round(dur * FPS))
         for i in range(n_frames):
@@ -468,6 +507,11 @@ def renderizar(roteiro, fmt, cenas_info, audio, saida_mp4, capa, rascunho, legen
             bg = fundo_quadro(fundo_img, *FORMATOS[fmt][:2], t, dur) or canvas_base
             frame = bg.convert("RGBA")
             frame.alpha_composite(selo, ((frame.width - selo.width) // 2, selo_y))
+            if ilus:
+                idx = min(len(ilus) - 1, int(t / (dur / len(ilus))))
+                t_loc = t - idx * dur / len(ilus)
+                im = ilustracoes.desenhar(ilus[idx], ilus_px, t_loc, c.get("ilustracao_opcoes", {}))
+                frame.alpha_composite(im, (int(ilus_c[0] - ilus_px / 2), int(ilus_c[1] - ilus_px / 2)))
             for e in els:
                 e.desenhar(frame, t)
             for (a, b, txt) in legs:

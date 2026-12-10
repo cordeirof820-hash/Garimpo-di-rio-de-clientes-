@@ -1,20 +1,77 @@
 {
   "titulo": "Inventario parado",
-  "formatos": ["9x16", "16x9"],
-  "marca": {"nome": "Fernanda Cordeiro", "selo": "Fernanda Cordeiro Advocacia",
-            "area": "Advogada | Inventário e Planejamento Sucessório", "oab": "OAB/PR 00.000",
-            "contato": "Fale com a equipe pelo WhatsApp"},
-  "voz": {"nome": "pt-BR-FranciscaNeural", "velocidade": "+8%"},
+  "formatos": [
+    "9x16",
+    "16x9"
+  ],
+  "marca": {
+    "nome": "Fernanda Cordeiro",
+    "selo": "Fernanda Cordeiro Advocacia",
+    "area": "Advogada | Inventário e Planejamento Sucessório",
+    "oab": "OAB/PR 00.000"
+  },
+  "voz": {
+    "nome": "pt-BR-FranciscaNeural",
+    "velocidade": "+8%"
+  },
   "cenas": [
-    {"tipo": "gancho", "texto": "O inventário da sua\nfamília está parado?",
-     "fala": "O inventário da sua família está parado? Entenda o que isso pode causar.", "duracao": 3.5},
-    {"tipo": "lista", "titulo": "Inventário parado",
-     "itens": ["Imóvel sem poder ser vendido ou regularizado", "Imposto calculado sobre o valor atual dos bens", "Mais desgaste entre os herdeiros"],
-     "fala": "Sem inventário, o imóvel não pode ser vendido nem regularizado em nome dos herdeiros. O imposto é calculado sobre o valor atual dos bens. E o desgaste na família só aumenta.", "duracao": 7},
-    {"tipo": "texto", "titulo": "Inventário extrajudicial",
-     "texto": "Com acordo entre os herdeiros, o inventário pode ser feito em cartório.",
-     "destaque": "em cartório", "fala": "Se os herdeiros estão de acordo, o inventário pode ser feito em cartório.", "duracao": 4},
-    {"tipo": "cta", "texto": "Quer destravar o inventário da sua família?", "botao": "Agende a análise do seu caso",
-     "fala": "Agende a análise do seu caso com a nossa equipe.", "duracao": 4}
+    {
+      "tipo": "gancho",
+      "texto": "O inventário da sua\nfamília está parado?",
+      "ilustracao": [
+        "familia",
+        "casa_travada"
+      ],
+      "fala": "O inventário da sua família está parado? Entenda o que isso pode causar.",
+      "duracao": 3.5
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Inventário parado",
+      "itens": [
+        "Imóvel travado: não vende nem regulariza",
+        "Imposto sobre o valor atual dos bens",
+        "Desgaste entre os herdeiros"
+      ],
+      "ilustracao": [
+        "casa_travada",
+        "grafico_alta",
+        "conflito"
+      ],
+      "ilustracao_opcoes": {
+        "texto": "valor do imóvel"
+      },
+      "fala": "Sem inventário, o imóvel não pode ser vendido nem regularizado. O imposto é calculado sobre o valor atual dos bens. E o desgaste na família só aumenta.",
+      "duracao": 7.5
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Inventário extrajudicial",
+      "texto": "Com acordo entre os herdeiros, pode ser feito em cartório.",
+      "destaque": "em cartório",
+      "ilustracao": [
+        "cartorio",
+        "documento"
+      ],
+      "ilustracao_opcoes": {
+        "texto": "ESCRITURA",
+        "carimbo": "OK"
+      },
+      "fala": "Se os herdeiros estão de acordo, o inventário pode ser feito em cartório.",
+      "duracao": 4
+    },
+    {
+      "tipo": "cta",
+      "texto": "Tem inventário parado na família?",
+      "extras": [
+        "Salve e envie para quem precisa.",
+        "Comenta INVENTÁRIO que eu te explico."
+      ],
+      "destaque": "INVENTÁRIO",
+      "botao": "Agende a análise do seu caso",
+      "ilustracao": "conversa",
+      "fala": "Salve e envie para quem precisa. Comenta inventário, ou agende a análise do seu caso.",
+      "duracao": 5
+    }
   ]
 }

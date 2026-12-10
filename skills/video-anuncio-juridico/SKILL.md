@@ -14,8 +14,9 @@ de anúncios. A entrega final de cada pedido é:
 4. **Textos do anúncio** para cada plataforma (texto principal, título, CTA).
 5. **Checagem OAB** curta: o que foi conferido e qualquer risco.
 
-Este é um vídeo **motion graphics** (texto animado sobre fundo grafite/dourado, com imagens opcionais),
-feito sem filmagem. Se a Dra. mandar vídeo gravado dela falando, a edição é com `editor-reels-fernanda`.
+Este é um vídeo **motion graphics com desenhos animados próprios** (ilustrações em traço dourado que
+mudam a cada 1–2 s, texto animado sobre fundo grafite), feito sem filmagem e sem imagem de banco: os desenhos
+são gerados pelo próprio script, então não há risco de direito autoral. Se a Dra. mandar vídeo gravado dela falando, a edição é com `editor-reels-fernanda`.
 Os vídeos podem até servir de base para um anúncio de Reels, mas a linguagem aqui é de anúncio, não de post orgânico.
 
 ## Passo 1: entender o pedido (perguntar só o que faltar)
@@ -69,7 +70,17 @@ Dra. tenha pedido para aprovar antes. Ajustes depois são baratos: é só editar
      - `lista`: `titulo`, `itens` (2–4).
      - `numero`: `destaque` (o número grande, ex. "30 DIAS"), `texto` (explicação).
      - `cta`: `texto` (pergunta final), `botao`.
-     - Qualquer cena aceita `imagem` (foto de fundo, escurecida, com zoom lento).
+     - **Toda cena deve ter `ilustracao`** (desenho animado no alto do 9:16 ou à esquerda do 16:9). Pode ser um
+       nome ou uma lista: com lista, o desenho troca dentro da cena (ex.: `["familia", "casa_travada"]` no gancho,
+       ou um desenho por item da `lista`, na mesma ordem). Opções extras em `ilustracao_opcoes`.
+       Desenhos disponíveis (ver `scripts/ilustracoes.py`): `casa`, `casa_travada` (cadeado + correntes),
+       `casa_presente` (laço = doação), `familia`, `conflito` (raio entre duas pessoas), `documento`
+       (opções `texto`, `carimbo`), `cartorio` (opção `texto`), `aliquota` (barras subindo; opções `de`, `ate`,
+       `rotulo_de`, `rotulo_ate`), `ampulheta`, `calendario` (opções `meses`, `ano`), `grafico_alta`
+       (opção `texto`), `balanca`, `conversa` (celular com mensagens, bom para o CTA), `lupa`.
+       Precisa de um desenho novo? Acrescente uma função em `ilustracoes.py` no mesmo estilo e registre em `ILUSTRACOES`.
+     - `cta` aceita `extras` (linhas de engajamento acima da assinatura) e `destaque` (palavra em dourado).
+     - Qualquer cena aceita `imagem` (foto de fundo, escurecida, com zoom lento), mas prefira os desenhos.
 2. Rode (precisa de Python com Pillow e numpy, e ffmpeg; `pip install edge-tts` para a locução):
    ```bash
    python <skill>/scripts/render_anuncio.py roteiro.json --saida <pasta> --formatos 9x16,16x9
@@ -85,6 +96,16 @@ Identidade visual (já embutida no script; não mude sem pedido): só **cinza-es
 ou azul; headline em **caixa preta #1A1A1A com letra dourada espelhada**, Poppins Bold, caixa alta; números
 grandes em dourado; barra de progresso dourada; marca d'água discreta no alto; texto dentro da zona segura
 de cada formato (no 9:16, longe do topo e do rodapé, que a interface do Instagram/TikTok cobre).
+
+### Feito para viralizar e para vender
+O mesmo vídeo roda como anúncio pago e como Reels/TikTok orgânico. A meta é a pessoa pensar "opa, preciso
+disso", **salvar, enviar para alguém e comentar**, e depois virar contrato:
+- **3 primeiros segundos**: o desenho já está em movimento no 1º quadro, a pergunta entra de imediato, e o
+  desenho troca dentro do gancho (ex.: família → casa travada). Nada de abertura lenta ou logo.
+- **Troca visual a cada 1–2 s** ao longo do vídeo (lista de desenhos por cena). Isso segura a retenção.
+- **Card final com 3 ações**: "Salve e envie para quem precisa." + "Comenta [PALAVRA] que eu te explico."
+  (a palavra vira gatilho para responder no direct/WhatsApp) + botão "Agende a análise do seu caso".
+- Sem voz no Instagram? A Dra. pode pôr a música em alta direto no app. O vídeo se sustenta sem som.
 
 ## Passo 4: textos do anúncio
 
