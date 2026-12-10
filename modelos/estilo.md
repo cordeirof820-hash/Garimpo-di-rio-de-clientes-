@@ -10,3 +10,9 @@
    pré-viabilidade.
 6. ROI mínimo do escritório: 30%. Imóvel abaixo disso nunca vai para o cliente (nem como
    "acompanhar"). Cliente pode exigir mais (Rozemir e Claudinei: 35%).
+7. VALOR DE VENDA (regra da Dra., vale para radar, pré-viabilidade e viabilidade/planilha):
+   pesquisar anúncios do MESMO BAIRRO, MESMO TIPO e MESMA METRAGEM e considerar sempre um
+   valor ABAIXO do que está sendo anunciado (margem de segurança do leilão). No robô:
+   1º quartil (P25) do R$/m² dos anúncios comparáveis × área, e na conta ainda sai 10%
+   (desconto de venda rápida). Teto: 2x o preço da Caixa. Na planilha de viabilidade, nunca
+   lançar o valor médio de anúncio como valor de venda.

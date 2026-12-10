@@ -82,9 +82,13 @@ def valor_mercado(im: dict) -> tuple[float | None, int, str]:
              and (not q or not c.get("quartos") or abs(c["quartos"] - q) <= 1)]
     valor, n, metodo = None, 0, "sem comparáveis suficientes: A APURAR"
     if area:
-        par = [c["preco"] / c["area"] for c in comps if c.get("area") and 0.7 * area <= c["area"] <= 1.4 * area]
-        if len(par) >= 4:
-            valor, n, metodo = statistics.quantiles(par, n=4)[0] * area, len(par), "P25 do R$/m² do bairro"
+        # mesma metragem primeiro (±25%); se houver poucos anúncios, abre para 70%-140%
+        for lo, hi, rot in ((0.75, 1.25, "mesma metragem"), (0.7, 1.4, "metragem parecida")):
+            par = [c["preco"] / c["area"] for c in comps if c.get("area") and lo * area <= c["area"] <= hi * area]
+            if len(par) >= 4:
+                valor, n = statistics.quantiles(par, n=4)[0] * area, len(par)
+                metodo = f"P25 do R$/m² dos anúncios do bairro, {rot}"
+                break
     if valor is None and q:
         mq = [c["preco"] for c in comps if c.get("quartos") == q]
         if len(mq) >= 4:

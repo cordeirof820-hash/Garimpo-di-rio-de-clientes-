@@ -152,8 +152,8 @@ Três degraus, para não gastar viabilidade em leilão que some:
 1. **Radar semanal** (sem token): `robo/coletar_anuncios.js` coleta os imóveis de leilão/Caixa
    (via Chaves na Mão, que republica a Caixa com o número oficial) e os anúncios comuns do
    bairro; `robo/radar.py` gera um PDF por cliente com até 8 imóveis: foto, descrição,
-   endereço + mapa, link da Caixa e do anúncio, valor de mercado conservador (P25 do bairro,
-   teto de 2x o preço), lance máximo para o ROI do cliente, ROI no preço, capital total e alertas.
+   endereço + mapa, link da Caixa e do anúncio, valor de venda conservador: anúncios do mesmo bairro e
+   mesma metragem, sempre ABAIXO do anunciado (P25 do R$/m² e mais 10% na conta; teto 2x o preço), lance máximo para o ROI do cliente, ROI no preço, capital total e alertas.
    - Só entra imóvel PRÉ-VIÁVEL: ROI no preço atual >= mínimo do cliente e NUNCA abaixo de 30%.
    - Apartamento da Caixa: reserva de 10% da avaliação para condomínio (regra do edital);
      se o edital diz condomínio integral, alerta para consultar o TJPR.
