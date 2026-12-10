@@ -19,6 +19,7 @@ import argparse
 import csv
 import datetime as dt
 import io
+import re
 import json
 import statistics
 import sys
@@ -34,8 +35,19 @@ from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY  # noqa: E402
 from reportlab.lib.pagesizes import A4  # noqa: E402
 from reportlab.lib.styles import ParagraphStyle  # noqa: E402
 from reportlab.lib.units import cm  # noqa: E402
-from reportlab.platypus import (Image, KeepTogether, PageBreak, Paragraph,  # noqa: E402
+from reportlab.platypus import Paragraph as _Paragraph  # noqa: E402
+from reportlab.platypus import (Image, KeepTogether, PageBreak,  # noqa: E402
                                 SimpleDocTemplate, Spacer, Table, TableStyle)
+
+def maiuscula_apos_dois_pontos(t: str) -> str:
+    """Regra do escritório: depois de dois-pontos, sempre letra maiúscula."""
+    return re.sub(r"(:(?:</b>|</u>|</i>|</font>)*\s+(?:<[^>]+>\s*)*)([a-zà-ÿ])",
+                  lambda m: m.group(1) + m.group(2).upper(), t)
+
+
+def Paragraph(texto, *a, **k):  # noqa: N802
+    return _Paragraph(maiuscula_apos_dois_pontos(str(texto)), *a, **k)
+
 
 MODELOS = g.RAIZ / "modelos"
 PASTA_RADAR = g.PASTA_RELATORIOS / "radar"

@@ -18,8 +18,19 @@ from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import cm
-from reportlab.platypus import (Image, KeepTogether, Paragraph, SimpleDocTemplate,
+from reportlab.platypus import Paragraph as _Paragraph  # noqa: E402
+from reportlab.platypus import (Image, KeepTogether, SimpleDocTemplate,
                                 Spacer, Table, TableStyle)
+
+def maiuscula_apos_dois_pontos(t: str) -> str:
+    """Regra do escritório: depois de dois-pontos, sempre letra maiúscula."""
+    return re.sub(r"(:(?:</b>|</u>|</i>|</font>)*\s+(?:<[^>]+>\s*)*)([a-zà-ÿ])",
+                  lambda m: m.group(1) + m.group(2).upper(), t)
+
+
+def Paragraph(texto, *a, **k):  # noqa: N802
+    return _Paragraph(maiuscula_apos_dois_pontos(str(texto)), *a, **k)
+
 
 MODELOS = Path(__file__).resolve().parent.parent / "modelos"
 LOGO = MODELOS / "logo.png"

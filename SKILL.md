@@ -163,3 +163,7 @@ Três degraus, para não gastar viabilidade em leilão que some:
    leilão continua ativo.
 
 Tarefa agendada: segunda-feira 06h47 (Brasília) roda o radar e envia os PDFs.
+
+## 8. Regras de estilo (obrigatórias)
+Ver `modelos/estilo.md`: maiúscula depois de dois-pontos; relatório sempre pronto, sem
+"a completar"/"A APURAR"/pendências; timbrado só quando for do escritório.
