@@ -1,0 +1,1052 @@
+{
+ "imoveis": [
+  {
+   "chave": "mega-131616",
+   "uf": "SC",
+   "fonte": "Mega Leilões",
+   "vendedor": "Mega Leilões",
+   "tipo": "Apartamento",
+   "cidade": "Itajaí",
+   "bairro": "Itajaí-SC",
+   "titulo": "Apartamento 69 m² (01 vaga) - Itajaí-SC - Rua Heitor Liberato, 2.150 - Apto. 903 - São João",
+   "endereco": "",
+   "modalidade": "Extrajudicial",
+   "preco": 316800.0,
+   "data_leilao": "1ª Praça: 09/12/2026 às 15:08; 2ª Praça: 11/12/2026 às 15:08",
+   "area": 69.0,
+   "area_maior": null,
+   "quartos": null,
+   "vagas": null,
+   "regra_condominio": "",
+   "gravame": false,
+   "ocupado": null,
+   "descricao": "",
+   "foto": "https://cdn1.megaleiloes.com.br/batches/131616/cb8b7be2cbfc33182ec2072160c12ace_320x240.jpg",
+   "link": "https://www.megaleiloes.com.br/imoveis/apartamentos/sc/itajai/apartamento-69-m2-01-vaga-itajai-sc-rua-heitor-liberato-2150-apto-903-sao-joao-x131616",
+   "link_caixa": null,
+   "id_caixa": null,
+   "comparaveis": []
+  },
+  {
+   "chave": "zuk-38364-239938",
+   "uf": "SC",
+   "fonte": "Portal Zuk",
+   "vendedor": "Portal Zuk (Tribunal de Justiça do Estado de São Paulo)",
+   "tipo": "Casa",
+   "cidade": "Itajaí",
+   "bairro": "Cidade Nova",
+   "titulo": "Casa em leilão - Rua Andrelino Werner, 175 - Itajaí/SC - Tribunal de Justiça do Estado de São Paulo | Z38205",
+   "endereco": "Rua Andrelino Werner, 175",
+   "modalidade": "Leilão",
+   "preco": 380597.4,
+   "data_leilao": "1º leilão: 15/12/2026 às 10:50; 2º leilão: 27/01/2027 às 10:50",
+   "area": null,
+   "area_maior": 262.5,
+   "quartos": null,
+   "vagas": null,
+   "regra_condominio": "",
+   "gravame": false,
+   "ocupado": true,
+   "descricao": "PARTE IDEAL (50%) - Casa, situada à Rua Andrelino Werner, 175, Cidade Nova, Área Terreno 262,50 m²,",
+   "foto": "https://imagens.portalzuk.com.br/mini/2026/11/c2630cef713399f31a7c14e803b4f71f.jpg",
+   "link": "https://www.portalzuk.com.br/imovel/sc/itajai/cidade-nova/rua-andrelino-werner-175/38364-239938",
+   "link_caixa": null,
+   "id_caixa": null,
+   "comparaveis": [
+    {
+     "titulo": "Casa com 2 quartos à venda na Null - Itajaí - Sc, 0 itajai, Cidade Nova, Itajaí Null - Itajaí - Sc, 0 itajai Cidade Nova, Itajaí/SC 2 1 4 R$ 490.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-RS490000/id-45273698/",
+     "preco": 490000,
+     "area": null,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Thiago L.Verificado Sobrado Geminado Mobiliado à Venda – Cidade Nova, Itajaí/SC Rua das Camélias, 114 Cidade Nova, Itajaí/SC 97m² 1 1 1 R$ 680.000IPTUR$ 522",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-1-quarto-com-garagem-sc-itajai-cidade-nova-99m2-RS680000/id-49623527/",
+     "preco": 680000,
+     "area": 97,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Rua Anastácio José Mendes, Cidade Nova, Itajaí Rua Anastácio José Mendes Cidade Nova, Itajaí/SC 158m² 3 1 1 R$ 400.000IPTUR$ 200",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-sc-itajai-cidade-nova-200m2-RS400000/id-48831337/",
+     "preco": 400000,
+     "area": 158,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 300m² 4 2 2 R$ 750.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-sc-itajai-cidade-nova-300m2-RS750000/id-48960017/",
+     "preco": 750000,
+     "area": 300,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Das Camelias, 54, Cidade Nova, Itajaí por R$ 650.000 Das Camelias, 54 Cidade Nova, Itajaí/SC 270m² 4 3 R$ 650.000IPTUR$ 361",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-sc-itajai-cidade-nova-270m2-RS650000/id-49147352/",
+     "preco": 650000,
+     "area": 270,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Cidade Nova, Itajaí , 100 m2 por R$ 580.000 Localização aproximada Cidade Nova, Itajaí/SC 100m² 2 1 2 R$ 580.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-320m2-RS580000/id-26186834/",
+     "preco": 580000,
+     "area": 100,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com terreno grande para venda no bairro cidade nova em Itajaí Comunidade Urbana Loteamento Dona Mariquinha, 332 Cidade Nova, Itajaí/SC 90m² 2 1 2 R$ 600.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-293m2-RS600000/id-49628479/",
+     "preco": 600000,
+     "area": 90,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Cidade Nova, Itajaí por R$ 780.000 Localização aproximada Cidade Nova, Itajaí/SC 170m² 3 2 2 R$ 780.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-sc-itajai-cidade-nova-170m2-RS780000/id-43037700/",
+     "preco": 780000,
+     "area": 170,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Angela Simone LucianoVerificado Casa grande com 4 locações no bairro Cidade Nova com 270m² ideal para investir Avenida Governador Adolfo Konder Cidade Nova, Itajaí/SC 270m² 2 2 1 R$ 700.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-270m2-RS700000/id-47277966/",
+     "preco": 700000,
+     "area": 270,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Roi ImoveisVerificado5,0 Casa para Venda em Itajaí, Cidade Nova, 2 dormitórios, 1 banheiro, 1 vaga Rua dos Girassóis, 481 Cidade Nova, Itajaí/SC 96m² 2 1 1 R$ 500.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-RS500000/id-47180574/",
+     "preco": 500000,
+     "area": 96,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Pier ImóveisVerificado5,0 Casa à venda com 4 dormitórios e amplo terreno no Cidade Nova em Itajaí Localização aproximada Cidade Nova, Itajaí/SC 90m² 4 1 1 R$ 750.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-sc-itajai-cidade-nova-270m2-RS750000/id-47545529/",
+     "preco": 750000,
+     "area": 90,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Rua João Marcelino Machado, Cidade Nova, Itajaí Rua João Marcelino Machado Cidade Nova, Itajaí/SC 67m² 2 1 1 R$ 498.000IPTUR$ 870",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-200m2-RS498000/id-48951324/",
+     "preco": 498000,
+     "area": 67,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa á venda no bairro Cidade Nova em Itajaí, com Piscina, 2 Suítes e Excelente Potencial Comercial. Localização aproximada Cidade Nova, Itajaí/SC 150m² 2 4 3 R$ 1.200.000IPTUR$ 120",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-240m2-RS1200000/id-49037187/",
+     "preco": 1200000,
+     "area": 150,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Rua Doutor Hermes Atílio Mariani, Cidade Nova, Itajaí Rua Doutor Hermes Atílio Mariani Cidade Nova, Itajaí/SC 54m² 2 1 1 R$ 425.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-90m2-RS425000/id-45581309/",
+     "preco": 425000,
+     "area": 54,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 dormitórios na cidade nova - itajaí/santa catarina Rua Olavo Murilo Seara Cidade Nova, Itajaí/SC 75m² 3 2 1 R$ 650.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-sc-itajai-cidade-nova-RS650000/id-45209010/",
+     "preco": 650000,
+     "area": 75,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Willian Batista Negócios ImobiliáriosVerificado5,0 Casa com 2 quartos à venda na Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 57m² 2 1 1 R$ 450.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-57m2-RS450000/id-44250706/",
+     "preco": 450000,
+     "area": 57,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 170m² 3 2 2 R$ 780.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-sc-itajai-cidade-nova-200m2-RS780000/id-19488376/",
+     "preco": 780000,
+     "area": 170,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 04 Dormitórios sendo 01 suite, Piscina à Venda no Cidade Nova Itajaí Rua Fabiano e Silva Marques, 65 Cidade Nova, Itajaí/SC 350m² 3 2 3 R$ 1.200.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-sc-itajai-cidade-nova-213m2-RS1200000/id-47744416/",
+     "preco": 1200000,
+     "area": 350,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Rua Doutor Hermes Atílio Mariani, 564, Cidade Nova, Itajaí Rua Doutor Hermes Atílio Mariani, 564 Cidade Nova, Itajaí/SC 2 1 2 R$ 430.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-RS430000/id-45143840/",
+     "preco": 430000,
+     "area": null,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 dormitórios à venda, 200 m² por R$ 1.350.000 - Cidade Nova - Itajaí/SC Localização aproximada Cidade Nova, Itajaí/SC 200m² 3 2 2 R$ 1.350.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-sc-itajai-cidade-nova-202m2-RS1350000/id-33314997/",
+     "preco": 1350000,
+     "area": 200,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Rua Estefano José Vanolli, 2775, Cidade Nova, Itajaí Rua Estefano José Vanolli, 2775 Cidade Nova, Itajaí/SC 90m² 2 1 2 R$ 600.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-150m2-RS600000/id-49476707/",
+     "preco": 600000,
+     "area": 90,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa à venda na Anastácio Jose Mendes, 236, Cidade Nova, Itajaí por R$ 850.000 Anastácio Jose Mendes, 236 Cidade Nova, Itajaí/SC 280m² R$ 850.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-sc-itajai-cidade-nova-280m2-RS850000/id-38870326/",
+     "preco": 850000,
+     "area": 280,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 70m² 2 3 1 R$ 829.000IPTUR$ 455",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-90m2-RS829000/id-44885897/",
+     "preco": 829000,
+     "area": 70,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 55m² 2 1 1 R$ 425.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-55m2-RS425000/id-46551500/",
+     "preco": 425000,
+     "area": 55,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 dormitórios à venda por R$ 450.000 - Cidade Nova - Itajaí/SC Localização aproximada Cidade Nova, Itajaí/SC 49m² 2 1 1 R$ 450.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-49m2-RS450000/id-43581098/",
+     "preco": 450000,
+     "area": 49,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Damaso Negócios ImobiliáriosVerificado Casa com 2 quartos à venda na Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 136m² 2 2 4 R$ 580.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-264m2-RS580000/id-48013433/",
+     "preco": 580000,
+     "area": 136,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Excelente Oportunidade no Bairro Cidade Nova em Itajaí* VENDE CASA AVERBADA Localização aproximada Cidade Nova, Itajaí/SC 49m² 2 1 2 R$ 450.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-49m2-RS450000/id-39561863/",
+     "preco": 450000,
+     "area": 49,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "*Casa a venda - 80 m² Privativos - 2 quartos - Cidade Nova - Itajaí - SC* Localização aproximada Cidade Nova, Itajaí/SC 80m² 2 1 4 R$ 480.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-80m2-RS480000/id-32692878/",
+     "preco": 480000,
+     "area": 80,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 150m² 4 2 5 R$ 796.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-sc-itajai-cidade-nova-200m2-RS796000/id-45833256/",
+     "preco": 796000,
+     "area": 150,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 7 quartos à venda na Rua Otília Damasceno, 429, Cidade Nova, Itajaí Rua Otília Damasceno, 429 Cidade Nova, Itajaí/SC 200m² 7 3 3 R$ 750.000IPTUR$ 670",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-7-quartos-com-garagem-sc-itajai-cidade-nova-200m2-RS750000/id-40310985/",
+     "preco": 750000,
+     "area": 200,
+     "quartos": 7,
+     "leilao": false
+    },
+    {
+     "titulo": "Fiorin ImóveisVerificado3,3 Casa com 2 quartos à venda na Rua Minelvino Manoel Gonçalves, 327, Cidade Nova, Itajaí Rua Minelvino Manoel Gonçalves, 327 Cidade Nova, Itajaí/SC 51m² 2 1 2 R$ 429.900",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-101m2-RS429900/id-48821095/",
+     "preco": 429900,
+     "area": 51,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 90m² 2 2 2 R$ 785.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-90m2-RS785000/id-38722879/",
+     "preco": 785000,
+     "area": 90,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 112m² 3 1 1 R$ 620.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-sc-itajai-cidade-nova-112m2-RS620000/id-43061665/",
+     "preco": 620000,
+     "area": 112,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Rah ImóveisVerificado4,7 Casa com 2 quartos à venda na Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 2 2 2 R$ 840.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-RS840000/id-44288016/",
+     "preco": 840000,
+     "area": null,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa averbada com 1 suíte + 1 dormitório no bairro cidade nova Localização aproximada Cidade Nova, Itajaí/SC 107m² 2 2 1 R$ 670.000IPTUR$ 70",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-270m2-RS670000/id-20986378/",
+     "preco": 670000,
+     "area": 107,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 1 quarto à venda na Rua José Domingos Machado, Cidade Nova, Itajaí Rua José Domingos Machado Cidade Nova, Itajaí/SC 275m² 1 1 1 R$ 600.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-1-quarto-com-garagem-sc-itajai-cidade-nova-275m2-RS600000/id-31777485/",
+     "preco": 600000,
+     "area": 275,
+     "quartos": 1,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Rua Raul Machado, 715, Cidade Nova, Itajaí, 300 m2 por R$ 850.000 Rua Raul Machado, 715 Cidade Nova, Itajaí/SC 300m² 3 1 2 R$ 850.000IPTUR$ 256",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-sc-itajai-cidade-nova-200m2-RS850000/id-44633161/",
+     "preco": 850000,
+     "area": 300,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 50m² 2 2 1 R$ 675.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-50m2-RS675000/id-39060776/",
+     "preco": 675000,
+     "area": 50,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa semi mobiliada com 2 quartos e edícula à venda no bairro Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 115m² 3 2 1 R$ 630.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-sc-itajai-cidade-nova-200m2-RS630000/id-44794591/",
+     "preco": 630000,
+     "area": 115,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Rua Osmar Jordino Alexandre, Cidade Nova, Itajaí Rua Osmar Jordino Alexandre Cidade Nova, Itajaí/SC 170m² 3 2 2 R$ 780.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-sc-itajai-cidade-nova-200m2-RS780000/id-42992365/",
+     "preco": 780000,
+     "area": 170,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Rua Osmar Jordino Alexandre, 41, Cidade Nova, Itajaí Rua Osmar Jordino Alexandre, 41 Cidade Nova, Itajaí/SC 175m² 2 1 R$ 750.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-sc-itajai-cidade-nova-RS750000/id-37910647/",
+     "preco": 750000,
+     "area": 175,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 dormitórios à venda, 138 m² por R$ 460.000,00 - Cidade Nova - Itajaí/SC Localização aproximada Cidade Nova, Itajaí/SC 138m² 2 2 2 R$ 460.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-201m2-RS460000/id-29739193/",
+     "preco": 460000,
+     "area": 138,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 120m² 4 3 1 R$ 750.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-sc-itajai-cidade-nova-276m2-RS750000/id-40401326/",
+     "preco": 750000,
+     "area": 120,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 2 1 2 R$ 480.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-RS480000/id-37863499/",
+     "preco": 480000,
+     "area": null,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 208m² 4 2 2 R$ 1.200.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-sc-itajai-cidade-nova-RS1200000/id-39561893/",
+     "preco": 1200000,
+     "area": 208,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "*Duas Casas a venda mesmo terreno - 3 dormitórios - Cidade Nova - Itajaí - SC* Localização aproximada Cidade Nova, Itajaí/SC 256m² 3 1 4 R$ 680.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-sc-itajai-cidade-nova-350m2-RS680000/id-35450408/",
+     "preco": 680000,
+     "area": 256,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "✨OPORTUNIDADE POR TEMPO LIMITADO ! De R$ 490 MIL POR APENAS R$ 419 MIL ! Localização aproximada Cidade Nova, Itajaí/SC 70m² 2 2 1 R$ 419.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-70m2-RS419000/id-48688260/",
+     "preco": 419000,
+     "area": 70,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 100m² 3 3 2 R$ 890.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-sc-itajai-cidade-nova-100m2-RS890000/id-8017242/",
+     "preco": 890000,
+     "area": 100,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Andrelino Werner, 95, Cidade Nova, Itajaí, 67 m2 por R$ 490.000 Andrelino Werner, 95 Cidade Nova, Itajaí/SC 67m² 2 2 1 R$ 490.000IPTUR$ 284",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-70m2-RS490000/id-48293658/",
+     "preco": 490000,
+     "area": 67,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 51m² 2 1 1 R$ 550.000IPTUR$ 540",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-138m2-RS550000/id-44660653/",
+     "preco": 550000,
+     "area": 51,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Rua Henrique Leonardo Deola Pftizer, 195, Cidade Nova, Itajaí Rua Henrique Leonardo Deola Pftizer, 195 Cidade Nova, Itajaí/SC 66m² 2 1 1 R$ 510.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-66m2-RS510000/id-23662998/",
+     "preco": 510000,
+     "area": 66,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 dormitórios à venda, 48 m² por R$ 450.000,00 - Cidade Nova - Itajaí/SC Localização aproximada Cidade Nova, Itajaí/SC 48m² 2 1 1 R$ 450.000IPTUR$ 250",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-RS450000/id-30297647/",
+     "preco": 450000,
+     "area": 48,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 210m² 3 2 2 R$ 990.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-sc-itajai-cidade-nova-RS990000/id-44650830/",
+     "preco": 990000,
+     "area": 210,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos (2 suítes) à venda no bairro Cidade Nova em Itajaí Localização aproximada Cidade Nova, Itajaí/SC 80m² 3 2 1 R$ 590.000IPTUR$ 27",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-sc-itajai-cidade-nova-200m2-RS590000/id-45418683/",
+     "preco": 590000,
+     "area": 80,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 dormitórios à venda, 53 m² por R$ 420.000,00 - Cidade Nova - Itajaí/SC Localização aproximada Cidade Nova, Itajaí/SC 53m² 2 1 1 R$ 420.000IPTUR$ 240",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-90m2-RS420000/id-31981005/",
+     "preco": 420000,
+     "area": 53,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Excelente investimento com 9 kitnets alugadas no bairro Cidade Nova em Itajaí Localização aproximada Cidade Nova, Itajaí/SC 280m² 11 12 1 R$ 1.600.000IPTUR$ 57",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-11-quartos-com-garagem-sc-itajai-cidade-nova-500m2-RS1600000/id-46533523/",
+     "preco": 1600000,
+     "area": 280,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 68m² 2 2 1 R$ 490.000IPTUR$ 43",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-74m2-RS490000/id-48245739/",
+     "preco": 490000,
+     "area": 68,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Sobrado com 2 dormitórios à venda, 100 m² por R$ 680.000,00 - Cidade Nova - Itajaí/SC Localização aproximada Cidade Nova, Itajaí/SC 100m² 2 2 1 R$ 680.000IPTUR$ 92",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-270m2-RS680000/id-29479223/",
+     "preco": 680000,
+     "area": 100,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 dormitórios à venda, 50 m² por R$ 210.000,00 - Cidade Nova - Itajaí/SC Localização aproximada Cidade Nova, Itajaí/SC 50m² 2 1 1 R$ 210.000IPTUR$ 120",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-sc-itajai-cidade-nova-61m2-RS210000/id-44039530/",
+     "preco": 210000,
+     "area": 50,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Cidade Nova, Itajaí Localização aproximada Cidade Nova, Itajaí/SC 170m² 3 1 1 R$ 460.000IPTUR$ 757",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-sc-itajai-cidade-nova-215m2-RS460000/id-30454078/",
+     "preco": 460000,
+     "area": 170,
+     "quartos": 3,
+     "leilao": false
+    }
+   ]
+  },
+  {
+   "chave": "zuk-38480-241144",
+   "uf": "SC",
+   "fonte": "Portal Zuk",
+   "vendedor": "Portal Zuk (Banco Bradesco S/A)",
+   "tipo": "Apartamento",
+   "cidade": "Joinville",
+   "bairro": "Floresta",
+   "titulo": "em leilão - Avenida Antônio Ramos Alvim, 1095 - Joinville/SC - Banco Bradesco S/A | Z38325",
+   "endereco": "Avenida Antônio Ramos Alvim, 1095",
+   "modalidade": "Leilão",
+   "preco": 247200.0,
+   "data_leilao": "1º leilão: 06/01/2027 às 11:08; 2º leilão: 08/01/2027 às 11:08",
+   "area": 77.43,
+   "area_maior": null,
+   "quartos": null,
+   "vagas": 1,
+   "regra_condominio": "condomínio: conferir no edital",
+   "gravame": false,
+   "ocupado": true,
+   "descricao": "Avenida Antônio Ramos Alvim, Nº: 1095. Apartamento nº 102 (2º pavimento), Condomínio Residencial Village Di Trento, com direito a vaga de garagem nº 12. Áreas totais Priv.: 77,43m², e Total: 102,39m². Matr. 34.472 do 2º CRI de Joinville/SC.",
+   "foto": "https://imagens.portalzuk.com.br/mini/2026/12/8cac5e9c1d9a0fec9c53cc49dd811381.jpg",
+   "link": "https://www.portalzuk.com.br/imovel/sc/joinville/floresta/avenida-antonio-ramos-alvim-1095/38480-241144",
+   "link_caixa": null,
+   "id_caixa": null,
+   "comparaveis": [
+    {
+     "titulo": "Cobertura com 3 dormitórios à venda, 162 m² por R$ 990.000,00 - Floresta - Joinville/SC Localização aproximada Floresta, Joinville/SC 162m² 3 3 2 R$ 990.000CondomínioR$ 500",
+     "link": "https://www.chavesnamao.com.br/imovel/cobertura-a-venda-3-quartos-com-garagem-sc-joinville-floresta-227m2-RS990000/id-48654978/",
+     "preco": 990000,
+     "area": 162,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 3 quartos à venda na Rua João Paul, 280, Floresta, Joinville Rua João Paul, 280 Floresta, Joinville/SC 71m² 3 2 1 R$ 469.000CondomínioR$ 495",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-3-quartos-com-garagem-sc-joinville-floresta-110m2-RS469000/id-46331555/",
+     "preco": 469000,
+     "area": 71,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda no Floresta, Joinville Localização aproximada Floresta, Joinville/SC 50m² 2 1 1 R$ 370.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-89m2-RS370000/id-39618149/",
+     "preco": 370000,
+     "area": 50,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento 100% mobiliado e decorado no Jardins Home Club no bairro Floresta em Joinville/SC. Localização aproximada Floresta, Joinville/SC 72m² 3 1 R$ 599.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-3-quartos-com-garagem-sc-joinville-floresta-72m2-RS599000/id-46857470/",
+     "preco": 599000,
+     "area": 72,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda na Rua Monsenhor Gercino, Floresta, Joinville Rua Monsenhor Gercino Floresta, Joinville/SC 65m² 2 2 1 R$ 484.606",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-87m2-RS484606/id-48780528/",
+     "preco": 484606,
+     "area": 65,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda na Rua Arnaldo Moreira Douat, Floresta, Joinville Rua Arnaldo Moreira Douat Floresta, Joinville/SC 55m² 2 1 1 R$ 350.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-55m2-RS350000/id-49412376/",
+     "preco": 350000,
+     "area": 55,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento desocupado no Residencial Adoratta -Melhor localização do floresta Avenida Antônio Ramos Alvim Floresta, Joinville/SC 50m² 2 1 1 R$ 305.000CondomínioR$ 397",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-0m2-RS305000/id-47167301/",
+     "preco": 305000,
+     "area": 50,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda no Floresta, Joinville Localização aproximada Floresta, Joinville/SC 95m² 2 2 2 R$ 724.745CondomínioR$ 400",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-157m2-RS724745/id-31507501/",
+     "preco": 724745,
+     "area": 95,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Cláudia Marques ImóveisVerificado Apartamento novo, com elevador no Bairro Floresta por apenas R$319.000,00 Rua Elis Regina, 615 Floresta, Joinville/SC 51m² 2 1 1 R$ 319.000CondomínioR$ 392",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-51m2-RS319000/id-46901073/",
+     "preco": 319000,
+     "area": 51,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Candas ImóveisVerificado Apartamento com 2 quartos à venda no Floresta, Joinville Localização aproximada Floresta, Joinville/SC 51m² 2 1 1 R$ 349.000CondomínioR$ 350",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-63m2-RS349000/id-49562128/",
+     "preco": 349000,
+     "area": 51,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Lindo Apartamento todo mobiliado com 2 quartos, com ótimos acabamentos no bairro floresta! Rua Princesa Mafalda Floresta, Joinville/SC 45m² 2 1 1 R$ 275.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-45m2-RS275000/id-39997192/",
+     "preco": 275000,
+     "area": 45,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 3 quartos, Floresta, Joinville - R$ 470 mil, Cod: 411 Localização aproximada Floresta, Joinville/SC 68m² 3 2 1 R$ 470.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-3-quartos-com-garagem-sc-joinville-floresta-102m2-RS470000/id-47365986/",
+     "preco": 470000,
+     "area": 68,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento Com 1 Suíte + 2 Quartos e Móveis Sob Medida localizado no Residencial Floresta 360 no bairro Floresta! Rua Floresta, 360 Floresta, Joinville/SC 76m² 3 2 1 R$ 369.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-3-quartos-com-garagem-sc-joinville-floresta-RS369000/id-39919966/",
+     "preco": 369000,
+     "area": 76,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 1 suíte + 1 dormitório, 2 vagas, 75 m² por R$ 489.000 - Floresta/Divisa com Anita Localização aproximada Floresta, Joinville/SC 75m² 2 2 2 R$ 489.000CondomínioR$ 490",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-117m2-RS489000/id-48913119/",
+     "preco": 489000,
+     "area": 75,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda no Floresta, Joinville , 54 m2 por R$ 295.000 Localização aproximada Floresta, Joinville/SC 54m² 2 1 1 R$ 295.000CondomínioR$ 270",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-80m2-RS295000/id-47699882/",
+     "preco": 295000,
+     "area": 54,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda na Rua Oswaldo Schlemm, 146, Floresta, Joinville Rua Oswaldo Schlemm, 146 Floresta, Joinville/SC 54m² 2 2 1 R$ 370.000CondomínioR$ 347",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-78m2-RS370000/id-47797021/",
+     "preco": 370000,
+     "area": 54,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Thiago Souza Corretor ImóveisVerificado Apartamento com 2 quartos à venda na Rua Santa Maria, 138, Floresta, Joinville Rua Santa Maria, 138 Floresta, Joinville/SC 60m² 2 2 1 R$ 365.000CondomínioR$ 254",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-74m2-RS365000/id-49253327/",
+     "preco": 365000,
+     "area": 60,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Seu primeiro imóvel pode estar mais perto do que você imagina Rua Santa Catarina, 1756 Floresta, Joinville/SC 47m² 2 1 R$ 214.000CondomínioR$ 165",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-sc-joinville-floresta-47m2-RS214000/id-45937603/",
+     "preco": 214000,
+     "area": 47,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com dois quartos floresta Excelente localização Localização aproximada Floresta, Joinville/SC 52m² 2 1 1 R$ 239.000CondomínioR$ 390",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-RS239000/id-47371548/",
+     "preco": 239000,
+     "area": 52,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos sendo 1 suíte e 2 vagas de garagem no Bairro Floresta por R$510.000,00 Localização aproximada Floresta, Joinville/SC 65m² 2 2 2 R$ 510.000CondomínioR$ 205",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-86m2-RS510000/id-33361457/",
+     "preco": 510000,
+     "area": 65,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda na Rua Elis Regina, 615, Floresta, Joinville Rua Elis Regina, 615 Floresta, Joinville/SC 50m² 2 1 1 R$ 300.000CondomínioR$ 400.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-50m2-RS300000/id-49621068/",
+     "preco": 300000,
+     "area": 50,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 3 quartos à venda na Rua Frederico Mebs, 72, Floresta, Joinville Rua Frederico Mebs, 72 Floresta, Joinville/SC 74m² 3 1 1 R$ 399.000IPTUR$ 37",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-3-quartos-com-garagem-sc-joinville-floresta-109m2-RS399000/id-43335574/",
+     "preco": 399000,
+     "area": 74,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com Suíte e Churrasqueira Residencial Topázio Rua Palhoça, 65 Floresta, Joinville/SC 44m² 2 1 1 R$ 349.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-44m2-RS349000/id-31761577/",
+     "preco": 349000,
+     "area": 44,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda no Floresta, Joinville Localização aproximada Floresta, Joinville/SC 42m² 2 1 1 R$ 250.000CondomínioR$ 280",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-59m2-RS250000/id-48795209/",
+     "preco": 250000,
+     "area": 42,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda na Rua Elis Regina, 615, Floresta, Joinville Rua Elis Regina, 615 Floresta, Joinville/SC 50m² 2 1 1 R$ 352.000IPTUR$ 495",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-89m2-RS352000/id-46690280/",
+     "preco": 352000,
+     "area": 50,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento Semimobiliado com Suíte e Vista Livre no Jardins Joinville Rua João Paul, 280 Floresta, Joinville/SC 84m² 3 2 1 R$ 479.000IPTUR$ 390",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-3-quartos-com-garagem-sc-joinville-floresta-110m2-RS479000/id-43851936/",
+     "preco": 479000,
+     "area": 84,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento novo andar alto no floresta com piscina e salão de festas Localização aproximada Floresta, Joinville/SC 57m² 2 1 1 R$ 285.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-RS285000/id-47861504/",
+     "preco": 285000,
+     "area": 57,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda na Rua Arnaldo Moreira Douat, 231, Floresta, Joinville Rua Arnaldo Moreira Douat, 231 Floresta, Joinville/SC 62m² 2 2 1 R$ 519.000CondomínioR$ 600",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-91m2-RS519000/id-46356665/",
+     "preco": 519000,
+     "area": 62,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 3 quartos à venda na Rua João Paul, 180, Floresta, Joinville Rua João Paul, 180 Floresta, Joinville/SC 85m² 3 2 1 R$ 478.000CondomínioR$ 450",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-3-quartos-com-garagem-sc-joinville-floresta-111m2-RS478000/id-46415931/",
+     "preco": 478000,
+     "area": 85,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento Floresta suite mais dois quartos com área de lazer completa Localização aproximada Floresta, Joinville/SC 72m² 3 2 1 R$ 450.000CondomínioR$ 450",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-3-quartos-com-garagem-sc-joinville-floresta-RS450000/id-43280754/",
+     "preco": 450000,
+     "area": 72,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento amplo com suíte + 2 vagas no Floresta | Sacada com churrasqueira | Excelente localização Rua Santa Catarina, 1930 Floresta, Joinville/SC 76m² 2 2 2 R$ 397.000CondomínioR$ 300",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-94m2-RS397000/id-40774746/",
+     "preco": 397000,
+     "area": 76,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Imperdível Apto novo/ Térreo c/1suíte+2dorm com churrasqueira. 1 vaga coberta, rebaixo gesso, massa corrida , piso laminado madeira Localização aproximada Floresta, Joinville/SC 73m² 3 2 1 R$ 399.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-3-quartos-com-garagem-sc-joinville-floresta-103m2-RS399000/id-39823371/",
+     "preco": 399000,
+     "area": 73,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda na Rua Santa Catarina, 2765, Floresta, Joinville por R$ 325.000 Rua Santa Catarina, 2765 Floresta, Joinville/SC 45m² 2 1 1 R$ 325.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-45m2-RS325000/id-44259351/",
+     "preco": 325000,
+     "area": 45,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda na Rua Professor Clemens Schmidt, 456, Floresta, Joinville Rua Professor Clemens Schmidt, 456 Floresta, Joinville/SC 50m² 2 1 1 R$ 350.303",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-50m2-RS350303/id-34742705/",
+     "preco": 350303,
+     "area": 50,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 1 suíte + 2 dormitórios à venda, 93 m² por R$ 583.518 - Floresta - Joinville/SC Localização aproximada Floresta, Joinville/SC 93m² 3 2 2 R$ 583.518",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-3-quartos-com-garagem-sc-joinville-floresta-93m2-RS583518/id-30663097/",
+     "preco": 583518,
+     "area": 93,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Lindo apartamento no bairro Floresta, ambiente compacto, conservado, rebaixo em gesso em todos os cômodos, oferece conforto, ótima localização, excelente custo-benefício. Além dos benefícios do condom",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-47m2-RS218000/id-40647291/",
+     "preco": 218000,
+     "area": 42,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Imperdível oportunidade de investimento: Apartamento à venda em Floresta, Joinville-SC, 2 quartos, 2 salas, 1 banheiro, 1 vaga, 50,50m². Localização aproximada Floresta, Joinville/SC 50m² 2 1 1 R$ 375",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-73m2-RS375000/id-41531957/",
+     "preco": 375000,
+     "area": 50.5,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda na Rua Olaria, 468, Floresta, Joinville Rua Olaria, 468 Floresta, Joinville/SC 81m² 2 2 2 R$ 495.670",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-108m2-RS495670/id-42077256/",
+     "preco": 495670,
+     "area": 81,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 3 quartos à venda na Rua Frederico Mebs, 72, Floresta, Joinville, 74 m2 por R$ 399.000 Rua Frederico Mebs, 72 Floresta, Joinville/SC 74m² 3 2 1 R$ 399.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-3-quartos-com-garagem-sc-joinville-floresta-104m2-RS399000/id-36912290/",
+     "preco": 399000,
+     "area": 74,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda no Floresta, Joinville Localização aproximada Floresta, Joinville/SC 52m² 2 1 1 R$ 369.000CondomínioR$ 330",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-63m2-RS369000/id-38511007/",
+     "preco": 369000,
+     "area": 52,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Lindo Apartamento com 2 quartos à venda no bairro Santa Catarina em Joinville-SC por R$375.000,00. Avenida Antônio Ramos Alvim, 1044 Floresta, Joinville/SC 50m² 2 1 1 R$ 375.000CondomínioR$ 310",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-85m2-RS375000/id-45034807/",
+     "preco": 375000,
+     "area": 50,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda na Rua Elis Regina, Floresta, Joinville, 50 m2 por R$ 378.381 Rua Elis Regina Floresta, Joinville/SC 50m² 2 1 1 R$ 378.381",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-RS378381/id-34544915/",
+     "preco": 378381,
+     "area": 50,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 1 quarto à venda no Floresta, Joinville Localização aproximada Floresta, Joinville/SC 39m² 1 1 R$ 484.607",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-1-quarto-com-garagem-sc-joinville-floresta-65m2-RS484607/id-46904542/",
+     "preco": 484607,
+     "area": 39,
+     "quartos": 1,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda na Rua Monsenhor Gercino, 85, Floresta, Joinville, 65 m2 por R$ 484.745 Rua Monsenhor Gercino, 85 Floresta, Joinville/SC 65m² 2 2 1 R$ 484.745",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-108m2-RS484745/id-44965738/",
+     "preco": 484745,
+     "area": 65,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "AV4149 Apartamento a venda no Floresta Residencial Florence Rua Elis Regina Floresta, Joinville/SC 51m² 2 1 1 R$ 359.000CondomínioR$ 315",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-63m2-RS359000/id-46648853/",
+     "preco": 359000,
+     "area": 51,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento semimobiliado com 1 suíte mais 1 quarto à venda no bairro Floresta Localização aproximada Floresta, Joinville/SC 58m² 2 2 1 R$ 310.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-71m2-RS310000/id-42788211/",
+     "preco": 310000,
+     "area": 58,
+     "quartos": 1,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda no Floresta, Joinville , 56 m2 por R$ 299.000 Localização aproximada Floresta, Joinville/SC 56m² 2 1 1 R$ 299.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-RS299000/id-48999570/",
+     "preco": 299000,
+     "area": 56,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Imobiliaria VoitenaVerificado4,3 Apartamento à venda no bairro floresta | 2 quartos com possibilidade de 3 | lazer completo | excelente localização Localização aproximada Floresta, Joinville/SC 60m² 2",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-88m2-RS320000/id-45928347/",
+     "preco": 320000,
+     "area": 60,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda no Floresta, Joinville , 50 m2 por R$ 295.000 Localização aproximada Floresta, Joinville/SC 50m² 2 1 1 R$ 295.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-50m2-RS295000/id-39148333/",
+     "preco": 295000,
+     "area": 50,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Feelin ImóveisVerificado Apartamento 2 quartos no Spazio Jovitá, Floresta, Joinville/SC Rua Princesa Mafalda, sn Floresta, Joinville/SC 47m² 2 1 1 R$ 218.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-47m2-RS218000/id-49668665/",
+     "preco": 218000,
+     "area": 47,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento Semimobiliado com 2 Quartos +1 Suíte, Sacada com Churrasqueira no Floresta – Joinville / SC Localização aproximada Floresta, Joinville/SC 93m² 2 1 1 R$ 380.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-93m2-RS380000/id-46253874/",
+     "preco": 380000,
+     "area": 93,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 3 quartos à venda na Rua Gustavo Hoepfner, Floresta, Joinville Rua Gustavo Hoepfner Floresta, Joinville/SC 85m² 3 2 1 R$ 650.000CondomínioR$ 420",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-3-quartos-com-garagem-sc-joinville-floresta-92m2-RS650000/id-29260404/",
+     "preco": 650000,
+     "area": 85,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda na Rua Diamantina, 93, Floresta, Joinville Rua Diamantina, 93 Floresta, Joinville/SC 65m² 2 2 1 R$ 490.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-65m2-RS490000/id-48562968/",
+     "preco": 490000,
+     "area": 65,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda no Floresta, Joinville Localização aproximada Floresta, Joinville/SC 2 1 1 R$ 385.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-RS385000/id-48601260/",
+     "preco": 385000,
+     "area": null,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 3 quartos à venda na Rua Frederico Mebs, 72, Floresta, Joinville Rua Frederico Mebs, 72 Floresta, Joinville/SC 73m² 3 2 1 R$ 399.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-3-quartos-com-garagem-sc-joinville-floresta-RS399000/id-25437171/",
+     "preco": 399000,
+     "area": 73,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 3 quartos à venda no Floresta, Joinville Localização aproximada Floresta, Joinville/SC 93m² 3 23 2 R$ 592.875",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-3-quartos-com-garagem-sc-joinville-floresta-RS592875/id-39618475/",
+     "preco": 592875,
+     "area": 93,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 dormitórios à venda, 51 m² por R$ 417.997,40 - Floresta - Joinville/SC Localização aproximada Floresta, Joinville/SC 51m² 2 1 R$ 417.997",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-64m2-RS417997/id-28791172/",
+     "preco": 417997,
+     "area": 51,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Tassia Moraes ImóveisVerificado Apartamento com 2 quartos à venda no Floresta, Joinville Localização aproximada Floresta, Joinville/SC 2 1 R$ 249.900",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-sc-joinville-floresta-RS249900/id-48527947/",
+     "preco": 249900,
+     "area": null,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento com 2 quartos à venda no Floresta, Joinville Localização aproximada Floresta, Joinville/SC 88m² 2 1 1 R$ 370.000CondomínioR$ 300",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-sc-joinville-floresta-88m2-RS370000/id-41657022/",
+     "preco": 370000,
+     "area": 88,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Apartamento no Floresta, com 3 quartos e com lazer completo e portaria 24h Localização aproximada Floresta, Joinville/SC 72m² 3 2 1 R$ 479.000",
+     "link": "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-3-quartos-com-garagem-sc-joinville-floresta-110m2-RS479000/id-48137118/",
+     "preco": 479000,
+     "area": 72,
+     "quartos": 3,
+     "leilao": false
+    }
+   ]
+  }
+ ],
+ "cidades": [
+  "Itajaí",
+  "Joinville",
+  "Penha"
+ ]
+}
