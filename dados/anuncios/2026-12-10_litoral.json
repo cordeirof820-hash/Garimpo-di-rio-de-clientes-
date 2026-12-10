@@ -1,0 +1,1491 @@
+{
+ "coletado_em": "2026-12-10T18:38:09.028Z",
+ "cidades": [
+  "pr-matinhos",
+  "pr-guaratuba",
+  "pr-pontal-do-parana",
+  "pr-paranagua",
+  "pr-antonina",
+  "pr-morretes",
+  "pr-guaraquecaba"
+ ],
+ "imoveis": [
+  {
+   "chave": "48699617",
+   "fonte": "chavesnamao",
+   "tipo": "Casa",
+   "cidade": "Matinhos",
+   "bairro": "Balneário Riviera",
+   "titulo": "Imóvel com boa estrutura — Casa no Balneário Riviera, Matinhos - PR, Nº 642, 3 quartos, 300m² | Leilão Localização aproximada Riviera, Matinhos/PR 300m² 3 1 R$ 1.300.000",
+   "id_caixa": "1444418298699",
+   "modalidade": "Leilão",
+   "preco": 1300000,
+   "endereco": "Baixar edital e anexosRUA MEDIANEIRA,N. 642 SOB 04 LT 143 QD 7A, BALNEÁRIO RIVIERA - CEP: 83260-000, MATINHOS - PARANA",
+   "area": 205,
+   "area_maior": 300,
+   "quartos": 3,
+   "vagas": null,
+   "regra_condominio": "Sob responsabilidade do comprador",
+   "regra_tributos": "Sob responsabilidade do comprador",
+   "gravame": false,
+   "ocupado": null,
+   "fgts": true,
+   "so_a_vista": false,
+   "descricao": "3 Quartos, Área de Serviço, 5 Wc, Sala, Cozinha, Terraço.",
+   "foto": "https://www.chavesnamao.com.br/imn/1200x0630/N/60/imoveis/65899/48699617/pr-matinhos-avenida-paranagua-casa-sobrado-a-venda-3-quartos-6af2dfa2-1.jpg",
+   "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-pr-matinhos-riviera-205m2-RS1300000/id-48699617/",
+   "link_caixa": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=1444418298699",
+   "comparaveis": [
+    {
+     "titulo": "Casa com 3 quartos à venda na Avenida Paranaguá, Balneário Caravelas, Matinhos, 102 m2 por R$ 860.000 Avenida Paranaguá Balneário Caravelas, Matinhos/PR 102m² 3 1 1 R$ 860.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-balneario-caravelas-RS860000/id-47506861/",
+     "preco": 860000,
+     "area": 102,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Matinhos, 19, Praia Grande, Matinhos, 300 m2 por R$ 3.790.000 Matinhos, 19 Praia Grande, Matinhos/PR 300m² 4 4 4 R$ 3.790.000IPTUR$ 202",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-matinhos-praia-grande-350m2-RS3790000/id-40415276/",
+     "preco": 3790000,
+     "area": 300,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 03 dormitórios e piscina localizada no balneário gaivotas em matinhos Avenida Paranaguá, 782 Centro, Matinhos/PR 109m² 3 2 2 R$ 780.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-centro-RS780000/id-48811624/",
+     "preco": 780000,
+     "area": 109,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Sobrado Triplex Mobiliado de 240m² com 4 Quartos, Piscina e Churrasqueira a 1.400m da Praia Localização aproximada Saint Etiene, Matinhos/PR 240m² 4 3 4 R$ 680.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-matinhos-saint-etiene-240m2-RS680000/id-34188699/",
+     "preco": 680000,
+     "area": 240,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Juvencio Da Silva Ramos, 305, Balneário Flórida, Matinhos Juvencio da Silva Ramos, 305 Balneário Flórida, Matinhos/PR 80m² 2 2 1 R$ 539.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-matinhos-balneario-florida-80m2-RS539000/id-42561704/",
+     "preco": 539000,
+     "area": 80,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa nova documentada à venda em Matinhos, no Rio da Onça, a 2km do centro Localização aproximada Rio da Onça, Matinhos/PR 60m² 2 1 R$ 280.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-pr-matinhos-rio-da-onca-190m2-RS280000/id-44872937/",
+     "preco": 280000,
+     "area": 60,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Rua 17, 26, Saint Etiene, Matinhos Rua 17, 26 Saint Etiene, Matinhos/PR 72m² 3 1 2 R$ 300.000IPTUR$ 762",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-saint-etiene-375m2-RS300000/id-43587242/",
+     "preco": 300000,
+     "area": 72,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda no Bom Retiro, Matinhos Localização aproximada Bom Retiro, Matinhos/PR 112m² 3 3 2 R$ 750.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-bom-retiro-113m2-RS750000/id-34176927/",
+     "preco": 750000,
+     "area": 112,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Sobrado com 3 dormitórios à venda, 105 m² por R$ 600.000,00 - Caiobá - Matinhos/PR Rua Antonina, 657 Caiobá, Matinhos/PR 105m² 3 3 1 R$ 600.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-caioba-RS600000/id-32644268/",
+     "preco": 600000,
+     "area": 105,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Rua África, 76, Albatroz, Matinhos Rua África, 76 Albatroz, Matinhos/PR 80m² 3 2 2 R$ 420.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-albatroz-80m2-RS420000/id-35565719/",
+     "preco": 420000,
+     "area": 80,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Avenida Atlântica, 76, Centro, Matinhos por R$ 420.000 Avenida Atlântica, 76 Centro, Matinhos/PR 94m² 3 3 R$ 420.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-pr-matinhos-centro-94m2-RS420000/id-43825835/",
+     "preco": 420000,
+     "area": 94,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Rua Recife, Balneário Betaras, Matinhos Rua Recife Balneário Betaras, Matinhos/PR 95m² 3 3 2 R$ 300.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-balneario-betaras-300m2-RS300000/id-49268728/",
+     "preco": 300000,
+     "area": 95,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda no Perequê, Matinhos Localização aproximada Perequê, Matinhos/PR 65m² 2 1 1 R$ 570.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-matinhos-pereque-120m2-RS570000/id-44785516/",
+     "preco": 570000,
+     "area": 65,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Sobrado com 3 quartos à venda, 197.00 m2 por R$1780000.00 - - Matinhos/PR Avenida Mandaguari, 947 Centro, Matinhos/PR 197m² 3 1 1 R$ 1.780.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-centro-325m2-RS1780000/id-18622716/",
+     "preco": 178000000,
+     "area": 197,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa Térrea 3 quartos sendo 1 suíte com Piscina Costa Azul Matinhos PR Jardim Eliza Costa Azul, Matinhos/PR 169m² 3 2 1 R$ 690.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-costa-azul-169m2-RS690000/id-44592534/",
+     "preco": 690000,
+     "area": 169,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Sobrado com 5 quartos à venda, 260.00 m2 por R$2100000.00 - Balneario Riviera - Matinhos/PR Avenida Mandaguari, 604 Riviera, Matinhos/PR 260m² 5 1 4 R$ 2.100.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-5-quartos-com-garagem-pr-matinhos-riviera-260m2-RS2100000/id-11704896/",
+     "preco": 210000000,
+     "area": 260,
+     "quartos": 5,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Rua Doutor Gradowski, Balneário Caravelas, Matinhos, 54 m2 por R$ 450.000 Rua Doutor Gradowski Balneário Caravelas, Matinhos/PR 54m² 2 2 4 R$ 450.000CondomínioR$ 100",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-matinhos-balneario-caravelas-120m2-RS450000/id-44695612/",
+     "preco": 450000,
+     "area": 54,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda no Balneário Ipacaraí, Matinhos Localização aproximada Balneário Ipacaraí, Matinhos/PR 73m² 3 2 2 R$ 485.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-balneario-ipacarai-199m2-RS485000/id-27842791/",
+     "preco": 485000,
+     "area": 73,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda no Bom Retiro, Matinhos Localização aproximada Bom Retiro, Matinhos/PR 112m² 3 2 1 R$ 750.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-bom-retiro-112m2-RS750000/id-24600460/",
+     "preco": 750000,
+     "area": 112,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Rua Tocantins, 139, Centro, Matinhos por R$ 350.000 Rua Tocantins, 139 Centro, Matinhos/PR 2 1 2 R$ 350.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-matinhos-centro-RS350000/id-46026383/",
+     "preco": 350000,
+     "area": null,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda no Bom Retiro, Matinhos Localização aproximada Bom Retiro, Matinhos/PR 44m² 3 2 2 R$ 570.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-bom-retiro-160m2-RS570000/id-29481607/",
+     "preco": 570000,
+     "area": 44,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "João Carlos Corretor de ImóveisVerificado Casa com 3 quartos à venda na Rua India, Condomínio Guarujá, Balneário Albatroz, 10, Albatroz, Matinhos Rua India, Condomínio Guarujá, Balneário Albatroz, 10 ",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-albatroz-RS280000/id-48034337/",
+     "preco": 280000,
+     "area": 60,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Carapia,, 153, Centro, Matinhos Carapia,, 153 Centro, Matinhos/PR 61m² 2 1 4 R$ 380.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-matinhos-centro-61m2-RS380000/id-26655185/",
+     "preco": 380000,
+     "area": 61,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Sobrado triplex no litoral com 4 quartos à venda - Matinhos/PR Rua das Monsoes, 3 Balneário Gaivotas, Matinhos/PR 86m² 4 3 2 R$ 599.000IPTUR$ 60",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-matinhos-balneario-gaivotas-86m2-RS599000/id-29831749/",
+     "preco": 599000,
+     "area": 86,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Ipe, 137, Balneário Inajá, Matinhos, 144 m2 por R$ 999.000 Ipe, 137 Balneário Inajá, Matinhos/PR 144m² 3 3 2 R$ 999.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-balneario-inaja-144m2-RS999000/id-38507321/",
+     "preco": 999000,
+     "area": 144,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Matinhos, 000, Sertãozinho, Matinhos Matinhos, 000 Sertãozinho, Matinhos/PR 111m² 3 4 2 R$ 600.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-sertaozinho-115m2-RS600000/id-19215931/",
+     "preco": 600000,
+     "area": 111,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa à venda 3 Quartos, 2 Suites, 2 Vagas, 140M², Centro, Matinhos - PR Rua Califórnia Centro, Matinhos/PR 140m² 3 3 2 R$ 890.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-centro-RS890000/id-18893850/",
+     "preco": 890000,
+     "area": 140,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Gabriel Oelke Corretor de ImóveisVerificado Casa com 4 quartos à venda na Rua Da Saudades, 187, Balneário Flamingo, Matinhos Rua da Saudades, 187 Balneário Flamingo, Matinhos/PR 283m² 4 5 2 R$ 3.390.0",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-matinhos-balneario-flamingo-268m2-RS3390000/id-47226606/",
+     "preco": 3390000,
+     "area": 283,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Um, 61, Albatroz, Matinhos, 59 m2 por R$ 435.000 Um, 61 Albatroz, Matinhos/PR 59m² 2 2 2 R$ 435.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-matinhos-albatroz-59m2-RS435000/id-36372124/",
+     "preco": 435000,
+     "area": 59,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na RUA VIELA 2, 30, Balneário Ipacaraí, Matinhos, 90 m2 por R$ 460.000 Rua Viela 2, 30 Balneário Ipacaraí, Matinhos/PR 90m² 2 2 1 R$ 460.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-matinhos-balneario-ipacarai-90m2-RS460000/id-45493183/",
+     "preco": 460000,
+     "area": 90,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Sobrado com 2 dormitórios à venda (Perto do mar), 73 m² por R$ 470.000 - Caiobá - Matinhos/PR Avenida Juscelino Kubitscheck de Oliveira., 242 Caiobá, Matinhos/PR 73m² 2 3 1 R$ 470.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-matinhos-caioba-73m2-RS470000/id-45847315/",
+     "preco": 470000,
+     "area": 73,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na RUA PITANGA, 574, Mangue Seco, Matinhos, 60 m2 por R$ 340.000 Rua Pitanga, 574 Mangue Seco, Matinhos/PR 60m² 3 1 1 R$ 340.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-mangue-seco-60m2-RS340000/id-47034594/",
+     "preco": 340000,
+     "area": 60,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 7 quartos à venda na Praia Grande, Matinhos Localização aproximada Praia Grande, Matinhos/PR 250m² 7 4 5 R$ 2.500.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-7-quartos-com-garagem-pr-matinhos-praia-grande-318m2-RS2500000/id-10836317/",
+     "preco": 2500000,
+     "area": 250,
+     "quartos": 7,
+     "leilao": false
+    },
+    {
+     "titulo": "Encontre seu cantinho no paraiso litorâneo a 500 metros do mar - casa nova em steel frame Localização aproximada Centro, Matinhos/PR 60m² 2 2 2 R$ 435.000IPTUR$ 150",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-matinhos-centro-297m2-RS435000/id-37699515/",
+     "preco": 435000,
+     "area": 60,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa à venda na Rua B, 104, Perequê, Matinhos Rua B, 104 Perequê, Matinhos/PR 130m² R$ 1.300.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-pr-matinhos-pereque-250m2-RS1300000/id-39991406/",
+     "preco": 1300000,
+     "area": 130,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Doutor Luis Parigot de Souza, 347, Balneário Junara, Matinhos por R$ 1.250.000 Doutor Luis Parigot de Souza, 347 Balneário Junara, Matinhos/PR 467m² 4 3 R$ 1.250.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-pr-matinhos-balneario-junara-467m2-RS1250000/id-30801503/",
+     "preco": 1250000,
+     "area": 467,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Imóvel para venda tem 89 metros quadrados com 3 quartos em Albatroz - Matinhos - PR Avenida Paranaguá, 7889 Centro, Matinhos/PR 89m² 3 3 2 R$ 549.900IPTUR$ 330",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-centro-164m2-RS549900/id-45226567/",
+     "preco": 549900,
+     "area": 89,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Avenida Paranaguá (Balneário Ipacaraí), 6199, Balneário Ipacaraí, Matinhos Avenida Paranaguá (balneário Ipacaraí), 6199 Balneário Ipacaraí, Matinhos/PR 120m² 3 2 R$ 720.0",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-balneario-ipacarai-162m2-RS720000/id-8614510/",
+     "preco": 720000,
+     "area": 120,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Gabriel Ferreira RodriguesVerificado Sobrado com 2 dormitorios com ático localizado em região de moradores perto do mar Avenida Paranaguá, sem numero Balneário Arco Íris, Matinhos/PR 95m² 1 1 1 R$ 250",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-1-quarto-com-garagem-pr-matinhos-balneario-arco-iris-152m2-RS250000/id-47561401/",
+     "preco": 250000,
+     "area": 95,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda no Sertãozinho, Matinhos por R$ 235.000 Localização aproximada Sertãozinho, Matinhos/PR 128m² 2 1 2 R$ 235.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-matinhos-sertaozinho-128m2-RS235000/id-45011959/",
+     "preco": 235000,
+     "area": 128,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa à venda no Centro, Matinhos Localização aproximada Centro, Matinhos/PR R$ 320.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-pr-matinhos-centro-RS320000/id-47270028/",
+     "preco": 320000,
+     "area": null,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Panama, 277, Costa Azul, Matinhos Panama, 277 Costa Azul, Matinhos/PR 95m² 3 2 1 R$ 450.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-costa-azul-95m2-RS450000/id-35974797/",
+     "preco": 450000,
+     "area": 95,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Rua Professor Nílton Viana, 352, Balneário Caravelas, Matinhos Rua Professor Nílton Viana, 352 Balneário Caravelas, Matinhos/PR 53m² 3 2 1 R$ 470.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-balneario-caravelas-RS470000/id-42296370/",
+     "preco": 470000,
+     "area": 53,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Oportunidade no Litoral: Sobrado Mobiliado em Matinhos (Riviera II) Paraná Avenida Sete de Setembro, 361 Riviera, Matinhos/PR 106m² 3 3 3 R$ 790.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-riviera-228m2-RS790000/id-45395838/",
+     "preco": 790000,
+     "area": 106,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa à venda no Centro, Matinhos Localização aproximada Centro, Matinhos/PR 632m² 9 5 R$ 2.400.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-com-garagem-pr-matinhos-centro-682m2-RS2400000/id-30652145/",
+     "preco": 2400000,
+     "area": 632,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Rua m Fialla da Silva, 219, Centro, Matinhos por R$ 519.000 Rua M Fialla da Silva, 219 Centro, Matinhos/PR 2 1 1 R$ 519.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-matinhos-centro-RS519000/id-47048317/",
+     "preco": 519000,
+     "area": null,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Avenida Paranaguá, 183, Monções, Matinhos Avenida Paranaguá, 183 Monções, Matinhos/PR 125m² 3 4 2 R$ 790.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-moncoes-RS790000/id-28665670/",
+     "preco": 790000,
+     "area": 125,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 dormitórios à venda, 56 m² por R$ 295.900,00 - Balneário Praia Grande - Matinhos/PR Rua dos Imigrantes, 859 Praia Grande, Matinhos/PR 56m² 3 2 1 R$ 295.900",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-praia-grande-140m2-RS295900/id-25413441/",
+     "preco": 295900,
+     "area": 56,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Doutor José Rebelo, 472, Caiobá, Matinhos por R$ 3.600.000 Doutor José Rebelo, 472 Caiobá, Matinhos/PR 4 6 8 R$ 3.600.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-matinhos-caioba-RS3600000/id-38261789/",
+     "preco": 3600000,
+     "area": null,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Rua José Campos Hidalgo, 950, Balneário Betaras, Matinhos Rua José Campos Hidalgo, 950 Balneário Betaras, Matinhos/PR 63m² 2 2 2 R$ 410.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-matinhos-balneario-betaras-RS410000/id-49082910/",
+     "preco": 410000,
+     "area": 63,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda em Balneário Inajá, Matinhos Localização aproximada Balneário Inajá, Matinhos/PR 200m² 4 3 3 R$ 595.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-matinhos-balneario-inaja-360m2-RS595000/id-25263667/",
+     "preco": 595000,
+     "area": 200,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda em Balneário Gaivotas, Matinhos Localização aproximada Balneário Gaivotas, Matinhos/PR 82m² 3 2 4 R$ 495.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-balneario-gaivotas-180m2-RS495000/id-44577808/",
+     "preco": 495000,
+     "area": 82,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Rua Presidente Kenedy, 410, Praia Mansa, Matinhos, 252 m2 por R$ 1.500.000 Rua Presidente Kenedy, 410 Praia Mansa, Matinhos/PR 252m² 4 3 3 R$ 1.500.000IPTUR$ 1.581",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-matinhos-praia-mansa-252m2-RS1500000/id-34371479/",
+     "preco": 1500000,
+     "area": 252,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda no Curraes, Matinhos Localização aproximada Curraes, Matinhos/PR 50m² 2 1 2 R$ 450.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-matinhos-curraes-164m2-RS450000/id-25926726/",
+     "preco": 450000,
+     "area": 50,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Rua Rebouças, 216 - Bom Retiro, Matinhos - Pr, Brasil, Bom Retiro, Matinhos Rua Rebouças, 216 - Bom Retiro, Matinhos - Pr, Brasil Bom Retiro, Matinhos/PR 70m² 3 2 2 R$ 45",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-bom-retiro-165m2-RS456000/id-46492077/",
+     "preco": 456000,
+     "area": 70,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Residência de Alto Padrão com Loja Comercial Independente | Piscina | 215 m da Praia | Matinhos/PR Localização aproximada Centro, Matinhos/PR 320m² 6 8 R$ 1.800.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-com-garagem-pr-matinhos-centro-RS1800000/id-44284191/",
+     "preco": 1800000,
+     "area": 320,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Rua Doutor Benedito Amorim, 782, Balneário Gaivotas, Matinhos Rua Doutor Benedito Amorim, 782 Balneário Gaivotas, Matinhos/PR 114m² 3 2 2 R$ 780.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-matinhos-balneario-gaivotas-195m2-RS780000/id-46602583/",
+     "preco": 780000,
+     "area": 114,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Avenida Paranaguá, 6567, Balneário Ipacaraí, Matinhos Avenida Paranaguá, 6567 Balneário Ipacaraí, Matinhos/PR 60m² 2 1 1 R$ 349.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-matinhos-balneario-ipacarai-110m2-RS349000/id-49194081/",
+     "preco": 349000,
+     "area": 60,
+     "quartos": 2,
+     "leilao": false
+    }
+   ]
+  },
+  {
+   "chave": "32374940",
+   "fonte": "chavesnamao",
+   "tipo": "Casa",
+   "cidade": "",
+   "bairro": "ilha-do-mel",
+   "titulo": "Imóvel em local estratégico — Casa em Pontal do Parana - PR, Nº 617, 2 quartos, 102,81m² | Leilão Localização aproximada Ilha do Mel, Pontal do Paraná/PR 102m² 2 1 R$ 283.000",
+   "id_caixa": "1444411439505",
+   "modalidade": "Leilão",
+   "preco": 283000,
+   "endereco": "Baixar edital e anexosRUA ALAMEDA JIMBARUE,N. 617 LT 12 QD 39, PONTAL DO PARANA - CEP: 83255-000, PONTAL DO PARANA - PARANA",
+   "area": 59,
+   "area_maior": 102,
+   "quartos": 2,
+   "vagas": 3,
+   "regra_condominio": "Sob responsabilidade do comprador",
+   "regra_tributos": "Sob responsabilidade do comprador",
+   "gravame": false,
+   "ocupado": null,
+   "fgts": true,
+   "so_a_vista": false,
+   "descricao": "2 Quartos, Wc, Sala, Cozinha.",
+   "foto": "https://www.chavesnamao.com.br/imn/1200x0630/N/60/imoveis/65899/32374940/pr-pontal-do-parana-ilha-do-mel-casa-sobrado-a-venda-2-quartos-6afdf807-1.jpg",
+   "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-pr-pontal-do-parana-ilha-do-mel-59m2-RS283000/id-32374940/",
+   "link_caixa": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=1444411439505",
+   "comparaveis": [
+    {
+     "titulo": "Casa com 4 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 1.490.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 4 3 1 R$ 1.490.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS1490000/id-37090571/",
+     "preco": 1490000,
+     "area": null,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Praça de Embarque, Ilha do Mel, Pontal do Paraná Praça de Embarque Ilha do Mel, Pontal do Paraná/PR 84m² 3 2 1 R$ 740.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS740000/id-43632541/",
+     "preco": 740000,
+     "area": 84,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa para venda em Canoas de 244.00m² com 3 Quartos e 5 Garagens Praça de Embarque, 396 Ilha do Mel, Pontal do Paraná/PR 244m² 3 2 5 R$ 399.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-356m2-RS399000/id-49334847/",
+     "preco": 399000,
+     "area": 0,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 5 quartos à venda na Rua Suíça, 841, Ilha do Mel, Pontal do Paraná, 300 m2 por R$ 2.780.000 Rua Suíça, 841 Ilha do Mel, Pontal do Paraná/PR 300m² 5 6 2 R$ 2.780.000IPTUR$ 322",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-5-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-360m2-RS2780000/id-39481153/",
+     "preco": 2780000,
+     "area": 300,
+     "quartos": 5,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa em Condomínio 100% Mobiliada, 04 suítes, 06 vagas, no Pontal do Parana PR Localização aproximada Ilha do Mel, Pontal do Paraná/PR 272m² 4 6 6 R$ 2.990.000CondomínioR$ 300",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-274m2-RS2990000/id-41533573/",
+     "preco": 2990000,
+     "area": 272,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Ilha do Mel, Pontal do Paraná Localização aproximada Ilha do Mel, Pontal do Paraná/PR 112m² 2 1 R$ 900.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-pr-pontal-do-parana-ilha-do-mel-RS900000/id-31344905/",
+     "preco": 900000,
+     "area": 112,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Conceito CASA A 330m DA PRAIA EM PRAIA DE LESTE | 2 QUARTOS | 1 SUÍTE Localização aproximada Ilha do Mel, Pontal do Paraná/PR 141m² 2 1 R$ 380.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-141m2-RS380000/id-45549736/",
+     "preco": 380000,
+     "area": 141,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa de Praia / Usada para Venda, 4 dormitórios, 1 suíte, 3 banheiros, 3 vagas Rua Fragata, 123 Ilha do Mel, Pontal do Paraná/PR 158m² 4 3 3 R$ 650.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-280m2-RS650000/id-43357507/",
+     "preco": 650000,
+     "area": 158,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Praça de Embarque, Ilha do Mel, Pontal do Paraná, 432 m2 por R$ 1.800.000 Praça de Embarque Ilha do Mel, Pontal do Paraná/PR 432m² 4 5 4 R$ 1.800.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-432m2-RS1800000/id-41324373/",
+     "preco": 1800000,
+     "area": 432,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Rua Elier Martins, 356, Ilha do Mel, Pontal do Paraná, 61 m2 por R$ 555.000 Rua Elier Martins, 356 Ilha do Mel, Pontal do Paraná/PR 61m² 3 3 2 R$ 555.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-77m2-RS555000/id-26596822/",
+     "preco": 555000,
+     "area": 61,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 1 quarto à venda na Ilha do Mel, Pontal do Paraná Localização aproximada Ilha do Mel, Pontal do Paraná/PR 1 1 2 R$ 420.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-1-quarto-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS420000/id-37990394/",
+     "preco": 420000,
+     "area": null,
+     "quartos": 1,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Praça de Embarque, Ilha do Mel, Pontal do Paraná Praça de Embarque Ilha do Mel, Pontal do Paraná/PR 50m² 2 1 2 R$ 390.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS390000/id-40671722/",
+     "preco": 390000,
+     "area": 50,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Rua Tamandaré, 1747, Ilha do Mel, Pontal do Paraná Rua Tamandaré, 1747 Ilha do Mel, Pontal do Paraná/PR 53m² 2 1 1 R$ 320.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-53m2-RS320000/id-38489071/",
+     "preco": 320000,
+     "area": 53,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 5 quartos à venda na 20 de Dezembro, 238, Ilha do Mel, Pontal do Paraná, 400 m2 por R$ 950.000 20 de Dezembro, 238 Ilha do Mel, Pontal do Paraná/PR 400m² 5 3 R$ 950.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-5-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS950000/id-45173476/",
+     "preco": 950000,
+     "area": 400,
+     "quartos": 5,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Ilha do Mel, Pontal do Paraná , 35 m2 por R$ 250.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 35m² 2 1 1 R$ 250.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-82m2-RS250000/id-46993744/",
+     "preco": 250000,
+     "area": 35,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Ilha do Mel, Pontal do Paraná Localização aproximada Ilha do Mel, Pontal do Paraná/PR 85m² 3 3 1 R$ 630.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-85m2-RS630000/id-18426453/",
+     "preco": 630000,
+     "area": 85,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Sobrado à venda no Litoral Paranaense, com excelente localização em Pontal do Paraná-PR. Avenida Grajaú, 200 Ilha do Mel, Pontal do Paraná/PR 90m² 3 1 1 R$ 235.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-90m2-RS235000/id-13780382/",
+     "preco": 235000,
+     "area": 90,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Praça de Embarque, Ilha do Mel, Pontal do Paraná Praça de Embarque Ilha do Mel, Pontal do Paraná/PR 50m² 2 1 2 R$ 440.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS440000/id-29242298/",
+     "preco": 440000,
+     "area": 50,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa de Praia para Venda em Pontal do Paraná, 2 dormitórios, 1 suíte, 1 banheiro, 3 vagas Rua Osmário Peres Dina Ilha do Mel, Pontal do Paraná/PR 100m² 2 1 3 R$ 530.000IPTUR$ 1.500",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-324m2-RS530000/id-40850786/",
+     "preco": 530000,
+     "area": 100,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Rua Juscelino Kubitschek, 742, Ilha do Mel, Pontal do Paraná, 160 m2 por R$ 625.400 Rua Juscelino Kubitschek, 742 Ilha do Mel, Pontal do Paraná/PR 160m² 3 2 3 R$ 625.400",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-312m2-RS625400/id-851242/",
+     "preco": 625400,
+     "area": 160,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 300.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 3 2 R$ 300.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-pr-pontal-do-parana-ilha-do-mel-RS300000/id-34056053/",
+     "preco": 300000,
+     "area": null,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa para venda em Pontal Do Paraná de 151.00m² com 2 Quartos, 1 Suite e 2 Garagens Praça de Embarque Ilha do Mel, Pontal do Paraná/PR 151m² 2 2 2 R$ 350.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-151m2-RS350000/id-49270287/",
+     "preco": 350000,
+     "area": 0,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 6 quartos à venda na Rua Claudio Carlos Gerbelli, Ilha do Mel, Pontal do Paraná, 279 m2 por R$ 515.000 Rua Claudio Carlos Gerbelli Ilha do Mel, Pontal do Paraná/PR 279m² 6 3 2 R$ 515.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-6-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-279m2-RS515000/id-24786444/",
+     "preco": 515000,
+     "area": 279,
+     "quartos": 6,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 1.100.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 4 2 4 R$ 1.100.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS1100000/id-41146939/",
+     "preco": 1100000,
+     "area": null,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa para venda em Marissol de 94.00m² com 3 Quartos, 1 Suite e 1 Garagem Localização aproximada Ilha do Mel, Pontal do Paraná/PR 94m² 3 2 1 R$ 720.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-94m2-RS720000/id-49335540/",
+     "preco": 720000,
+     "area": 0,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 350.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 103m² 3 2 1 R$ 350.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-103m2-RS350000/id-46129753/",
+     "preco": 350000,
+     "area": 103,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Sobrado para venda em Jardim Canadá de 187.00m² com 3 Quartos, 1 Suite e 1 Garagem Localização aproximada Ilha do Mel, Pontal do Paraná/PR 187m² 3 2 1 R$ 1.299.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-187m2-RS1299000/id-49234445/",
+     "preco": 1299000,
+     "area": 0,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 5 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 1.350.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 5 4 4 R$ 1.350.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-5-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS1350000/id-37546606/",
+     "preco": 1350000,
+     "area": null,
+     "quartos": 5,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 1.100.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 3 3 1 R$ 1.100.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS1100000/id-42377555/",
+     "preco": 1100000,
+     "area": null,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa para venda em Balneário Ipê de 186.00m² com 4 Quartos, 1 Suite e 1 Garagem Praça de Embarque, 1156 Ilha do Mel, Pontal do Paraná/PR 186m² 4 2 1 R$ 920.000IPTUR$ 124",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-308m2-RS920000/id-49228288/",
+     "preco": 920000,
+     "area": 0,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Ilha do Mel, Pontal do Paraná , 208 m2 por R$ 650.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 208m² 3 2 3 R$ 650.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS650000/id-42875151/",
+     "preco": 650000,
+     "area": 208,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 1.450.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 3 1 1 R$ 1.450.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS1450000/id-29661167/",
+     "preco": 1450000,
+     "area": null,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa para venda em Balneário Shangrila 2 de 43.00m² com 2 Quartos e 3 Garagens Praça de Embarque, 619 Ilha do Mel, Pontal do Paraná/PR 43m² 2 1 3 R$ 334.900IPTUR$ 33",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-288m2-RS334900/id-49423994/",
+     "preco": 334900,
+     "area": 0,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 2.499.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 2 1 1 R$ 2.499.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS2499000/id-40442485/",
+     "preco": 2499000,
+     "area": null,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 570.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 94m² 2 2 2 R$ 570.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-94m2-RS570000/id-39615046/",
+     "preco": 570000,
+     "area": 94,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 7 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 2.500.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 7 4 8 R$ 2.500.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-7-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS2500000/id-34394656/",
+     "preco": 2500000,
+     "area": null,
+     "quartos": 7,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 365.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 2 1 2 R$ 365.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS365000/id-42256789/",
+     "preco": 365000,
+     "area": null,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 5 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 850.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 5 3 3 R$ 850.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-5-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS850000/id-33017139/",
+     "preco": 850000,
+     "area": null,
+     "quartos": 5,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 1.100.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 4 2 3 R$ 1.100.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS1100000/id-31320691/",
+     "preco": 1100000,
+     "area": null,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 520.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 3 2 1 R$ 520.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS520000/id-40865029/",
+     "preco": 520000,
+     "area": null,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Ilha do Mel, Pontal do Paraná , 190 m2 por R$ 350.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 190m² 2 1 1 R$ 350.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS350000/id-44940313/",
+     "preco": 350000,
+     "area": 190,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Ilha do Mel, Pontal do Paraná , 352 m2 por R$ 680.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 352m² 2 2 1 R$ 680.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS680000/id-45938312/",
+     "preco": 680000,
+     "area": 352,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa para venda em Guaraguaçu de 196.00m² com 3 Quartos, 3 Suites e 3 Garagens Localização aproximada Ilha do Mel, Pontal do Paraná/PR 196m² 3 4 3 R$ 800.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-196m2-RS800000/id-49229064/",
+     "preco": 800000,
+     "area": 0,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Avenida Turquesa, 140, Praia de Santa Terezinha, Pontal do Paraná, 41 m2 por R$ 256.500 Avenida Turquesa, 140 Praia de Santa Terezinha, Pontal do Paraná/PR 41m² 2 2 1 R$ ",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-praia-de-santa-terezinha-109m2-RS256500/id-48048432/",
+     "preco": 256500,
+     "area": 41,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Avenida Brasil, 2.193, Atami, Pontal do Paraná Avenida Brasil, 2.193 Atami, Pontal do Paraná/PR 327m² 4 4 4 R$ 2.950.000CondomínioR$ 123",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-atami-360m2-RS2950000/id-32667980/",
+     "preco": 2950000,
+     "area": 327,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Menino Jesus, 546, Santa Terezinha, Pontal do Paraná Menino Jesus, 546 Santa Terezinha, Pontal do Paraná/PR 85m² 3 2 1 R$ 579.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-santa-terezinha-85m2-RS579000/id-46616448/",
+     "preco": 579000,
+     "area": 85,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Edina BaccinVerificado Casa com 5 quartos à venda na Alameda Artur João de Campos, 160, Pontal do Sul, Pontal do Paraná Alameda Artur João de Campos, 160 Pontal do Sul, Pontal do Paraná/PR 531m² 5 6 6",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-5-quartos-com-garagem-pr-pontal-do-parana-pontal-do-sul-RS2049000/id-48534999/",
+     "preco": 2049000,
+     "area": 531,
+     "quartos": 5,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Avenida Brasil, 652, Atami, Pontal do Paraná Avenida Brasil, 652 Atami, Pontal do Paraná/PR 119m² 3 4 2 R$ 1.290.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-atami-252m2-RS1290000/id-46616452/",
+     "preco": 1290000,
+     "area": 119,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Ruas Shangrila, 1044, Shangri-lá, Pontal do Paraná Ruas Shangrila, 1044 Shangri-lá, Pontal do Paraná/PR 40m² 2 1 2 R$ 249.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-shangri-la-79m2-RS249000/id-35956111/",
+     "preco": 249000,
+     "area": 40,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 6 quartos à venda na Rua Principal, 790, Ipanema, Pontal do Paraná Rua Principal, 790 Ipanema, Pontal do Paraná/PR 286m² 6 3 4 R$ 790.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-6-quartos-com-garagem-pr-pontal-do-parana-ipanema-313m2-RS790000/id-42728844/",
+     "preco": 790000,
+     "area": 286,
+     "quartos": 6,
+     "leilao": false
+    },
+    {
+     "titulo": "Sobrado em condomínio contendo 2 dormitórios - espaço gourmet com churrasqueira. Rua Pau Brasil, 839 Pontal do Sul, Pontal do Paraná/PR 58m² 2 2 1 R$ 399.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-pontal-do-sul-74m2-RS399000/id-46723100/",
+     "preco": 399000,
+     "area": 58,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "GDR Solucões em Investimentos…Verificado4,9 Casa com 2 quartos à venda em Balneário Vila Jacarandá, Pontal do Paraná Tv. Part Wolfe Jardim Jacarandá, Pontal do Paraná/PR 69m² 2 1 4 R$ 295.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-jardim-jacaranda-RS295000/id-48943347/",
+     "preco": 295000,
+     "area": 69,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Avenida Deputado Aníbal Khury, 555, Shangri-lá, Pontal do Paraná Avenida Deputado Aníbal Khury, 555 Shangri-lá, Pontal do Paraná/PR 212m² 3 2 3 R$ 690.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-shangri-la-360m2-RS690000/id-48041563/",
+     "preco": 690000,
+     "area": 212,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Raphaella ImóveisVerificado4,9 Casa com 2 quartos à venda na Rua do Caju, Pontal do Sul, Pontal do Paraná Rua do Caju Pontal do Sul, Pontal do Paraná/PR 50m² 2 1 2 R$ 320.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-pontal-do-sul-120m2-RS320000/id-38831058/",
+     "preco": 320000,
+     "area": 50,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Raphaella ImóveisVerificado4,9 Casa com 3 quartos à venda na Praça de Embarque, Pontal do Sul, Pontal do Paraná Praça de Embarque Pontal do Sul, Pontal do Paraná/PR 221m² 3 2 3 R$ 1.050.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-pontal-do-sul-560m2-RS1050000/id-21366748/",
+     "preco": 1050000,
+     "area": 221,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Rua Principal, 260, Atami, Pontal do Paraná Rua Principal, 260 Atami, Pontal do Paraná/PR 203m² 4 5 5 R$ 1.980.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-atami-360m2-RS1980000/id-30838470/",
+     "preco": 1980000,
+     "area": 203,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Rua Projetada A, 272, Atami, Pontal do Paraná Rua Projetada a, 272 Atami, Pontal do Paraná/PR 228m² 4 3 2 R$ 2.200.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-atami-360m2-RS2200000/id-39137501/",
+     "preco": 2200000,
+     "area": 228,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Rua Dos Paises, 564, Atami, Pontal do Paraná Rua dos Paises, 564 Atami, Pontal do Paraná/PR 113m² 3 2 4 R$ 670.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-atami-360m2-RS670000/id-40761479/",
+     "preco": 670000,
+     "area": 113,
+     "quartos": 3,
+     "leilao": false
+    }
+   ]
+  },
+  {
+   "chave": "32993283",
+   "fonte": "chavesnamao",
+   "tipo": "Casa",
+   "cidade": "",
+   "bairro": "ilha-do-mel",
+   "titulo": "Imóvel em local estratégico — Casa em Pontal do Parana - PR, Nº 617, 2 quartos, 102,81m² | Leilão Rua Alameda Jimbarue Ilha do Mel, Pontal do Paraná/PR 102m² 2 1 R$ 283.000",
+   "id_caixa": "1444411439505",
+   "modalidade": "Leilão",
+   "preco": 283000,
+   "endereco": "Baixar edital e anexosRUA ALAMEDA JIMBARUE,N. 617 LT 12 QD 39, PONTAL DO PARANA - CEP: 83255-000, PONTAL DO PARANA - PARANA",
+   "area": 59,
+   "area_maior": 102,
+   "quartos": 2,
+   "vagas": null,
+   "regra_condominio": "Sob responsabilidade do comprador",
+   "regra_tributos": "Sob responsabilidade do comprador",
+   "gravame": false,
+   "ocupado": null,
+   "fgts": true,
+   "so_a_vista": false,
+   "descricao": "2 Quartos, Wc, Sala, Cozinha.",
+   "foto": "https://www.chavesnamao.com.br/imn/1200x0630/N/60/imoveis/46781/32993283/pr-pontal-do-parana-ilha-do-mel-rua-alameda-jimbarue-casa-sobrado-a-venda-2-quartos-6afd6c9f-1.jpg",
+   "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-pr-pontal-do-parana-ilha-do-mel-59m2-RS283000/id-32993283/",
+   "link_caixa": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=1444411439505",
+   "comparaveis": [
+    {
+     "titulo": "Casa com 4 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 1.490.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 4 3 1 R$ 1.490.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS1490000/id-37090571/",
+     "preco": 1490000,
+     "area": null,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Praça de Embarque, Ilha do Mel, Pontal do Paraná Praça de Embarque Ilha do Mel, Pontal do Paraná/PR 84m² 3 2 1 R$ 740.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS740000/id-43632541/",
+     "preco": 740000,
+     "area": 84,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa para venda em Canoas de 244.00m² com 3 Quartos e 5 Garagens Praça de Embarque, 396 Ilha do Mel, Pontal do Paraná/PR 244m² 3 2 5 R$ 399.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-356m2-RS399000/id-49334847/",
+     "preco": 399000,
+     "area": 0,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 5 quartos à venda na Rua Suíça, 841, Ilha do Mel, Pontal do Paraná, 300 m2 por R$ 2.780.000 Rua Suíça, 841 Ilha do Mel, Pontal do Paraná/PR 300m² 5 6 2 R$ 2.780.000IPTUR$ 322",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-5-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-360m2-RS2780000/id-39481153/",
+     "preco": 2780000,
+     "area": 300,
+     "quartos": 5,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa em Condomínio 100% Mobiliada, 04 suítes, 06 vagas, no Pontal do Parana PR Localização aproximada Ilha do Mel, Pontal do Paraná/PR 272m² 4 6 6 R$ 2.990.000CondomínioR$ 300",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-274m2-RS2990000/id-41533573/",
+     "preco": 2990000,
+     "area": 272,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Ilha do Mel, Pontal do Paraná Localização aproximada Ilha do Mel, Pontal do Paraná/PR 112m² 2 1 R$ 900.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-pr-pontal-do-parana-ilha-do-mel-RS900000/id-31344905/",
+     "preco": 900000,
+     "area": 112,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Conceito CASA A 330m DA PRAIA EM PRAIA DE LESTE | 2 QUARTOS | 1 SUÍTE Localização aproximada Ilha do Mel, Pontal do Paraná/PR 141m² 2 1 R$ 380.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-141m2-RS380000/id-45549736/",
+     "preco": 380000,
+     "area": 141,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa de Praia / Usada para Venda, 4 dormitórios, 1 suíte, 3 banheiros, 3 vagas Rua Fragata, 123 Ilha do Mel, Pontal do Paraná/PR 158m² 4 3 3 R$ 650.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-280m2-RS650000/id-43357507/",
+     "preco": 650000,
+     "area": 158,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Praça de Embarque, Ilha do Mel, Pontal do Paraná, 432 m2 por R$ 1.800.000 Praça de Embarque Ilha do Mel, Pontal do Paraná/PR 432m² 4 5 4 R$ 1.800.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-432m2-RS1800000/id-41324373/",
+     "preco": 1800000,
+     "area": 432,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Rua Elier Martins, 356, Ilha do Mel, Pontal do Paraná, 61 m2 por R$ 555.000 Rua Elier Martins, 356 Ilha do Mel, Pontal do Paraná/PR 61m² 3 3 2 R$ 555.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-77m2-RS555000/id-26596822/",
+     "preco": 555000,
+     "area": 61,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 1 quarto à venda na Ilha do Mel, Pontal do Paraná Localização aproximada Ilha do Mel, Pontal do Paraná/PR 1 1 2 R$ 420.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-1-quarto-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS420000/id-37990394/",
+     "preco": 420000,
+     "area": null,
+     "quartos": 1,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Praça de Embarque, Ilha do Mel, Pontal do Paraná Praça de Embarque Ilha do Mel, Pontal do Paraná/PR 50m² 2 1 2 R$ 390.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS390000/id-40671722/",
+     "preco": 390000,
+     "area": 50,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Rua Tamandaré, 1747, Ilha do Mel, Pontal do Paraná Rua Tamandaré, 1747 Ilha do Mel, Pontal do Paraná/PR 53m² 2 1 1 R$ 320.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-53m2-RS320000/id-38489071/",
+     "preco": 320000,
+     "area": 53,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 5 quartos à venda na 20 de Dezembro, 238, Ilha do Mel, Pontal do Paraná, 400 m2 por R$ 950.000 20 de Dezembro, 238 Ilha do Mel, Pontal do Paraná/PR 400m² 5 3 R$ 950.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-5-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS950000/id-45173476/",
+     "preco": 950000,
+     "area": 400,
+     "quartos": 5,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Ilha do Mel, Pontal do Paraná , 35 m2 por R$ 250.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 35m² 2 1 1 R$ 250.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-82m2-RS250000/id-46993744/",
+     "preco": 250000,
+     "area": 35,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Ilha do Mel, Pontal do Paraná Localização aproximada Ilha do Mel, Pontal do Paraná/PR 85m² 3 3 1 R$ 630.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-85m2-RS630000/id-18426453/",
+     "preco": 630000,
+     "area": 85,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Sobrado à venda no Litoral Paranaense, com excelente localização em Pontal do Paraná-PR. Avenida Grajaú, 200 Ilha do Mel, Pontal do Paraná/PR 90m² 3 1 1 R$ 235.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-90m2-RS235000/id-13780382/",
+     "preco": 235000,
+     "area": 90,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Praça de Embarque, Ilha do Mel, Pontal do Paraná Praça de Embarque Ilha do Mel, Pontal do Paraná/PR 50m² 2 1 2 R$ 440.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS440000/id-29242298/",
+     "preco": 440000,
+     "area": 50,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa de Praia para Venda em Pontal do Paraná, 2 dormitórios, 1 suíte, 1 banheiro, 3 vagas Rua Osmário Peres Dina Ilha do Mel, Pontal do Paraná/PR 100m² 2 1 3 R$ 530.000IPTUR$ 1.500",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-324m2-RS530000/id-40850786/",
+     "preco": 530000,
+     "area": 100,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Rua Juscelino Kubitschek, 742, Ilha do Mel, Pontal do Paraná, 160 m2 por R$ 625.400 Rua Juscelino Kubitschek, 742 Ilha do Mel, Pontal do Paraná/PR 160m² 3 2 3 R$ 625.400",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-312m2-RS625400/id-851242/",
+     "preco": 625400,
+     "area": 160,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 300.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 3 2 R$ 300.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-pr-pontal-do-parana-ilha-do-mel-RS300000/id-34056053/",
+     "preco": 300000,
+     "area": null,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa para venda em Pontal Do Paraná de 151.00m² com 2 Quartos, 1 Suite e 2 Garagens Praça de Embarque Ilha do Mel, Pontal do Paraná/PR 151m² 2 2 2 R$ 350.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-151m2-RS350000/id-49270287/",
+     "preco": 350000,
+     "area": 0,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 6 quartos à venda na Rua Claudio Carlos Gerbelli, Ilha do Mel, Pontal do Paraná, 279 m2 por R$ 515.000 Rua Claudio Carlos Gerbelli Ilha do Mel, Pontal do Paraná/PR 279m² 6 3 2 R$ 515.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-6-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-279m2-RS515000/id-24786444/",
+     "preco": 515000,
+     "area": 279,
+     "quartos": 6,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 1.100.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 4 2 4 R$ 1.100.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS1100000/id-41146939/",
+     "preco": 1100000,
+     "area": null,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa para venda em Marissol de 94.00m² com 3 Quartos, 1 Suite e 1 Garagem Localização aproximada Ilha do Mel, Pontal do Paraná/PR 94m² 3 2 1 R$ 720.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-94m2-RS720000/id-49335540/",
+     "preco": 720000,
+     "area": 0,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 350.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 103m² 3 2 1 R$ 350.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-103m2-RS350000/id-46129753/",
+     "preco": 350000,
+     "area": 103,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Sobrado para venda em Jardim Canadá de 187.00m² com 3 Quartos, 1 Suite e 1 Garagem Localização aproximada Ilha do Mel, Pontal do Paraná/PR 187m² 3 2 1 R$ 1.299.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-187m2-RS1299000/id-49234445/",
+     "preco": 1299000,
+     "area": 0,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 5 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 1.350.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 5 4 4 R$ 1.350.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-5-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS1350000/id-37546606/",
+     "preco": 1350000,
+     "area": null,
+     "quartos": 5,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 1.100.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 3 3 1 R$ 1.100.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS1100000/id-42377555/",
+     "preco": 1100000,
+     "area": null,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa para venda em Balneário Ipê de 186.00m² com 4 Quartos, 1 Suite e 1 Garagem Praça de Embarque, 1156 Ilha do Mel, Pontal do Paraná/PR 186m² 4 2 1 R$ 920.000IPTUR$ 124",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-308m2-RS920000/id-49228288/",
+     "preco": 920000,
+     "area": 0,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Ilha do Mel, Pontal do Paraná , 208 m2 por R$ 650.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 208m² 3 2 3 R$ 650.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS650000/id-42875151/",
+     "preco": 650000,
+     "area": 208,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 1.450.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 3 1 1 R$ 1.450.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS1450000/id-29661167/",
+     "preco": 1450000,
+     "area": null,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa para venda em Balneário Shangrila 2 de 43.00m² com 2 Quartos e 3 Garagens Praça de Embarque, 619 Ilha do Mel, Pontal do Paraná/PR 43m² 2 1 3 R$ 334.900IPTUR$ 33",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-288m2-RS334900/id-49423994/",
+     "preco": 334900,
+     "area": 0,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 2.499.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 2 1 1 R$ 2.499.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS2499000/id-40442485/",
+     "preco": 2499000,
+     "area": null,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 570.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 94m² 2 2 2 R$ 570.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-94m2-RS570000/id-39615046/",
+     "preco": 570000,
+     "area": 94,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 7 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 2.500.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 7 4 8 R$ 2.500.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-7-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS2500000/id-34394656/",
+     "preco": 2500000,
+     "area": null,
+     "quartos": 7,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 365.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 2 1 2 R$ 365.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS365000/id-42256789/",
+     "preco": 365000,
+     "area": null,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 5 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 850.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 5 3 3 R$ 850.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-5-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS850000/id-33017139/",
+     "preco": 850000,
+     "area": null,
+     "quartos": 5,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 1.100.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 4 2 3 R$ 1.100.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS1100000/id-31320691/",
+     "preco": 1100000,
+     "area": null,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Ilha do Mel, Pontal do Paraná por R$ 520.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 3 2 1 R$ 520.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS520000/id-40865029/",
+     "preco": 520000,
+     "area": null,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Ilha do Mel, Pontal do Paraná , 190 m2 por R$ 350.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 190m² 2 1 1 R$ 350.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS350000/id-44940313/",
+     "preco": 350000,
+     "area": 190,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Ilha do Mel, Pontal do Paraná , 352 m2 por R$ 680.000 Localização aproximada Ilha do Mel, Pontal do Paraná/PR 352m² 2 2 1 R$ 680.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-RS680000/id-45938312/",
+     "preco": 680000,
+     "area": 352,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa para venda em Guaraguaçu de 196.00m² com 3 Quartos, 3 Suites e 3 Garagens Localização aproximada Ilha do Mel, Pontal do Paraná/PR 196m² 3 4 3 R$ 800.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-ilha-do-mel-196m2-RS800000/id-49229064/",
+     "preco": 800000,
+     "area": 0,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Avenida Turquesa, 140, Praia de Santa Terezinha, Pontal do Paraná, 41 m2 por R$ 256.500 Avenida Turquesa, 140 Praia de Santa Terezinha, Pontal do Paraná/PR 41m² 2 2 1 R$ ",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-praia-de-santa-terezinha-109m2-RS256500/id-48048432/",
+     "preco": 256500,
+     "area": 41,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Avenida Brasil, 2.193, Atami, Pontal do Paraná Avenida Brasil, 2.193 Atami, Pontal do Paraná/PR 327m² 4 4 4 R$ 2.950.000CondomínioR$ 123",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-atami-360m2-RS2950000/id-32667980/",
+     "preco": 2950000,
+     "area": 327,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Menino Jesus, 546, Santa Terezinha, Pontal do Paraná Menino Jesus, 546 Santa Terezinha, Pontal do Paraná/PR 85m² 3 2 1 R$ 579.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-santa-terezinha-85m2-RS579000/id-46616448/",
+     "preco": 579000,
+     "area": 85,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Edina BaccinVerificado Casa com 5 quartos à venda na Alameda Artur João de Campos, 160, Pontal do Sul, Pontal do Paraná Alameda Artur João de Campos, 160 Pontal do Sul, Pontal do Paraná/PR 531m² 5 6 6",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-5-quartos-com-garagem-pr-pontal-do-parana-pontal-do-sul-RS2049000/id-48534999/",
+     "preco": 2049000,
+     "area": 531,
+     "quartos": 5,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Avenida Brasil, 652, Atami, Pontal do Paraná Avenida Brasil, 652 Atami, Pontal do Paraná/PR 119m² 3 4 2 R$ 1.290.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-atami-252m2-RS1290000/id-46616452/",
+     "preco": 1290000,
+     "area": 119,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 2 quartos à venda na Ruas Shangrila, 1044, Shangri-lá, Pontal do Paraná Ruas Shangrila, 1044 Shangri-lá, Pontal do Paraná/PR 40m² 2 1 2 R$ 249.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-shangri-la-79m2-RS249000/id-35956111/",
+     "preco": 249000,
+     "area": 40,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 6 quartos à venda na Rua Principal, 790, Ipanema, Pontal do Paraná Rua Principal, 790 Ipanema, Pontal do Paraná/PR 286m² 6 3 4 R$ 790.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-6-quartos-com-garagem-pr-pontal-do-parana-ipanema-313m2-RS790000/id-42728844/",
+     "preco": 790000,
+     "area": 286,
+     "quartos": 6,
+     "leilao": false
+    },
+    {
+     "titulo": "Sobrado em condomínio contendo 2 dormitórios - espaço gourmet com churrasqueira. Rua Pau Brasil, 839 Pontal do Sul, Pontal do Paraná/PR 58m² 2 2 1 R$ 399.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-pontal-do-sul-74m2-RS399000/id-46723100/",
+     "preco": 399000,
+     "area": 58,
+     "quartos": null,
+     "leilao": false
+    },
+    {
+     "titulo": "GDR Solucões em Investimentos…Verificado4,9 Casa com 2 quartos à venda em Balneário Vila Jacarandá, Pontal do Paraná Tv. Part Wolfe Jardim Jacarandá, Pontal do Paraná/PR 69m² 2 1 4 R$ 295.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-jardim-jacaranda-RS295000/id-48943347/",
+     "preco": 295000,
+     "area": 69,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Avenida Deputado Aníbal Khury, 555, Shangri-lá, Pontal do Paraná Avenida Deputado Aníbal Khury, 555 Shangri-lá, Pontal do Paraná/PR 212m² 3 2 3 R$ 690.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-shangri-la-360m2-RS690000/id-48041563/",
+     "preco": 690000,
+     "area": 212,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Raphaella ImóveisVerificado4,9 Casa com 2 quartos à venda na Rua do Caju, Pontal do Sul, Pontal do Paraná Rua do Caju Pontal do Sul, Pontal do Paraná/PR 50m² 2 1 2 R$ 320.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-pr-pontal-do-parana-pontal-do-sul-120m2-RS320000/id-38831058/",
+     "preco": 320000,
+     "area": 50,
+     "quartos": 2,
+     "leilao": false
+    },
+    {
+     "titulo": "Raphaella ImóveisVerificado4,9 Casa com 3 quartos à venda na Praça de Embarque, Pontal do Sul, Pontal do Paraná Praça de Embarque Pontal do Sul, Pontal do Paraná/PR 221m² 3 2 3 R$ 1.050.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-pontal-do-sul-560m2-RS1050000/id-21366748/",
+     "preco": 1050000,
+     "area": 221,
+     "quartos": 3,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Rua Principal, 260, Atami, Pontal do Paraná Rua Principal, 260 Atami, Pontal do Paraná/PR 203m² 4 5 5 R$ 1.980.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-atami-360m2-RS1980000/id-30838470/",
+     "preco": 1980000,
+     "area": 203,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 4 quartos à venda na Rua Projetada A, 272, Atami, Pontal do Paraná Rua Projetada a, 272 Atami, Pontal do Paraná/PR 228m² 4 3 2 R$ 2.200.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-pr-pontal-do-parana-atami-360m2-RS2200000/id-39137501/",
+     "preco": 2200000,
+     "area": 228,
+     "quartos": 4,
+     "leilao": false
+    },
+    {
+     "titulo": "Casa com 3 quartos à venda na Rua Dos Paises, 564, Atami, Pontal do Paraná Rua dos Paises, 564 Atami, Pontal do Paraná/PR 113m² 3 2 4 R$ 670.000",
+     "link": "https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-pr-pontal-do-parana-atami-360m2-RS670000/id-40761479/",
+     "preco": 670000,
+     "area": 113,
+     "quartos": 3,
+     "leilao": false
+    }
+   ]
+  }
+ ],
+ "falhas": []
+}
