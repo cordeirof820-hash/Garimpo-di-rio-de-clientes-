@@ -29,6 +29,8 @@ não afirme que algo é "liberado" sem certeza.
   a um número absoluto quando o valor varia caso a caso.
 - Nada que pareça consultoria individual na tela ("no seu caso você tem direito a...").
 
-## Itens obrigatórios do card final
-- Nome (pessoa ou sociedade) e nº de inscrição na OAB.
+## Card final
+- Art. 44 do CED: a publicidade deve trazer o nome (advogada ou sociedade) e o nº de inscrição na OAB.
+  Na prática muitos anúncios omitem, mas é a regra; o jeito discreto é o número pequeno no card final.
+  Decisão da Dra.: recomendar, não impor.
 - Linguagem informativa e discreta.

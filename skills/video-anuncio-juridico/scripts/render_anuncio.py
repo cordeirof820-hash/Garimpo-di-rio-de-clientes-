@@ -244,6 +244,21 @@ def fundo_quadro(cena_fundo, W, H, t, dur):
     return img.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.BILINEAR)
 
 
+def carregar_logo(caminho, altura):
+    """Logo em RGBA com a altura pedida. Fundo branco/claro chapado vira transparente."""
+    img = Image.open(caminho).convert("RGBA")
+    arr = np.array(img)
+    if arr[..., 3].min() == 255:  # sem transparência: apaga o fundo claro
+        claro = (arr[..., :3].min(axis=2) > 235)
+        arr[claro, 3] = 0
+        img = Image.fromarray(arr, "RGBA")
+    caixa = img.getbbox()
+    if caixa:
+        img = img.crop(caixa)
+    esc = altura / img.height
+    return img.resize((max(1, int(img.width * esc)), int(altura)), Image.LANCZOS)
+
+
 def layout_ilustracao(fmt, tipo):
     """(tamanho_px, centro, topo_do_texto) da ilustração; topo_do_texto só vale no vertical."""
     W, H, topo, base = FORMATOS[fmt]
@@ -338,7 +353,7 @@ def montar_cena(cena, fmt, marca):
     elif tipo == "cta":
         fnome = F("bold", 62)
         farea = F("regular", 36)
-        foab = F("regular", 30)
+        foab = F("regular", 26)
         fcta = F("bold", 46)
         blocos = []
         if cena.get("texto"):
@@ -352,7 +367,10 @@ def montar_cena(cena, fmt, marca):
                 blocos.append((texto_misto(l, fx, cena.get("destaque", "")), 0.15 + n * 0.15))
         if cena.get("extras"):
             blocos.append((Image.new("RGBA", (1, int(30 * u))), 0.3))
-        blocos.append((texto_dourado(marca["nome"].upper(), fnome, 4, 4), 0.35))
+        if marca.get("logo"):
+            blocos.append((carregar_logo(marca["logo"], 150 * u * tam), 0.35))
+        else:
+            blocos.append((texto_dourado(marca["nome"].upper(), fnome, 4, 4), 0.35))
         if marca.get("area"):
             blocos.append((texto_simples(marca["area"], farea, CINZA_CLARO), 0.5))
         if marca.get("oab"):
@@ -478,7 +496,11 @@ def renderizar(roteiro, fmt, cenas_info, audio, saida_mp4, capa, rascunho, legen
     u = FORMATOS[fmt][0] / 1080 if vertical else FORMATOS[fmt][1] / 1080
     # marca d'água discreta no alto
     fm = fonte("semibold", int(26 * u))
-    selo = texto_dourado(marca.get("selo", marca["nome"]).upper(), fm, 2, 2)
+    if marca.get("logo"):
+        selo = carregar_logo(marca["logo"], 70 * u)
+        selo.putalpha(selo.getchannel("A").point(lambda v: int(v * 0.9)))
+    else:
+        selo = texto_dourado(marca.get("selo", marca["nome"]).upper(), fm, 2, 2)
     selo_y = int((topo - 90 * u) if vertical else 34 * u)
 
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -560,6 +582,9 @@ def main():
     nome = slug(roteiro.get("titulo", "anuncio"))
     tmp = tempfile.mkdtemp(prefix="anuncio_")
 
+    logo = roteiro["marca"].get("logo")
+    if logo and not os.path.isabs(logo):
+        roteiro["marca"]["logo"] = os.path.join(base_dir, logo)
     cenas = roteiro["cenas"]
     for c in cenas:
         if c.get("imagem") and not os.path.isabs(c["imagem"]):

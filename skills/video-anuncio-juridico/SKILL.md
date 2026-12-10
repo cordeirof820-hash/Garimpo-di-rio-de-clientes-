@@ -26,8 +26,9 @@ Os vídeos podem até servir de base para um anúncio de Reels, mas a linguagem 
   inscrição na palestra (usucapião). O objetivo muda o CTA.
 - **Plataformas**: Meta (9:16), YouTube (16:9; bumper de 6 s se pedirem), TikTok (9:16).
 - **Material**: fotos/imagens que ela queira usar (opcional), música (opcional), gravação da voz dela (opcional).
-- **Dados fixos** do escritório: nome, nº da OAB e contato. Se o nº da OAB não estiver no pedido nem em
-  conversa anterior, **pergunte**. Nunca invente o número; até lá, deixe "OAB/UF 00.000" e avise.
+- **Dados fixos** do escritório: Fernanda Cordeiro Advocacia, logo e contato. O art. 44 do Código de Ética
+  pede nome e nº de inscrição na OAB (da advogada ou da sociedade) na publicidade: recomende manter o número
+  pequeno no card final, mas a decisão é da Dra. Nunca invente o número; se ela não quiser, omita o campo `oab`.
 
 Se o pedido já tem o suficiente (ex.: "faz um anúncio de inventário extrajudicial pro Meta"), não segure
 o trabalho com perguntas: escreva o roteiro com premissas sensatas e diga quais foram.
@@ -59,7 +60,7 @@ Dra. tenha pedido para aprovar antes. Ajustes depois são baratos: é só editar
 ## Passo 3: gerar o vídeo
 
 1. Escreva o roteiro em JSON (modelo completo em `exemplos/roteiro-exemplo.json`). Campos:
-   - `marca`: `nome`, `selo` (marca d'água no alto), `area`, `oab`, `contato`.
+   - `marca`: `nome`, `selo` (marca d'água no alto, em texto), `logo` (arquivo da logo: substitui o selo no alto e o nome no card final; PNG com fundo transparente é o ideal, fundo branco é removido sozinho), `area`, `oab` (aparece pequeno e discreto no card final), `contato`.
    - `voz`: `{"nome": "pt-BR-FranciscaNeural", "velocidade": "+8%"}` (voz feminina; masculina: `pt-BR-AntonioNeural`),
      ou `{"arquivo": "voz-dra.m4a"}` para usar a gravação dela (aí as `duracao` das cenas devem bater com a fala),
      ou `{"ativa": false}` para vídeo sem voz.
