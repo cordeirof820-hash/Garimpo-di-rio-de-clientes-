@@ -177,10 +177,7 @@ def alertas(im: dict, r: dict, c: dict) -> list[str]:
                      "a reserva de 10% da conta pode não bastar.")
     if im.get("gravame"):
         a.append("Anúncio informa penhora/gravame/indisponibilidade na matrícula.")
-    if im.get("ocupado") is True:
-        a.append("Ocupado: conta já inclui desocupação e +6 meses.")
-    elif im.get("ocupado") is None:
-        a.append("Ocupação: O anúncio não informa; a pré-viabilidade considera desocupado.")
+    a.append("Ocupação: A conta considera o imóvel ocupado (desocupação e +6 meses), como regra do escritório.")
     if im.get("preco") and r.get("venda_estimada") and im["preco"] < 0.35 * r["venda_estimada"] / 0.9:
         a.append("Preço muito abaixo dos anúncios do bairro: Na pré-análise documental, confirmar o padrão e o "
                  "estado do imóvel e a localização exata dentro do bairro.")

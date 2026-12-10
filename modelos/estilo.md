@@ -28,3 +28,6 @@
 
 11. Valor mínimo de arrematação: R$ 180 mil (a assessoria é 6% da arrematação; abaixo disso o trabalho
     não compensa). Preferência por CASAS. Vale para o radar de todos os clientes, salvo pedido da Dra.
+
+12. Ocupação: SEMPRE considerar o imóvel ocupado na conta (desocupação R$ 10 mil + 6 meses), mesmo que o
+    anúncio diga desocupado.

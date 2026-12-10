@@ -380,7 +380,8 @@ def roi_estimado(im: dict, c: dict, custos: dict) -> dict:
     venda_direta = "direta" in norm(im["modalidade"])
     comissao = 0 if venda_direta else custos["comissao_leiloeiro"]
     area = im["area_privativa"] or im["area_total"] or 0
-    ocupado = (im.get("detalhe") or {}).get("ocupado") is True
+    # regra da Dra. (10/12/2026): SEMPRE considerar o imóvel ocupado (desocupação + 6 meses)
+    ocupado = c.get("sempre_ocupado", True) or (im.get("detalhe") or {}).get("ocupado") is True
     casa_simples = ("casa" in norm(im.get("tipo") or "") and c.get("reforma_casa_simples") is not None
                     and area and area <= c.get("area_max_casa_simples", 90))
     reforma = (c["reforma_casa_simples"] if casa_simples
