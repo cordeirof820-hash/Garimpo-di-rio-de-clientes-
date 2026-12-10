@@ -144,3 +144,22 @@ python robo/garimpo.py --sem-detalhe   # mais rápido, não abre a página de ca
 - Data do leilão, FGTS, financiamento e ocupação são lidos da página do imóvel em "melhor esforço":
   se vier "—", conferir no link.
 - Nunca inventar número. ROI do robô é **estimativa**; o número que vai ao cliente sai da viabilidade.
+
+## 7. Formato de entrega ao cliente (desde 10/12/2026)
+
+Três degraus, para não gastar viabilidade em leilão que some:
+
+1. **Radar semanal** (sem token): `robo/coletar_anuncios.js` coleta os imóveis de leilão/Caixa
+   (via Chaves na Mão, que republica a Caixa com o número oficial) e os anúncios comuns do
+   bairro; `robo/radar.py` gera um PDF por cliente com até 8 imóveis: foto, descrição,
+   endereço + mapa, link da Caixa e do anúncio, valor de mercado conservador (P25 do bairro,
+   teto de 2x o preço), lance máximo para o ROI do cliente, ROI no preço, capital total e alertas.
+   - PRÉ-VIÁVEL: fecha no preço atual. ACOMPANHAR: lance máximo >= 75% do preço.
+   - Apartamento da Caixa: reserva de 10% da avaliação para condomínio (regra do edital);
+     se o edital diz condomínio integral, alerta para consultar o TJPR.
+2. **Pré-viabilidade de 1 página**: só nos imóveis que o cliente marcar (edital, matrícula,
+   ocupação, 3 comparáveis, eproc/TJPR rápido) -> segue ou descarta.
+3. **Viabilidade completa / dossiê**: 7 a 3 dias antes do leilão, depois de conferir que o
+   leilão continua ativo.
+
+Tarefa agendada: segunda-feira 06h47 (Brasília) roda o radar e envia os PDFs.
