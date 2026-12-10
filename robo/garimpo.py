@@ -384,7 +384,8 @@ def roi_estimado(im: dict, c: dict, custos: dict) -> dict:
     reforma = (c["reforma_fixa"] if c.get("reforma_fixa") is not None else area * c["reforma_m2"]) \
         + (c["custo_desocupacao"] if ocupado else 0)
     venda = aval * (1 - custos["desconto_liquidez"])
-    meses = c["meses_revenda"] + (c["meses_extra_ocupado"] if ocupado else 0)
+    meses_cid = {norm(k): v for k, v in (c.get("meses_revenda_por_cidade") or {}).items()}
+    meses = meses_cid.get(norm(im["cidade"]), c["meses_revenda"]) + (c["meses_extra_ocupado"] if ocupado else 0)
     carregamento = (c["carregamento_mensal_fixo"] if c.get("carregamento_mensal_fixo") is not None
                     else venda * custos["carregamento_mensal"]) * meses
 

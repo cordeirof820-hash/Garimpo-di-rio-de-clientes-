@@ -2,7 +2,7 @@ nome: "Rozemir e Claudinei"      # grafia confirmada pela Dra.; sempre os dois n
 ativo: true
 desde: 2026-12-08
 
-# ---- Onde: Curitiba + Região Metropolitana (29 municípios) + Ponta Grossa
+# ---- Onde: Curitiba + Região Metropolitana + Ponta Grossa + Litoral paranaense
 ufs: [PR]
 cidades:
   - Curitiba
@@ -35,6 +35,14 @@ cidades:
   - Tijucas do Sul
   - Tunas do Paraná
   - Ponta Grossa
+  # Litoral paranaense (confirmado pela Dra. em 10/12/2026)
+  - Paranaguá
+  - Matinhos
+  - Guaratuba
+  - Pontal do Paraná
+  - Antonina
+  - Morretes
+  - Guaraqueçaba
 
 # ---- O quê: casas e apartamentos (apartamento só com pouca dívida de condomínio)
 tipos: [casa, apartamento]
@@ -54,6 +62,14 @@ meta_semanal: 6
 meta_participacao: 1
 finalidade: revenda            # confirmado
 pagamento: a vista             # confirmado: à vista (sem financiamento/FGTS)
+meses_revenda_por_cidade:      # litoral: revenda mais lenta e sazonal
+  Paranaguá: 18
+  Matinhos: 18
+  Guaratuba: 18
+  Pontal do Paraná: 18
+  Antonina: 18
+  Morretes: 18
+  Guaraqueçaba: 18
 meses_revenda: 12              # Caixa; leilão judicial costuma ser 18-24 meses
 reforma_fixa: 20000            # como no relatório de 06/11/2026
 carregamento_mensal_fixo: 800  # IPTU + manutenção por mês
