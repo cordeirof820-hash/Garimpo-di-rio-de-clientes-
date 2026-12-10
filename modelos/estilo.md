@@ -17,3 +17,6 @@
    (desconto de venda rápida). Teto: 2x o preço da Caixa. Na planilha de viabilidade, nunca
    lançar o valor médio de anúncio como valor de venda.
 8. Reforma: casa simples (até 90 m² construídos) = R$ 5 mil. Casa maior ou apartamento: R$ 20 mil (perfil do cliente).
+
+9. Abaixo de 30% de ROI o imóvel não aparece em nada: nem no relatório, nem na mensagem para a Dra.
+   (nada de "o que chegou mais perto"). Se nenhum passou, escrever só que nenhum passou.
