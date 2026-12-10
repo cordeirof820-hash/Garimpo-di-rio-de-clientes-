@@ -1,0 +1,54 @@
+nome: "Barley"
+ativo: false                   # cliente INATIVO (Dra., 10/12/2026): radar não roda; ativar quando ela pedir
+desde: 2026-12-10
+# Padrão passado pela Dra. em 10/12/2026 (áudio)
+ufs: [PR]
+regiao_texto: "Curitiba, Região Metropolitana e Ponta Grossa"
+cidades:
+  - Curitiba
+  - Adrianópolis
+  - Agudos do Sul
+  - Almirante Tamandaré
+  - Araucária
+  - Balsa Nova
+  - Bocaiúva do Sul
+  - Campina Grande do Sul
+  - Campo do Tenente
+  - Campo Largo
+  - Campo Magro
+  - Cerro Azul
+  - Colombo
+  - Contenda
+  - Doutor Ulysses
+  - Fazenda Rio Grande
+  - Itaperuçu
+  - Lapa
+  - Mandirituba
+  - Piên
+  - Pinhais
+  - Piraquara
+  - Quatro Barras
+  - Quitandinha
+  - Rio Branco do Sul
+  - Rio Negro
+  - São José dos Pinhais
+  - Tijucas do Sul
+  - Tunas do Paraná
+  - Ponta Grossa
+tipos: [casa, apartamento]
+preco_max: 150000              # arrematação ATÉ R$ 150 mil
+lance_min: 0                   # exceção à regra dos R$ 180 mil: o teto dele é R$ 150 mil
+capital_max: 250000            # operação completa (lance + todos os custos) até R$ 250 mil
+roi_min: 30
+aceita_ocupado: true
+finalidade: revenda
+pagamento: a vista             # NÃO quer financiamento
+meses_revenda: 12
+reforma_fixa: 20000
+reforma_casa_simples: 5000
+area_max_casa_simples: 90
+carregamento_mensal_fixo: 800
+palavras_excluir: [fração, "nua propriedade", "direitos sobre", "direitos de"]
+observacoes: |
+  - Cliente exigente. Arrematação até R$ 150 mil; com todos os custos, até R$ 250 mil. À vista.
+  - Curitiba, Região Metropolitana e Ponta Grossa.
