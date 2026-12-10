@@ -20,3 +20,8 @@
 
 9. Abaixo de 30% de ROI o imóvel não aparece em nada: nem no relatório, nem na mensagem para a Dra.
    (nada de "o que chegou mais perto"). Se nenhum passou, escrever só que nenhum passou.
+
+10. Comparáveis: só anúncio do MESMO bairro (o link tem que trazer o bairro; a página do portal mistura
+    vizinhos), mesma metragem e MESMO PADRÃO. Casa antiga/ruim não se compara com casa nova: se o preço sair
+    abaixo de 40% da estimativa, o imóvel não vai ao radar; vai para a lista interna CONFERIR_PADRAO
+    (olhar a foto e comparar com as casas antigas do bairro).

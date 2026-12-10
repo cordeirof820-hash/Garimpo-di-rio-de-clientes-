@@ -80,8 +80,12 @@ def valor_mercado(im: dict) -> tuple[float | None, int, str]:
     area, q = im.get("area"), im.get("quartos")
     if area and area < 25 and (q or 0) >= 2:
         return None, 0, "área do anúncio inconsistente"  # ex.: 20 m² com 4 quartos
+    # MESMO bairro de verdade: a página de bairro do portal mistura bairros vizinhos,
+    # então só vale o anúncio cujo link traz o bairro do imóvel
+    marca = "-" + re.sub(r"[^a-z0-9]+", "-", g.norm(im.get("bairro") or "")).strip("-") + "-"
     comps = [c for c in im.get("comparaveis", [])
              if c.get("preco") and c["preco"] > 30000 and not c.get("leilao")
+             and marca != "--" and marca in (c.get("link") or "")
              and (not q or not c.get("quartos") or abs(c["quartos"] - q) <= 1)]
     valor, n, metodo = None, 0, "sem comparáveis suficientes: A APURAR"
     if area:
@@ -92,7 +96,7 @@ def valor_mercado(im: dict) -> tuple[float | None, int, str]:
                 valor, n = statistics.quantiles(par, n=4)[0] * area, len(par)
                 metodo = f"P25 do R$/m² dos anúncios do bairro, {rot}"
                 break
-    if valor is None and q:
+    if valor is None and q and not area:   # só sem área no anúncio; com área a regra é mesma metragem
         mq = [c["preco"] for c in comps if c.get("quartos") == q]
         if len(mq) >= MIN_COMPARAVEIS:
             valor, n, metodo = statistics.quantiles(mq, n=4)[0], len(mq), f"P25 dos anúncios com {q} quartos"
@@ -341,6 +345,20 @@ def main() -> int:
         if not c.get("ativo", True) or c["slug"].startswith("exemplo"):
             continue
         itens = classificar(lista, c, cfg["custos"])
+        # trava: preço abaixo de 40% da estimativa quase sempre é casa antiga/ruim comparada com casa nova.
+        # Não vai sozinho ao cliente: sai numa lista interna para olhar foto e padrão antes.
+        conferir = [it for it in itens if it["im"]["preco"] < 0.40 * it["mercado"]]
+        if conferir:
+            arq = PASTA_RADAR / f"{hoje}_{c['slug']}_CONFERIR_PADRAO.csv"
+            arq.parent.mkdir(parents=True, exist_ok=True)
+            with open(arq, "w", encoding="utf-8-sig") as f:
+                f.write("numero_caixa;preco;mercado_estimado;roi;link_caixa;anuncio;endereco\n")
+                for it in conferir:
+                    b = it["bruto"]
+                    f.write(f"{b.get('id_caixa') or ''};{it['im']['preco']:.0f};{it['mercado']:.0f};"
+                            f"{it['calc']['roi'] * 100:.0f}%;{b.get('link_caixa') or ''};{b['link']};{it['im']['endereco']}\n")
+            print(f"  {len(conferir)} imóvel(is) com preço suspeito (conferir foto/padrão) -> {arq}")
+            itens = [it for it in itens if it not in conferir]
         faltam = [it for it in itens if not it["data"]]
         if faltam:
             # relatório vai pronto: sem data, o imóvel não entra no PDF; a lista sai para a equipe
