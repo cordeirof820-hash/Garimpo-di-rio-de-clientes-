@@ -1,0 +1,76 @@
+{
+  "titulo": "Inventario parado",
+  "formatos": [
+    "9x16",
+    "16x9"
+  ],
+  "marca": {
+    "nome": "Fernanda Cordeiro",
+    "selo": "Fernanda Cordeiro Advocacia",
+    "area": "Advogada | Inventário e Planejamento Sucessório"
+  },
+  "voz": {
+    "nome": "pt-BR-FranciscaNeural",
+    "velocidade": "+15%"
+  },
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "texto": "O inventário da sua\nfamília está parado?",
+      "ilustracao": [
+        "familia",
+        "casa_travada"
+      ],
+      "fala": "O inventário da sua família está parado? Veja o que isso causa.",
+      "duracao": 2.5
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Inventário parado",
+      "itens": [
+        "Imóvel travado: não vende nem regulariza",
+        "Imposto sobre o valor atual dos bens",
+        "Desgaste entre os herdeiros"
+      ],
+      "ilustracao": [
+        "casa_travada",
+        "grafico_alta",
+        "conflito"
+      ],
+      "ilustracao_opcoes": {
+        "texto": "valor do imóvel"
+      },
+      "fala": "O imóvel fica travado, sem venda nem regularização. O imposto é calculado sobre o valor atual. E a família se desgasta.",
+      "duracao": 2.5
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Inventário extrajudicial",
+      "texto": "Com acordo entre os herdeiros, pode ser feito em cartório.",
+      "destaque": "em cartório",
+      "ilustracao": [
+        "cartorio",
+        "documento"
+      ],
+      "ilustracao_opcoes": {
+        "texto": "ESCRITURA",
+        "carimbo": "OK"
+      },
+      "fala": "Com acordo entre os herdeiros, dá pra fazer em cartório.",
+      "duracao": 2.5
+    },
+    {
+      "tipo": "cta",
+      "texto": "Tem inventário parado na família?",
+      "extras": [
+        "Salve e envie para quem precisa.",
+        "Comenta INVENTÁRIO que eu te explico."
+      ],
+      "destaque": "INVENTÁRIO",
+      "botao": "Agende a análise do seu caso",
+      "ilustracao": "conversa",
+      "fala": "Salve e envie pra quem precisa. Comenta inventário que eu te explico.",
+      "duracao": 2.5
+    }
+  ]
+}

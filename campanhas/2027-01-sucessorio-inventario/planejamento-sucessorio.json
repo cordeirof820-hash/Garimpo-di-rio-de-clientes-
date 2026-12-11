@@ -1,0 +1,91 @@
+{
+  "titulo": "Planejamento sucessorio ITCMD PR",
+  "formatos": [
+    "9x16",
+    "16x9"
+  ],
+  "marca": {
+    "nome": "Fernanda Cordeiro",
+    "selo": "Fernanda Cordeiro Advocacia",
+    "area": "Advogada | Inventário e Planejamento Sucessório"
+  },
+  "voz": {
+    "nome": "pt-BR-FranciscaNeural",
+    "velocidade": "+15%"
+  },
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "texto": "Vai deixar imóveis\npara os seus filhos?",
+      "ilustracao": [
+        "familia",
+        "casa_presente"
+      ],
+      "fala": "Vai deixar imóveis para os seus filhos? Atenção ao imposto da herança.",
+      "duracao": 2.5
+    },
+    {
+      "tipo": "texto",
+      "titulo": "ITCMD no Paraná",
+      "texto": "Hoje é 4%. A reforma obriga alíquotas progressivas, com teto de 8%.",
+      "destaque": "4% 8%",
+      "ilustracao": "aliquota",
+      "fala": "No Paraná, o ITCMD hoje é de quatro por cento. Mas a reforma obriga alíquotas progressivas, com teto de oito.",
+      "duracao": 2.5
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Planejamento sucessório",
+      "itens": [
+        "Doação com reserva de usufruto",
+        "Organização dos bens em vida",
+        "Prevenção de conflitos na família"
+      ],
+      "ilustracao": [
+        "casa_presente",
+        "documento",
+        "balanca"
+      ],
+      "ilustracao_opcoes": {
+        "texto": "DOAÇÃO",
+        "carimbo": "OK"
+      },
+      "fala": "Com planejamento, você doa com usufruto, organiza os bens e evita conflitos.",
+      "duracao": 2.5
+    },
+    {
+      "tipo": "texto",
+      "texto": "Planejar enquanto a regra atual vale pode fazer diferença.",
+      "destaque": "regra atual",
+      "ilustracao": [
+        "ampulheta",
+        "calendario"
+      ],
+      "ilustracao_opcoes": {
+        "meses": [
+          "JAN",
+          "FEV",
+          "MAR",
+          "ABR",
+          "MAI",
+          "JUN"
+        ]
+      },
+      "fala": "Planejar enquanto a regra atual vale pode fazer diferença.",
+      "duracao": 2.5
+    },
+    {
+      "tipo": "cta",
+      "texto": "Quer planejar a sucessão da família?",
+      "extras": [
+        "Salve e envie para quem tem imóveis.",
+        "Comenta PLANEJAR que eu te explico."
+      ],
+      "destaque": "PLANEJAR",
+      "botao": "Agende a análise do seu caso",
+      "ilustracao": "conversa",
+      "fala": "Salve e envie pra quem tem imóveis. Comenta planejar que eu te explico.",
+      "duracao": 2.5
+    }
+  ]
+}

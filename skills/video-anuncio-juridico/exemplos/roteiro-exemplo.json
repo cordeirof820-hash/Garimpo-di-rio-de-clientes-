@@ -1,0 +1,77 @@
+{
+  "titulo": "Arrematar imovel em leilao com seguranca",
+  "formatos": [
+    "9x16",
+    "16x9"
+  ],
+  "marca": {
+    "nome": "Fernanda Cordeiro",
+    "selo": "Fernanda Cordeiro Advocacia",
+    "area": "Advogada | Direito Imobiliário e Leilões",
+    "oab": "OAB/PR 00.000",
+    "contato": "Link na página · WhatsApp do escritório"
+  },
+  "voz": {
+    "nome": "pt-BR-FranciscaNeural",
+    "velocidade": "+8%"
+  },
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "texto": "Vai arrematar um imóvel em leilão?\nLeia o edital antes do lance.",
+      "fala": "Vai arrematar um imóvel em leilão? Antes de dar o lance, leia o edital com atenção.",
+      "duracao": 3.5,
+      "ilustracao": [
+        "lupa",
+        "documento"
+      ]
+    },
+    {
+      "tipo": "lista",
+      "titulo": "O que conferir no edital",
+      "itens": [
+        "Dívidas de IPTU e condomínio",
+        "Se o imóvel está ocupado",
+        "Prazo e forma de pagamento"
+      ],
+      "fala": "Confira quem paga as dívidas de IPTU e condomínio, se o imóvel está ocupado e as condições de pagamento.",
+      "duracao": 6,
+      "ilustracao": [
+        "documento",
+        "casa_travada",
+        "calendario"
+      ],
+      "ilustracao_opcoes": {
+        "texto": "EDITAL"
+      }
+    },
+    {
+      "tipo": "numero",
+      "destaque": "5%",
+      "texto": "é a comissão do leiloeiro em muitos editais, além do lance",
+      "fala": "E lembre que, em muitos editais, a comissão do leiloeiro é de cinco por cento, paga além do lance.",
+      "duracao": 4.5,
+      "ilustracao": "grafico_alta"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Análise jurídica",
+      "texto": "A análise do edital e da matrícula ajuda você a decidir com mais segurança.",
+      "destaque": "mais segurança",
+      "fala": "A análise jurídica do edital e da matrícula ajuda você a decidir com mais segurança.",
+      "duracao": 4,
+      "ilustracao": [
+        "balanca",
+        "casa"
+      ]
+    },
+    {
+      "tipo": "cta",
+      "texto": "Quer entender o edital do seu imóvel?",
+      "botao": "Agende a análise do seu caso",
+      "fala": "Agende a análise do seu caso com a nossa equipe.",
+      "duracao": 4,
+      "ilustracao": "conversa"
+    }
+  ]
+}
