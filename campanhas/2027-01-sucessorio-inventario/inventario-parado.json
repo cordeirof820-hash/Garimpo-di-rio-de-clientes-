@@ -16,7 +16,7 @@
   "cenas": [
     {
       "tipo": "gancho",
-      "texto": "Herdou um imóvel e o inventário está parado?",
+      "texto": "Herdou um imóvel\ne o inventário\nestá parado?",
       "ilustracao": [
         "casa_travada",
         "grafico_alta"
