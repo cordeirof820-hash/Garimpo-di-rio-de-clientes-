@@ -394,6 +394,12 @@ def montar_cena(cena, fmt, marca):
         raise ValueError(f"tipo de cena desconhecido: {tipo}")
     for e in els:
         e.x += AX
+    if cena.get("rodape"):  # aviso pequeno (ex.: imagens ilustrativas, valores sem custos)
+        fr = fonte("regular", int(28 * u))
+        im = texto_simples(cena["rodape"], fr, CINZA_CLARO, sombra=False)
+        im.putalpha(im.getchannel("A").point(lambda v: int(v * 0.85)))
+        y = (base + 120 * u) if vertical else (H - 115 * u)
+        els.append(Elemento(im, (W - im.width) // 2, y, 0.3, "sobe"))
     return els
 
 
@@ -419,7 +425,8 @@ def legenda_img(texto, fmt):
 def legendas_da_cena(c):
     ini = c.get("_fala_ini", 0.0)
     dur = c.get("_fala_dur", c["_dur"])
-    return [(a + ini, b + ini, txt) for a, b, txt in blocos_legenda(c.get("fala", ""), dur)]
+    texto = c.get("legenda") or c.get("fala", "")  # "legenda" = como escrever (ex.: R$ 179 mil)
+    return [(a + ini, b + ini, txt) for a, b, txt in blocos_legenda(texto, dur)]
 
 
 def blocos_legenda(fala, dur, max_palavras=6):

@@ -91,6 +91,11 @@ Dra. tenha pedido para aprovar antes. Ajustes depois são baratos: é só editar
        ("Por quanto você acha que vendemos essa casa?") → valor de compra sobre as fotos do antes → antes/depois
        → valor de venda → por que a análise jurídica importa → CTA. Imóvel de cliente: sem endereço, com
        autorização; valores com a ressalva de que não incluem reforma, impostos e comissões.
+     - Sem fotos reais do imóvel? Conte a história com os desenhos `casa_velha`, `casa_reforma` (a velha vira
+       a reformada; opção `virada`), `casa_nova`, `martelo` (leilão; opção `texto`) e `placa_vendido`, com
+       `rodape: "Imagens ilustrativas."`. Nunca gere foto realista inventada e apresente como o imóvel real.
+     - `legenda`: como a fala aparece escrita (ex.: fala "cento e setenta e nove mil", legenda "R$ 179 mil").
+     - `rodape`: aviso pequeno no pé da cena (ex.: "Valores sem custos de reforma, impostos e comissões.").
      - Qualquer cena aceita `imagem` (foto de fundo, escurecida, com zoom lento), mas prefira os desenhos.
 2. Rode (precisa de Python com Pillow e numpy, e ffmpeg; `pip install edge-tts` para a locução):
    ```bash

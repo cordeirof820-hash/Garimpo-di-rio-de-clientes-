@@ -339,11 +339,107 @@ def lupa(c, t, o):
     c.linha([(x + 13 * math.cos(a), y + 13 * math.sin(a)), (x + 26 * math.cos(a), y + 26 * math.sin(a))], OURO, 4.5)
 
 
+# ---------------------------------------------------------------- história de imóvel (leilão e reforma)
+def _casa_velha(c, t):
+    c.ret(24, 46, 76, 86, fill=(70, 66, 60, 255), out=(130, 120, 100, 255))
+    c.poli([(16, 49), (50, 18), (84, 49)], fill=(60, 56, 50, 255), out=(130, 120, 100, 255))
+    c.poli([(50, 18), (58, 25), (54, 27)], fill=(36, 34, 32, 255), out=None)  # telha faltando
+    for x in (30, 59):  # janelas quebradas
+        c.ret(x, 55, x + 11, 66, fill=(30, 30, 30, 255), out=(130, 120, 100, 255), lw=1.2, r=0.4)
+        c.linha([(x + 1, 56), (x + 6, 61), (x + 3, 65)], (150, 150, 150, 255), 0.7)
+        c.linha([(x + 6, 61), (x + 10, 58)], (150, 150, 150, 255), 0.7)
+    c.ret(45, 64, 55, 86, fill=(60, 48, 36, 255), out=(130, 120, 100, 255), lw=1.2, r=0.4)
+    c.linha([(44, 68), (56, 80)], (120, 100, 70, 255), 2.2)  # tábuas na porta
+    c.linha([(56, 68), (44, 80)], (120, 100, 70, 255), 2.2)
+    c.linha([(66, 48), (62, 56), (68, 63), (64, 72)], (40, 38, 36, 255), 0.8)  # rachadura
+    c.linha([(27, 74), (31, 79), (28, 84)], (40, 38, 36, 255), 0.8)
+    for i in range(9):  # mato balançando
+        x = 18 + i * 8
+        dx = math.sin(t * 3 + i) * 1.5
+        c.linha([(x, 88), (x + dx - 2, 80 + (i % 3) * 2)], (96, 110, 60, 255), 1.0)
+        c.linha([(x, 88), (x + dx + 2, 81 + (i % 2) * 3)], (96, 110, 60, 255), 1.0)
+    c.linha([(10, 88), (90, 88)], (110, 100, 80, 255), 1.0)
+
+
+def _casa_nova(c, t):
+    _casa(c, t)
+    for x in (20, 80):  # arbustos
+        c.circ(x, 84, 6, fill=(70, 110, 60, 255), out=OURO, lw=0.8)
+    c.linha([(10, 89), (90, 89)], OURO, 1.0)
+
+
+def casa_velha(c, t, o):
+    _casa_velha(c, t)
+
+
+def casa_nova(c, t, o):
+    _casa_nova(c, t)
+    brilhos(c, t, [(12, 26), (88, 22), (92, 60), (8, 62)])
+
+
+def casa_reforma(c, t, o):
+    """Casa velha que se transforma na reformada (linha dourada varrendo)."""
+    virada = o.get("virada", 1.0)
+    k = max(0.0, min(1.0, (t - virada) / 0.9))
+    k = k * k * (3 - 2 * k)
+    velha, nova = Tela(c.N // SS), Tela(c.N // SS)
+    _casa_velha(velha, t)
+    _casa_nova(nova, t)
+    c.img.alpha_composite(velha.img)
+    if k > 0:
+        wx = int(c.N * k)
+        c.img.paste((0, 0, 0, 0), (0, 0, wx, c.N))
+        c.img.paste(nova.img.crop((0, 0, wx, c.N)), (0, 0))
+        if k < 1:
+            c.d.rectangle([wx - c.w(0.6), c.w(8), wx + c.w(0.6), c.w(94)], fill=OURO_CLARO)
+            brilhos(c, t * 2, [(wx / c.k, 20), (wx / c.k, 50), (wx / c.k, 80)])
+    if k >= 1:
+        brilhos(c, t, [(12, 26), (88, 22), (92, 60)])
+
+
+def martelo(c, t, o):
+    """Martelo de leilão batendo (bate duas vezes)."""
+    c.ret(18, 80, 62, 88, fill=OURO_ESC, out=OURO, lw=1.2, r=1.5)  # base
+    fase = t % 1.1
+    ang = -35 + 35 * min(1, fase / 0.25) if fase < 0.25 else -35 * min(1, (fase - 0.25) / 0.6)
+    ang = math.radians(ang)
+    px, py = 78, 70  # pivô na ponta do cabo
+
+    def rot(x, y):
+        dx, dy = x - px, y - py
+        return (px + dx * math.cos(ang) - dy * math.sin(ang), py + dx * math.sin(ang) + dy * math.cos(ang))
+    cabo = [rot(x, y) for x, y in [(42, 67), (78, 67), (78, 72), (42, 72)]]
+    cabeca = [rot(x, y) for x, y in [(26, 58), (46, 58), (46, 81), (26, 81)]]
+    c.poli(cabo, fill=(120, 80, 40, 255), out=OURO, lw=1)
+    c.poli(cabeca, fill=OURO, out=OURO_ESC, lw=1.2)
+    if 0.2 < fase < 0.45:  # impacto
+        a = int(255 * (1 - (fase - 0.2) / 0.25))
+        for dx, dy in ((-14, -6), (-16, 2), (14, -6), (16, 2)):
+            c.linha([(40 + dx * 0.6, 78 + dy * 0.6), (40 + dx, 78 + dy)], (247, 226, 160, a), 1.2)
+    if o.get("texto"):
+        c.texto(50, 20, o["texto"], 9, OURO_CLARO)
+
+
+def placa_vendido(c, t, o):
+    k = Tela(int(c.N / SS * 0.62))
+    _casa_nova(k, t)
+    c.colar(k, 36, 50)
+    ang = math.sin(t * 2.5) * 4
+    p = Tela(int(c.N / SS * 0.5))
+    p.ret(48, 30, 52, 100, fill=(120, 80, 40, 255), out=OURO, lw=1)
+    p.ret(10, 30, 90, 62, fill=OURO, out=OURO_ESC, lw=1.5, r=2)
+    p.texto(50, 46, o.get("texto", "VENDIDO"), 13, (40, 30, 10, 255))
+    esc = back_out(t / 0.4)
+    c.colar(p, 72, 64, ang, max(0.01, esc))
+
+
 ILUSTRACOES = {
     "casa": casa, "casa_travada": casa_travada, "casa_presente": casa_presente,
     "familia": familia, "conflito": conflito, "documento": documento, "cartorio": cartorio,
     "aliquota": aliquota, "ampulheta": ampulheta, "calendario": calendario,
     "grafico_alta": grafico_alta, "balanca": balanca, "conversa": conversa, "lupa": lupa,
+    "casa_velha": casa_velha, "casa_nova": casa_nova, "casa_reforma": casa_reforma,
+    "martelo": martelo, "placa_vendido": placa_vendido,
 }
 
 

@@ -1,0 +1,93 @@
+{
+  "titulo": "Casa leilao 179 vendida 385",
+  "formatos": [
+    "9x16",
+    "16x9"
+  ],
+  "marca": {
+    "nome": "Fernanda Cordeiro",
+    "selo": "Fernanda Cordeiro Advocacia",
+    "area": "Advogada | Leilão de Imóveis"
+  },
+  "voz": {
+    "nome": "pt-BR-FranciscaNeural",
+    "velocidade": "+15%"
+  },
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "texto": "Por quanto você acha que vendemos essa casa?",
+      "ilustracao": [
+        "casa_nova",
+        "casa_velha"
+      ],
+      "fala": "Por quanto você acha que vendemos essa casa?",
+      "duracao": 2.5
+    },
+    {
+      "tipo": "numero",
+      "destaque": "R$ 179 MIL",
+      "texto": "arrematada em leilão, neste estado",
+      "ilustracao": [
+        "martelo",
+        "casa_velha"
+      ],
+      "ilustracao_opcoes": {
+        "texto": "LEILÃO"
+      },
+      "rodape": "Imagens ilustrativas.",
+      "fala": "Ela foi arrematada em leilão por cento e setenta e nove mil, neste estado.",
+      "duracao": 2.5,
+      "legenda": "Ela foi arrematada em leilão por R$ 179 mil, neste estado."
+    },
+    {
+      "tipo": "texto",
+      "texto": "Depois da reforma, ficou assim.",
+      "destaque": "ficou assim",
+      "ilustracao": "casa_reforma",
+      "ilustracao_opcoes": {
+        "virada": 0.6
+      },
+      "fala": "Depois da reforma, ficou assim.",
+      "duracao": 3.0
+    },
+    {
+      "tipo": "numero",
+      "destaque": "R$ 385 MIL",
+      "texto": "foi o valor da venda",
+      "ilustracao": "placa_vendido",
+      "rodape": "Valores sem custos de reforma, impostos e comissões.",
+      "fala": "E foi vendida por trezentos e oitenta e cinco mil.",
+      "duracao": 2.5,
+      "legenda": "E foi vendida por R$ 385 mil."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Por trás do resultado",
+      "texto": "Leilão tem oportunidade e tem risco. A análise jurídica vem antes do lance.",
+      "destaque": "antes do lance",
+      "ilustracao": [
+        "lupa",
+        "balanca"
+      ],
+      "ilustracao_opcoes": {
+        "texto": "EDITAL"
+      },
+      "fala": "Leilão tem oportunidade, mas também tem risco. Por isso a análise jurídica vem antes do lance.",
+      "duracao": 2.5
+    },
+    {
+      "tipo": "cta",
+      "texto": "Quer arrematar com segurança?",
+      "extras": [
+        "Salve e envie para quem investe.",
+        "Comenta LEILÃO que eu te explico."
+      ],
+      "destaque": "LEILÃO",
+      "botao": "Agende a análise do seu caso",
+      "ilustracao": "conversa",
+      "fala": "Salve e envie pra quem investe. Comenta leilão que eu te explico.",
+      "duracao": 2.5
+    }
+  ]
+}
