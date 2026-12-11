@@ -22,7 +22,7 @@ import tempfile
 import unicodedata
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ilustracoes  # noqa: E402
@@ -280,7 +280,7 @@ def montar_cena(cena, fmt, marca):
     u = W / 1080 if vertical else H / 1080  # unidade de escala
     els = []
     AX, AW, tam = 0, W, 1.0  # área do texto (desloca quando há ilustração)
-    if cena.get("ilustracao"):
+    if cena.get("ilustracao") or cena.get("fotos") or cena.get("antes"):
         if vertical:
             meio = (layout_ilustracao(fmt, tipo)[2] + base) / 2
             tam = 0.92 if tipo != "cta" else 0.86
@@ -338,7 +338,11 @@ def montar_cena(cena, fmt, marca):
             y += alt_item[n] + 44 * u * tam
 
     elif tipo == "numero":
-        fn = F("extrabold", 230 if vertical else 210)
+        tam_num = 230 if vertical else 210
+        fn = F("extrabold", tam_num)
+        while fn.getlength(cena["destaque"]) > larg and tam_num > 60:
+            tam_num -= 8
+            fn = F("extrabold", tam_num)
         num = texto_dourado(cena["destaque"], fn, 6, 6)
         f = F("semibold", 54)
         linhas = [texto_simples(l, f, BRANCO) for l in quebrar(cena.get("texto", ""), f, larg)]
@@ -539,6 +543,118 @@ def srt_tempo(s):
     return f"{int(h):02d}:{int(m):02d}:{int(s):02d},{int(round((s % 1) * 1000)):03d}"
 
 
+# ---------------------------------------------------------------- fotos (imóveis)
+_cache_fotos = {}
+
+
+def preparar_foto(caminho, W, H):
+    """Foto em tela cheia (cobre o quadro com folga para o movimento), levemente realçada."""
+    chave = (caminho, W, H)
+    if chave not in _cache_fotos:
+        img = Image.open(caminho)
+        try:
+            from PIL import ImageOps
+            img = ImageOps.exif_transpose(img)
+        except Exception:
+            pass
+        img = img.convert("RGB")
+        esc = max(W * 1.18 / img.width, H * 1.18 / img.height)
+        img = img.resize((int(img.width * esc), int(img.height * esc)), Image.LANCZOS)
+        img = ImageEnhance.Contrast(img).enhance(1.06)
+        img = ImageEnhance.Color(img).enhance(1.08)
+        _cache_fotos[chave] = img
+    return _cache_fotos[chave]
+
+
+def quadro_foto(img, W, H, t, dur, modo=0):
+    """Movimento de câmera sobre a foto: 0 aproxima, 1 afasta, 2 desliza p/ direita, 3 desliza p/ cima."""
+    p = max(0.0, min(1.0, t / max(dur, 0.1)))
+    z = {0: 1 + 0.12 * p, 1: 1.12 - 0.12 * p}.get(modo % 4, 1.06)
+    s = min(img.width / W, img.height / H) / z
+    cw, ch = int(W * s), int(H * s)
+    folga_x, folga_y = img.width - cw, img.height - ch
+    x0, y0 = folga_x / 2, folga_y / 2
+    if modo % 4 == 2:
+        x0 = folga_x * (0.15 + 0.7 * p)
+    elif modo % 4 == 3:
+        y0 = folga_y * (0.85 - 0.7 * p)
+    x0, y0 = int(x0), int(y0)
+    return img.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.BILINEAR)
+
+
+_cache_sombra = {}
+
+
+def sombra_foto(fmt):
+    """Escurece a área do texto (embaixo no 9:16, à direita no 16:9) e um pouco o topo."""
+    if fmt not in _cache_sombra:
+        W, H = FORMATOS[fmt][:2]
+        if H > W:
+            y = np.linspace(0, 1, H)
+            a = np.clip((y - 0.40) / 0.28, 0, 1) * 215 + np.clip((0.12 - y) / 0.12, 0, 1) * 90
+            alfa = np.repeat(a[:, None], W, axis=1)
+        else:
+            x = np.linspace(0, 1, W)
+            a = np.clip((x - 0.36) / 0.22, 0, 1) * 205
+            alfa = np.repeat(a[None, :], H, axis=0)
+        arr = np.zeros((H, W, 4), np.uint8)
+        arr[..., :3] = PRETO
+        arr[..., 3] = alfa.astype(np.uint8)
+        _cache_sombra[fmt] = Image.fromarray(arr, "RGBA")
+    return _cache_sombra[fmt]
+
+
+def etiqueta(txt, fmt, dourada):
+    W, H = FORMATOS[fmt][:2]
+    u = W / 1080 if H > W else H / 1080
+    f = fonte("bold", int(40 * u))
+    if dourada:
+        return caixa_headline(txt, f, True)
+    l, t, r, b = caixa_texto(txt, f)
+    px, py = int(f.size * 0.45), int(f.size * 0.3)
+    img = Image.new("RGBA", (r - l + 2 * px, b - t + 2 * py), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([0, 0, img.width - 1, img.height - 1], radius=int(8 * u), fill=PRETO + (220,))
+    d.text((px - l, py - t), txt, font=f, fill=CINZA_CLARO + (255,))
+    return img
+
+
+def fundo_fotos(c, fmt, t, dur):
+    """Fundo das cenas de imóvel: sequência de fotos ou transição antes/depois."""
+    W, H, topo, base = FORMATOS[fmt]
+    vertical = H > W
+    u = W / 1080 if vertical else H / 1080
+    if c.get("antes"):
+        A = quadro_foto(preparar_foto(c["antes"], W, H), W, H, t, dur, 0)
+        B = quadro_foto(preparar_foto(c["depois"], W, H), W, H, t, dur, 0)
+        tw = c.get("virada", dur * 0.42)
+        k = max(0.0, min(1.0, (t - tw) / 0.8))
+        k = k * k * (3 - 2 * k)
+        wx = int(W * k)
+        frame = A.convert("RGBA")
+        if wx > 0:
+            frame.paste(B.crop((0, 0, wx, H)), (0, 0))
+        frame.alpha_composite(sombra_foto(fmt))
+        if 0 < k < 1:
+            ImageDraw.Draw(frame).rectangle([wx - int(4 * u), 0, wx + int(4 * u), H], fill=DOURADO_CLARO + (255,))
+        lab = etiqueta("DEPOIS" if k >= 0.5 else "ANTES", fmt, k >= 0.5)
+        lx = int(40 * u) if vertical else int(40 * u)
+        ly = int(topo + 10 * u) if vertical else int(110 * u)
+        frame.alpha_composite(lab, (lx, ly))
+        return frame
+    fotos = c["fotos"]
+    n = len(fotos)
+    idx = min(n - 1, int(t / (dur / n)))
+    t_loc = t - idx * dur / n
+    img = quadro_foto(preparar_foto(fotos[idx], W, H), W, H, t_loc, dur / n, c.get("_modo0", 0) + idx)
+    frame = img.convert("RGBA")
+    if t_loc < 0.18 and idx > 0:  # corte com leve flash
+        a = int(120 * (1 - t_loc / 0.18))
+        frame.alpha_composite(Image.new("RGBA", frame.size, (255, 255, 255, a)))
+    frame.alpha_composite(sombra_foto(fmt))
+    return frame
+
+
 def renderizar(roteiro, fmt, cenas_info, audio, saida_mp4, capa, rascunho, legendas_on):
     W, H, topo, base = FORMATOS[fmt]
     if rascunho:
@@ -580,8 +696,11 @@ def renderizar(roteiro, fmt, cenas_info, audio, saida_mp4, capa, rascunho, legen
         n_frames = int(round(dur * FPS))
         for i in range(n_frames):
             t = i / FPS
-            bg = fundo_quadro(fundo_img, *FORMATOS[fmt][:2], t, dur) or canvas_base
-            frame = bg.convert("RGBA")
+            if c.get("fotos") or c.get("antes"):
+                frame = fundo_fotos(c, fmt, t, dur)
+            else:
+                bg = fundo_quadro(fundo_img, *FORMATOS[fmt][:2], t, dur) or canvas_base
+                frame = bg.convert("RGBA")
             frame.alpha_composite(selo, ((frame.width - selo.width) // 2, selo_y))
             if ilus:
                 idx = min(len(ilus) - 1, int(t / (dur / len(ilus))))
@@ -640,9 +759,14 @@ def main():
     if logo and not os.path.isabs(logo):
         roteiro["marca"]["logo"] = os.path.join(base_dir, logo)
     cenas = roteiro["cenas"]
-    for c in cenas:
-        if c.get("imagem") and not os.path.isabs(c["imagem"]):
-            c["imagem"] = os.path.join(base_dir, c["imagem"])
+    abs_ = lambda x: x if os.path.isabs(x) else os.path.join(base_dir, x)
+    for n, c in enumerate(cenas):
+        for k in ("imagem", "antes", "depois"):
+            if c.get(k):
+                c[k] = abs_(c[k])
+        if c.get("fotos"):
+            c["fotos"] = [abs_(f) for f in c["fotos"]]
+            c["_modo0"] = n
 
     # 1) Locução: arquivo pronto (voz da própria advogada) > voz automática > sem voz
     voz_cfg = roteiro.get("voz", {})

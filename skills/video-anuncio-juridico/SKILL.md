@@ -84,6 +84,13 @@ Dra. tenha pedido para aprovar antes. Ajustes depois são baratos: é só editar
        (opção `texto`), `balanca`, `conversa` (celular com mensagens, bom para o CTA), `lupa`.
        Precisa de um desenho novo? Acrescente uma função em `ilustracoes.py` no mesmo estilo e registre em `ILUSTRACOES`.
      - `cta` aceita `extras` (linhas de engajamento acima da assinatura) e `destaque` (palavra em dourado).
+     - **Vídeo de imóvel (fotos da Dra.)**: qualquer cena aceita `fotos` (lista de fotos em tela cheia, com
+       movimento de câmera e troca a cada pedaço da cena; o texto vai para a parte de baixo/direita, sobre sombra)
+       ou `antes` + `depois` (transição com linha dourada varrendo a tela e etiquetas ANTES/DEPOIS; `virada` =
+       segundo da troca). Use fotos do mesmo ângulo no antes/depois. Estrutura que retém: gancho de curiosidade
+       ("Por quanto você acha que vendemos essa casa?") → valor de compra sobre as fotos do antes → antes/depois
+       → valor de venda → por que a análise jurídica importa → CTA. Imóvel de cliente: sem endereço, com
+       autorização; valores com a ressalva de que não incluem reforma, impostos e comissões.
      - Qualquer cena aceita `imagem` (foto de fundo, escurecida, com zoom lento), mas prefira os desenhos.
 2. Rode (precisa de Python com Pillow e numpy, e ffmpeg; `pip install edge-tts` para a locução):
    ```bash
