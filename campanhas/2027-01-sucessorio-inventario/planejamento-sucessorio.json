@@ -16,47 +16,42 @@
   "cenas": [
     {
       "tipo": "gancho",
-      "texto": "Vai deixar imóveis\npara os seus filhos?",
+      "texto": "O imposto da herança\nno Paraná pode dobrar?",
       "ilustracao": [
         "familia",
-        "casa_presente"
+        "aliquota"
       ],
-      "fala": "Vai deixar imóveis para os seus filhos? Atenção ao imposto da herança.",
+      "fala": "O imposto da herança no Paraná pode dobrar? Pode.",
+      "duracao": 2.5
+    },
+    {
+      "tipo": "numero",
+      "destaque": "ATÉ 8%",
+      "texto": "Hoje é 4%. A reforma obriga alíquotas progressivas: patrimônios maiores podem pagar o dobro.",
+      "ilustracao": "aliquota",
+      "fala": "Hoje é quatro por cento. A reforma tributária obriga alíquotas progressivas, e patrimônios maiores podem pagar até oito. O dobro.",
       "duracao": 2.5
     },
     {
       "tipo": "texto",
-      "titulo": "ITCMD no Paraná",
-      "texto": "Hoje é 4%. A reforma obriga alíquotas progressivas, com teto de 8%.",
-      "destaque": "4% 8%",
-      "ilustracao": "aliquota",
-      "fala": "No Paraná, o ITCMD hoje é de quatro por cento. Mas a reforma obriga alíquotas progressivas, com teto de oito.",
-      "duracao": 2.5
-    },
-    {
-      "tipo": "lista",
       "titulo": "Planejamento sucessório",
-      "itens": [
-        "Doação com reserva de usufruto",
-        "Organização dos bens em vida",
-        "Prevenção de conflitos na família"
-      ],
+      "texto": "Quem doa em vida, com usufruto, paga pela regra da data da doação.",
+      "destaque": "regra da data",
       "ilustracao": [
         "casa_presente",
-        "documento",
-        "balanca"
+        "documento"
       ],
       "ilustracao_opcoes": {
         "texto": "DOAÇÃO",
         "carimbo": "OK"
       },
-      "fala": "Com planejamento, você doa com usufruto, organiza os bens e evita conflitos.",
+      "fala": "Quem doa em vida, com reserva de usufruto, paga o imposto pela regra da data da doação.",
       "duracao": 2.5
     },
     {
       "tipo": "texto",
-      "texto": "Planejar enquanto a regra atual vale pode fazer diferença.",
-      "destaque": "regra atual",
+      "texto": "A regra vai mudar. Planejar antes pode fazer diferença.",
+      "destaque": "antes",
       "ilustracao": [
         "ampulheta",
         "calendario"
@@ -71,7 +66,7 @@
           "JUN"
         ]
       },
-      "fala": "Planejar enquanto a regra atual vale pode fazer diferença.",
+      "fala": "A regra vai mudar. Planejar antes pode fazer diferença para a sua família.",
       "duracao": 2.5
     },
     {

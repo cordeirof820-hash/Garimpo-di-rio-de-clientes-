@@ -34,3 +34,14 @@ não afirme que algo é "liberado" sem certeza.
   Na prática muitos anúncios omitem, mas é a regra; o jeito discreto é o número pequeno no card final.
   Decisão da Dra.: recomendar, não impor.
 - Linguagem informativa e discreta.
+
+## Urgência: só a verdadeira
+- Urgência e escassez têm de ser fatos jurídicos reais e vigentes. "A alíquota vai dobrar até junho"
+  sem lei aprovada é informação inverídica (CED/Prov. 205 e publicidade enganosa).
+- ITCMD: aumento só vale no exercício seguinte à lei e após 90 dias. Inventário de quem já faleceu paga a
+  alíquota da data do óbito (Súmula 112 do STF): aumento futuro não atinge inventário parado.
+  O "corra antes que suba" vale para **doação em vida / planejamento sucessório** (paga a regra da data da doação).
+- Urgência verdadeira para inventário parado: imposto sobre o valor atual dos bens (Súmula 113 do STF),
+  imóvel travado para venda/regularização, desgaste familiar.
+- Nº da OAB no anúncio não é "captação ativa": é a identificação que o art. 44 do CED pede. O que caracteriza
+  captação indevida é o conteúdo (promessa, preço, gratuidade, alarmismo, abordagem direta a pessoa determinada).

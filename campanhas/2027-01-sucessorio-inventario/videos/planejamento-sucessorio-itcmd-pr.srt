@@ -1,55 +1,67 @@
 1
-00:00:00,150 --> 00:00:01,361
-Vai deixar imóveis para
+00:00:00,150 --> 00:00:01,303
+O imposto da herança
 
 2
-00:00:01,361 --> 00:00:02,150
-os seus filhos?
+00:00:01,303 --> 00:00:02,572
+no Paraná pode dobrar?
 
 3
-00:00:02,150 --> 00:00:03,729
-Atenção ao imposto da herança.
+00:00:02,572 --> 00:00:02,860
+Pode.
 
 4
-00:00:04,179 --> 00:00:05,413
-No Paraná, o ITCMD hoje
+00:00:03,310 --> 00:00:04,650
+Hoje é quatro por cento.
 
 5
-00:00:05,413 --> 00:00:06,593
-é de quatro por cento.
+00:00:04,650 --> 00:00:06,716
+A reforma tributária obriga alíquotas
 
 6
-00:00:06,593 --> 00:00:08,202
-Mas a reforma obriga alíquotas
+00:00:06,716 --> 00:00:09,005
+progressivas, e patrimônios maiores podem
 
 7
-00:00:08,202 --> 00:00:09,864
-progressivas, com teto de oito.
+00:00:09,005 --> 00:00:09,843
+pagar até oito.
 
 8
-00:00:10,314 --> 00:00:12,408
-Com planejamento, você doa com usufruto,
+00:00:09,843 --> 00:00:10,290
+O dobro.
 
 9
-00:00:12,408 --> 00:00:14,239
-organiza os bens e evita conflitos.
+00:00:10,740 --> 00:00:12,233
+Quem doa em vida, com reserva
 
 10
-00:00:14,689 --> 00:00:16,216
-Planejar enquanto a regra atual
+00:00:12,233 --> 00:00:13,882
+de usufruto, paga o imposto pela
 
 11
-00:00:16,216 --> 00:00:17,497
-vale pode fazer diferença.
+00:00:13,882 --> 00:00:15,118
+regra da data da doação.
 
 12
-00:00:17,947 --> 00:00:18,856
-Salve e envie pra
+00:00:15,568 --> 00:00:16,518
+A regra vai mudar.
 
 13
-00:00:18,856 --> 00:00:19,765
-quem tem imóveis.
+00:00:16,518 --> 00:00:18,365
+Planejar antes pode fazer diferença
 
 14
-00:00:19,765 --> 00:00:21,637
+00:00:18,365 --> 00:00:19,367
+para a sua família.
+
+15
+00:00:19,817 --> 00:00:20,726
+Salve e envie pra
+
+16
+00:00:20,726 --> 00:00:21,636
+quem tem imóveis.
+
+17
+00:00:21,636 --> 00:00:23,508
 Comenta planejar que eu te explico.
