@@ -473,6 +473,40 @@ def gerar_voz(texto, voz, velocidade, destino):
         return False
 
 
+def dividir_gravacao(arquivo, cenas, tmp):
+    """Divide a gravação da própria advogada (uma tomada, com pausa entre os trechos) em um
+    pedaço por cena, cortando nas pausas mais longas. Sem pausas suficientes, divide pelo
+    tamanho do texto de cada fala."""
+    total = duracao_audio(arquivo)
+    r = subprocess.run(["ffmpeg", "-i", arquivo, "-af", "silencedetect=n=-35dB:d=0.35", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    ini = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", r.stderr)]
+    fim = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", r.stderr)]
+    pausas = [(b - a, a, b) for a, b in zip(ini, fim) if a > 0.3 and b < total - 0.3]
+    n = len(cenas)
+    if len(pausas) >= n - 1:
+        escolhidas = sorted(sorted(pausas, reverse=True)[:n - 1], key=lambda x: x[1])
+        inicios = [0.0] + [b - 0.05 for _, a, b in escolhidas]
+        fins = [a + 0.08 for _, a, b in escolhidas] + [total]
+    else:
+        print("AVISO: poucas pausas na gravação; dividindo pelo tamanho do texto.", file=sys.stderr)
+        pesos = [max(1, len(c.get("fala", ""))) for c in cenas]
+        acc, cortes = 0, []
+        for p_ in pesos[:-1]:
+            acc += p_
+            cortes.append(total * acc / sum(pesos))
+        inicios, fins = [0.0] + cortes, cortes + [total]
+    partes = []
+    f = "silenceremove=start_periods=1:start_threshold=-40dB"
+    for i in range(n):
+        out = os.path.join(tmp, f"dra{i}.wav")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", arquivo, "-ss", f"{inicios[i]:.3f}",
+                        "-to", f"{fins[i]:.3f}", "-af", f"highpass=f=80,{f},areverse,{f},areverse",
+                        "-ar", "48000", out], check=True)
+        partes.append(out)
+    return partes
+
+
 def montar_audio(trechos, total, musica, saida, tmp):
     """trechos: [(inicio_s, arquivo)]. Gera trilha final normalizada a -14 LUFS."""
     if not trechos and not musica:
@@ -617,9 +651,14 @@ def main():
     usou_voz = False
     if audio_pronto:
         audio_pronto = audio_pronto if os.path.isabs(audio_pronto) else os.path.join(base_dir, audio_pronto)
-        for c in cenas:
-            c["_dur"] = float(c.get("duracao", 4))
-        trechos = [(0.0, audio_pronto)]
+        partes = dividir_gravacao(audio_pronto, cenas, tmp)
+        t = 0.0
+        for c, arq in zip(cenas, partes):
+            c["_fala_dur"] = duracao_audio(arq)
+            c["_fala_ini"] = 0.15
+            c["_dur"] = max(float(c.get("duracao", 2.5)), c["_fala_dur"] + 0.45)
+            trechos.append((t + 0.15, arq))
+            t += c["_dur"]
         usou_voz = True
     else:
         falhou = False

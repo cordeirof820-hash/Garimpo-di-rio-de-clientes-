@@ -62,7 +62,10 @@ Dra. tenha pedido para aprovar antes. Ajustes depois são baratos: é só editar
 1. Escreva o roteiro em JSON (modelo completo em `exemplos/roteiro-exemplo.json`). Campos:
    - `marca`: `nome`, `selo` (marca d'água no alto, em texto), `logo` (arquivo da logo: substitui o selo no alto e o nome no card final; PNG com fundo transparente é o ideal, fundo branco é removido sozinho), `area`, `oab` (aparece pequeno e discreto no card final), `contato`.
    - `voz`: `{"nome": "pt-BR-FranciscaNeural", "velocidade": "+8%"}` (voz feminina; masculina: `pt-BR-AntonioNeural`),
-     ou `{"arquivo": "voz-dra.m4a"}` para usar a gravação dela (aí as `duracao` das cenas devem bater com a fala),
+     ou `{"arquivo": "voz-dra.m4a"}` para usar a **gravação da própria Dra.**: ela grava todas as falas numa tomada só
+     (gravador do celular), com ~1 s de pausa entre um trecho e outro; o script corta nas pausas mais longas,
+     encaixa cada trecho na sua cena, ajusta a duração e sincroniza a legenda. Mande para ela o texto de cada
+     cena numerado, para ler na ordem e do jeito que está (a legenda segue o texto do roteiro),
      ou `{"ativa": false}` para vídeo sem voz.
    - `musica` (opcional): caminho de um áudio livre de direitos; entra baixinho sob a voz.
    - `cenas`: lista com `tipo` (`gancho` | `texto` | `lista` | `numero` | `cta`), `fala`, `duracao` (mínima, em s) e:
