@@ -285,7 +285,7 @@ def montar_cena(cena, fmt, marca):
     u = W / 1080 if vertical else H / 1080  # unidade de escala
     els = []
     AX, AW, tam = 0, W, 1.0  # área do texto (desloca quando há ilustração)
-    if cena.get("ilustracao") or cena.get("fotos") or cena.get("antes"):
+    if cena.get("ilustracao") or cena.get("fotos") or cena.get("antes") or cena.get("videos"):
         if vertical:
             meio = (layout_ilustracao(fmt, tipo)[2] + base) / 2
             tam = 0.92 if tipo != "cta" else 0.86
@@ -667,6 +667,58 @@ def fundo_fotos(c, fmt, t, dur):
     return frame
 
 
+class ClipeVideo:
+    """Lê um vídeo (banco de imagens) quadro a quadro, já recortado para o formato, em 30 fps.
+    Se o clipe for mais curto que a cena, ele volta ao começo."""
+
+    def __init__(self, caminho, W, H, inicio=0.0, lento=1.0):
+        self.caminho, self.W, self.H, self.inicio, self.lento = caminho, W, H, inicio, lento
+        self.proc = None
+        self._abrir()
+
+    def _abrir(self):
+        if self.proc:
+            self.proc.kill()
+        filtro = (f"setpts={self.lento}*PTS,fps={FPS},scale={self.W}:{self.H}:force_original_aspect_ratio=increase,"
+                  f"crop={self.W}:{self.H},eq=contrast=1.05:saturation=0.85,colorbalance=rs=0.04:bs=-0.04")
+        self.proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", str(self.inicio), "-i", self.caminho,
+                                      "-an", "-vf", filtro, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                                     stdout=subprocess.PIPE)
+
+    def proximo(self):
+        n = self.W * self.H * 3
+        dados = self.proc.stdout.read(n)
+        if len(dados) < n:
+            self._abrir()
+            dados = self.proc.stdout.read(n)
+        return Image.frombytes("RGB", (self.W, self.H), dados)
+
+    def fechar(self):
+        if self.proc:
+            self.proc.kill()
+
+
+def fundo_videos(c, fmt, t, dur, estado):
+    """Fundo com clipes reais: troca de clipe a cada pedaço da cena, com leve flash no corte."""
+    W, H = FORMATOS[fmt][:2]
+    clipes = c["videos"]
+    n = len(clipes)
+    idx = min(n - 1, int(t / (dur / n)))
+    if estado.get("idx") != idx:
+        if estado.get("clipe"):
+            estado["clipe"].fechar()
+        item = clipes[idx]
+        cam, ini = (item, 0.0) if isinstance(item, str) else (item["arquivo"], float(item.get("inicio", 0)))
+        estado["clipe"] = ClipeVideo(cam, W, H, ini, float(c.get("camera_lenta", 1.0)))
+        estado["idx"] = idx
+    frame = estado["clipe"].proximo().convert("RGBA")
+    t_loc = t - idx * dur / n
+    if t_loc < 0.15 and idx > 0:
+        frame.alpha_composite(Image.new("RGBA", frame.size, (255, 255, 255, int(110 * (1 - t_loc / 0.15)))))
+    frame.alpha_composite(sombra_foto(fmt))
+    return frame
+
+
 def renderizar(roteiro, fmt, cenas_info, audio, saida_mp4, capa, rascunho, legendas_on):
     W, H, topo, base = FORMATOS[fmt]
     if rascunho:
@@ -702,10 +754,13 @@ def renderizar(roteiro, fmt, cenas_info, audio, saida_mp4, capa, rascunho, legen
             ilus = [ilus]
         ilus_px, ilus_c, _ = layout_ilustracao(fmt, c.get("tipo"))
         leg_cache = {}
+        estado_video = {}
         n_frames = int(round(dur * FPS))
         for i in range(n_frames):
             t = i / FPS
-            if c.get("fotos") or c.get("antes"):
+            if c.get("videos"):
+                frame = fundo_videos(c, fmt, t, dur, estado_video)
+            elif c.get("fotos") or c.get("antes"):
                 frame = fundo_fotos(c, fmt, t, dur)
             else:
                 bg = fundo_quadro(fundo_img, *FORMATOS[fmt][:2], t, dur) or canvas_base
@@ -737,6 +792,8 @@ def renderizar(roteiro, fmt, cenas_info, audio, saida_mp4, capa, rascunho, legen
             if rascunho:
                 out = out.resize((W, H), Image.BILINEAR)
             proc.stdin.write(out.tobytes())
+        if estado_video.get("clipe"):
+            estado_video["clipe"].fechar()
         t_global += dur
     proc.stdin.close()
     proc.wait()
@@ -777,6 +834,8 @@ def main():
         for k in ("imagem", "antes", "depois"):
             if c.get(k):
                 c[k] = abs_(c[k])
+        if c.get("videos"):
+            c["videos"] = [abs_(v) if isinstance(v, str) else {**v, "arquivo": abs_(v["arquivo"])} for v in c["videos"]]
         if c.get("fotos"):
             c["fotos"] = [abs_(f) for f in c["fotos"]]
             c["_modo0"] = n

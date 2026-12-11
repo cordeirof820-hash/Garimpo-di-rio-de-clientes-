@@ -93,6 +93,15 @@ Dra. tenha pedido para aprovar antes. Ajustes depois são baratos: é só editar
        ("Por quanto você acha que vendemos essa casa?") → valor de compra sobre as fotos do antes → antes/depois
        → valor de venda → por que a análise jurídica importa → CTA. Imóvel de cliente: sem endereço, com
        autorização; valores com a ressalva de que não incluem reforma, impostos e comissões.
+     - **Vídeos reais de banco (Pexels)**: qualquer cena aceita `videos` (lista de .mp4; ou
+       `{"arquivo": ..., "inicio": s}`), que rodam em movimento no fundo, trocando de clipe a cada pedaço da
+       cena; `camera_lenta: 1.5` deixa mais lento. Baixe com
+       `python scripts/banco_videos.py "family keys new home" --orientacao portrait --qtd 2 --saida <pasta>/banco`
+       (busque em **inglês**; `--orientacao landscape` para o 16:9; `--pular N` para variar). Escolha clipes
+       sóbrios (pessoas, casas, chaves, documentos, assinatura), sem marca, logotipo ou rosto em close de
+       destaque; nunca apresente o clipe como cliente ou imóvel real do escritório. Licença Pexels: uso
+       comercial livre; o script grava `creditos.txt`.
+       Sem chave do Pexels (erro 401/403), faça a versão com desenhos e avise.
      - Sem fotos reais do imóvel? Conte a história com os desenhos `casa_velha`, `casa_reforma` (a velha vira
        a reformada; opção `virada`), `casa_nova`, `martelo` (leilão; opção `texto`) e `placa_vendido`, com
        `rodape: "Imagens ilustrativas."`. Nunca gere foto realista inventada e apresente como o imóvel real.
@@ -139,6 +148,12 @@ Revise roteiro, tela e textos contra `references/oab-publicidade.md` e entregue 
 "Checagem OAB: ✔ sem promessa de resultado · ✔ sem preço/gratuidade · ✔ nome e OAB no fim · ⚠ [risco, se houver]".
 Se o pedido em si violar a regra (ex.: "coloca que a gente garante o imóvel", "consulta grátis", "o melhor
 escritório"), não faça daquele jeito: explique em uma linha e ofereça a versão permitida.
+
+## Vídeo diário (teste de viralização)
+Quando a tarefa agendada pedir o vídeo do dia: pegue a pauta em `campanhas/diario/pautas.md` (regra do número
+do dia está no topo), respeite o formato (D desenhos, B banco de vídeos, M misto), gere 9:16 e 16:9 com voz,
+salve em `campanhas/diario/AAAA-MM-DD/` (roteiro .json, vídeos, capa, .srt e `legenda.md` com legenda do post,
+hashtags padrão e texto do anúncio) e entregue os arquivos com a checagem OAB.
 
 ## Formato da resposta
 
