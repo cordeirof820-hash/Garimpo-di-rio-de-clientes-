@@ -45,3 +45,9 @@ não afirme que algo é "liberado" sem certeza.
   imóvel travado para venda/regularização, desgaste familiar.
 - Nº da OAB no anúncio não é "captação ativa": é a identificação que o art. 44 do CED pede. O que caracteriza
   captação indevida é o conteúdo (promessa, preço, gratuidade, alarmismo, abordagem direta a pessoa determinada).
+
+## Casos e histórias
+- História fictícia nunca vai como caso real ("vendemos essa casa", "nosso cliente"). Use "Imagine...",
+  "Exemplo" e o rodapé "Exemplo ilustrativo, com valores hipotéticos."
+- Caso real de cliente: só com autorização, sem endereço nem dados que identifiquem, valores com a ressalva
+  de custos, e sem sugerir que o resultado se repete.

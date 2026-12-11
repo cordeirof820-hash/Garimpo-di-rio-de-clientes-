@@ -1,5 +1,5 @@
 {
-  "titulo": "Casa leilao 179 vendida 385",
+  "titulo": "Exemplo casa leilao 179 a 385",
   "formatos": [
     "9x16",
     "16x9"
@@ -16,12 +16,12 @@
   "cenas": [
     {
       "tipo": "gancho",
-      "texto": "Por quanto você acha que vendemos essa casa?",
+      "texto": "Por quanto você venderia essa casa?",
       "ilustracao": [
         "casa_nova",
         "casa_velha"
       ],
-      "fala": "Por quanto você acha que vendemos essa casa?",
+      "fala": "Por quanto você venderia essa casa?",
       "duracao": 2.5
     },
     {
@@ -35,10 +35,10 @@
       "ilustracao_opcoes": {
         "texto": "LEILÃO"
       },
-      "rodape": "Imagens ilustrativas.",
-      "fala": "Ela foi arrematada em leilão por cento e setenta e nove mil, neste estado.",
+      "rodape": "Exemplo ilustrativo, com valores hipotéticos.",
+      "fala": "Imagine que ela foi arrematada em leilão por cento e setenta e nove mil, neste estado.",
       "duracao": 2.5,
-      "legenda": "Ela foi arrematada em leilão por R$ 179 mil, neste estado."
+      "legenda": "Imagine que ela foi arrematada em leilão por R$ 179 mil, neste estado."
     },
     {
       "tipo": "texto",
@@ -54,26 +54,30 @@
     {
       "tipo": "numero",
       "destaque": "R$ 385 MIL",
-      "texto": "foi o valor da venda",
+      "texto": "no exemplo, vendida depois da reforma",
       "ilustracao": "placa_vendido",
-      "rodape": "Valores sem custos de reforma, impostos e comissões.",
-      "fala": "E foi vendida por trezentos e oitenta e cinco mil.",
+      "rodape": "Exemplo hipotético. Sem custos de reforma, impostos e comissões.",
+      "fala": "E vendida por trezentos e oitenta e cinco mil.",
       "duracao": 2.5,
-      "legenda": "E foi vendida por R$ 385 mil."
+      "legenda": "E vendida por R$ 385 mil."
     },
     {
-      "tipo": "texto",
-      "titulo": "Por trás do resultado",
-      "texto": "Leilão tem oportunidade e tem risco. A análise jurídica vem antes do lance.",
-      "destaque": "antes do lance",
+      "tipo": "lista",
+      "titulo": "Antes do lance",
+      "itens": [
+        "Dívidas do imóvel",
+        "Se está ocupado",
+        "Regras do edital"
+      ],
       "ilustracao": [
         "lupa",
-        "balanca"
+        "casa_travada",
+        "documento"
       ],
       "ilustracao_opcoes": {
         "texto": "EDITAL"
       },
-      "fala": "Leilão tem oportunidade, mas também tem risco. Por isso a análise jurídica vem antes do lance.",
+      "fala": "Mas, antes do lance, é preciso conferir as dívidas, a ocupação e as regras do edital.",
       "duracao": 2.5
     },
     {
