@@ -8,7 +8,7 @@
 - O imposto é calculado sobre o valor dos bens na avaliação (Súmula 113 do STF): imóvel que valoriza enquanto o inventário está parado aumenta a base do imposto.
 
 ## Anúncio 1 — Planejamento sucessório (doação em vida)
-Vídeo: `videos/planejamento-sucessorio-itcmd-pr_9x16.mp4` e `_16x9.mp4` (24,5 s, com desenhos animados)
+Vídeo: `videos/planejamento-sucessorio-itcmd-pr_9x16.mp4` e `_16x9.mp4` (21,9 s, narrado, com desenhos animados)
 
 **Legenda para Reels/TikTok orgânico**
 Planejamento sucessório no Paraná: o ITCMD hoje é 4%, e a reforma tributária obriga os estados a adotar alíquotas progressivas, com teto de 8%.
@@ -32,7 +32,7 @@ Variações de gancho (cena 1) para teste A/B:
 3. "Já pensou em doar seus imóveis em vida?"
 
 ## Anúncio 2 — Inventário parado
-Vídeo: `videos/inventario-parado_9x16.mp4` e `_16x9.mp4` (20 s, com desenhos animados)
+Vídeo: `videos/inventario-parado_9x16.mp4` e `_16x9.mp4` (17,6 s, narrado, com desenhos animados)
 
 **Legenda para Reels/TikTok orgânico**
 Inventário parado trava o imóvel da família: não vende, não regulariza, e o imposto é calculado sobre o valor atual dos bens.
@@ -57,5 +57,5 @@ Variações de gancho:
 
 ## Checagem OAB
 ✔ sem promessa de resultado · ✔ sem preço/gratuidade · ✔ urgência baseada em fato real, sem "só hoje" · ✔ nome e OAB no card final
-⚠ Trocar "OAB/PR 00.000" pelo número real antes de subir.
+⚠ Sem nº da OAB no card final (decisão da Dra.; o art. 44 do CED pede o número na publicidade).
 ⚠ Não usar "a alíquota vai dobrar", "corra antes do meio do ano" nem "pode levar 30% do patrimônio": não têm base legal hoje (ver acima) e configuram informação inverídica/alarmista.

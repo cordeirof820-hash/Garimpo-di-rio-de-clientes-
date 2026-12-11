@@ -412,6 +412,12 @@ def legenda_img(texto, fmt):
     return img, (W - w) // 2, int(y)
 
 
+def legendas_da_cena(c):
+    ini = c.get("_fala_ini", 0.0)
+    dur = c.get("_fala_dur", c["_dur"])
+    return [(a + ini, b + ini, txt) for a, b, txt in blocos_legenda(c.get("fala", ""), dur)]
+
+
 def blocos_legenda(fala, dur, max_palavras=6):
     """Divide a fala em pedaços curtos, com tempo proporcional ao nº de caracteres."""
     frases = [f for f in re.split(r"(?<=[.!?])\s+", fala.strip()) if f]
@@ -446,9 +452,23 @@ def gerar_voz(texto, voz, velocidade, destino):
     exe = shutil.which("edge-tts")
     cmd = [exe] if exe else [sys.executable, "-m", "edge_tts"]
     cmd += ["--voice", voz, f"--rate={velocidade}", "--text", texto, "--write-media", destino]
+    env = dict(os.environ)
+    proxy = env.get("HTTPS_PROXY") or env.get("https_proxy")
+    if proxy:  # o aiohttp do edge-tts não lê o proxy sozinho
+        cmd += ["--proxy", proxy]
+    ca = "/root/.ccr/ca-bundle.crt"
+    if proxy and os.path.exists(ca) and "SSL_CERT_FILE" not in env:
+        env["SSL_CERT_FILE"] = ca
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-        return r.returncode == 0 and os.path.exists(destino) and os.path.getsize(destino) > 1000
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=90, env=env)
+        ok = r.returncode == 0 and os.path.exists(destino) and os.path.getsize(destino) > 1000
+        if ok:  # corta o silêncio do começo e do fim (deixa o ritmo do vídeo mais rápido)
+            limpo = destino.replace(".mp3", "_limpo.wav")
+            f = "silenceremove=start_periods=1:start_threshold=-45dB"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", destino, "-af",
+                            f"{f},areverse,{f},areverse", limpo], check=True)
+            os.replace(limpo, destino.replace(".mp3", ".wav"))
+        return ok
     except Exception:
         return False
 
@@ -517,7 +537,7 @@ def renderizar(roteiro, fmt, cenas_info, audio, saida_mp4, capa, rascunho, legen
         dur = c["_dur"]
         els = montar_cena(c, fmt, marca)
         fundo_img = preparar_imagem(c["imagem"], *FORMATOS[fmt][:2]) if c.get("imagem") else None
-        legs = blocos_legenda(c.get("fala", ""), dur) if legendas_on else []
+        legs = legendas_da_cena(c) if legendas_on else []
         ilus = c.get("ilustracao") or []
         if isinstance(ilus, str):
             ilus = [ilus]
@@ -611,8 +631,11 @@ def main():
             arq = os.path.join(tmp, f"voz{n}.mp3")
             if gerar_voz(c["fala"], voz_cfg.get("nome", "pt-BR-FranciscaNeural"),
                          voz_cfg.get("velocidade", "+8%"), arq):
+                arq = arq.replace(".mp3", ".wav")
                 c["_voz"] = arq
-                c["_dur"] = max(dur_min, duracao_audio(arq) + 0.35)
+                c["_fala_dur"] = duracao_audio(arq)
+                c["_fala_ini"] = 0.15
+                c["_dur"] = max(dur_min, c["_fala_dur"] + 0.45)
                 usou_voz = True
             else:
                 falhou = True
@@ -635,7 +658,7 @@ def main():
     srt = []
     t0 = 0.0
     for c in cenas:
-        for a_, b_, txt in blocos_legenda(c.get("fala", ""), c["_dur"]):
+        for a_, b_, txt in legendas_da_cena(c):
             srt.append(f"{len(srt) + 1}\n{srt_tempo(t0 + a_)} --> {srt_tempo(t0 + b_)}\n{txt}\n")
         t0 += c["_dur"]
     with open(os.path.join(a.saida, f"{nome}.srt"), "w", encoding="utf-8") as fh:

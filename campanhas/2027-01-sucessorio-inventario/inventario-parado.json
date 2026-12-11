@@ -7,12 +7,11 @@
   "marca": {
     "nome": "Fernanda Cordeiro",
     "selo": "Fernanda Cordeiro Advocacia",
-    "area": "Advogada | Inventário e Planejamento Sucessório",
-    "oab": "OAB/PR 00.000"
+    "area": "Advogada | Inventário e Planejamento Sucessório"
   },
   "voz": {
     "nome": "pt-BR-FranciscaNeural",
-    "velocidade": "+8%"
+    "velocidade": "+15%"
   },
   "cenas": [
     {
@@ -22,8 +21,8 @@
         "familia",
         "casa_travada"
       ],
-      "fala": "O inventário da sua família está parado? Entenda o que isso pode causar.",
-      "duracao": 3.5
+      "fala": "O inventário da sua família está parado? Veja o que isso causa.",
+      "duracao": 2.5
     },
     {
       "tipo": "lista",
@@ -41,8 +40,8 @@
       "ilustracao_opcoes": {
         "texto": "valor do imóvel"
       },
-      "fala": "Sem inventário, o imóvel não pode ser vendido nem regularizado. O imposto é calculado sobre o valor atual dos bens. E o desgaste na família só aumenta.",
-      "duracao": 7.5
+      "fala": "O imóvel fica travado, sem venda nem regularização. O imposto é calculado sobre o valor atual. E a família se desgasta.",
+      "duracao": 2.5
     },
     {
       "tipo": "texto",
@@ -57,8 +56,8 @@
         "texto": "ESCRITURA",
         "carimbo": "OK"
       },
-      "fala": "Se os herdeiros estão de acordo, o inventário pode ser feito em cartório.",
-      "duracao": 4
+      "fala": "Com acordo entre os herdeiros, dá pra fazer em cartório.",
+      "duracao": 2.5
     },
     {
       "tipo": "cta",
@@ -70,8 +69,8 @@
       "destaque": "INVENTÁRIO",
       "botao": "Agende a análise do seu caso",
       "ilustracao": "conversa",
-      "fala": "Salve e envie para quem precisa. Comenta inventário, ou agende a análise do seu caso.",
-      "duracao": 5
+      "fala": "Salve e envie pra quem precisa. Comenta inventário que eu te explico.",
+      "duracao": 2.5
     }
   ]
 }

@@ -1,59 +1,47 @@
 1
-00:00:00,000 --> 00:00:00,950
+00:00:00,150 --> 00:00:01,157
 O inventário da sua
 
 2
-00:00:00,950 --> 00:00:01,950
+00:00:01,157 --> 00:00:02,217
 família está parado?
 
 3
-00:00:01,950 --> 00:00:03,500
-Entenda o que isso pode causar.
+00:00:02,217 --> 00:00:03,384
+Veja o que isso causa.
 
 4
-00:00:03,500 --> 00:00:04,938
-Sem inventário, o imóvel não
+00:00:03,834 --> 00:00:05,113
+O imóvel fica travado,
 
 5
-00:00:04,938 --> 00:00:06,685
-pode ser vendido nem regularizado.
+00:00:05,113 --> 00:00:06,740
+sem venda nem regularização.
 
 6
-00:00:06,685 --> 00:00:08,072
-O imposto é calculado sobre
+00:00:06,740 --> 00:00:07,961
+O imposto é calculado
 
 7
-00:00:08,072 --> 00:00:09,253
-o valor atual dos bens.
+00:00:07,961 --> 00:00:09,124
+sobre o valor atual.
 
 8
-00:00:09,253 --> 00:00:10,024
-E o desgaste na
+00:00:09,124 --> 00:00:10,519
+E a família se desgasta.
 
 9
-00:00:10,024 --> 00:00:11,000
-família só aumenta.
+00:00:10,969 --> 00:00:12,271
+Com acordo entre os herdeiros,
 
 10
-00:00:11,000 --> 00:00:12,352
-Se os herdeiros estão de
+00:00:12,271 --> 00:00:13,357
+dá pra fazer em cartório.
 
 11
-00:00:12,352 --> 00:00:13,986
-acordo, o inventário pode ser
+00:00:13,807 --> 00:00:15,405
+Salve e envie pra quem precisa.
 
 12
-00:00:13,986 --> 00:00:15,000
-feito em cartório.
-
-13
-00:00:15,000 --> 00:00:16,928
-Salve e envie para quem precisa.
-
-14
-00:00:16,928 --> 00:00:18,795
-Comenta inventário, ou agende a
-
-15
-00:00:18,795 --> 00:00:20,000
-análise do seu caso.
+00:00:15,405 --> 00:00:17,313
+Comenta inventário que eu te explico.
