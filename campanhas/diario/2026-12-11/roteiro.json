@@ -1,0 +1,23 @@
+{
+  "titulo": "Leilao sem ler o edital",
+  "formatos": ["9x16", "16x9"],
+  "marca": {"nome": "Fernanda Cordeiro", "area": "Advogada | Leilão de Imóveis"},
+  "voz": {"nome": "pt-BR-FranciscaNeural", "velocidade": "+15%"},
+  "cenas": [
+    {"tipo": "gancho", "texto": "Vai dar lance em leilão\nsem ler o edital?", "ilustracao": ["martelo", "lupa"],
+     "ilustracao_opcoes": {"texto": "EDITAL"},
+     "fala": "Vai dar lance num imóvel de leilão sem ler o edital? Cuidado.", "duracao": 2.5},
+    {"tipo": "lista", "titulo": "O edital diz", "itens": ["Quem paga as dívidas do imóvel", "Se ele está ocupado", "Comissão e prazo de pagamento"],
+     "ilustracao": ["documento", "casa_travada", "calendario"], "ilustracao_opcoes": {"texto": "EDITAL", "carimbo": "OK"},
+     "fala": "É o edital que diz quem paga as dívidas do imóvel, se ele está ocupado, e qual a comissão e o prazo de pagamento.", "duracao": 2.5},
+    {"tipo": "texto", "titulo": "Um detalhe muda tudo", "texto": "Um item mal lido pode transformar a oportunidade em prejuízo.", "destaque": "prejuízo",
+     "ilustracao": ["balanca", "casa_velha"],
+     "fala": "Um item mal lido pode transformar a oportunidade em prejuízo.", "duracao": 2.5},
+    {"tipo": "texto", "texto": "Antes do lance: análise jurídica do edital e da matrícula.", "destaque": "Antes do lance",
+     "ilustracao": ["lupa", "cartorio"], "ilustracao_opcoes": {"texto": "MATRÍCULA"},
+     "fala": "Por isso, antes do lance, faça a análise jurídica do edital e da matrícula.", "duracao": 2.5},
+    {"tipo": "cta", "texto": "Vai participar de um leilão?", "extras": ["Salve e envie para quem investe.", "Comenta EDITAL que eu te explico."],
+     "destaque": "EDITAL", "botao": "Agende a análise do seu caso", "ilustracao": "conversa",
+     "fala": "Salve e envie pra quem investe. Comenta edital que eu te explico.", "duracao": 2.5}
+  ]
+}
