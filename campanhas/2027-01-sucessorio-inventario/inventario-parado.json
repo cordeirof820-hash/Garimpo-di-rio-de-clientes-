@@ -16,12 +16,12 @@
   "cenas": [
     {
       "tipo": "gancho",
-      "texto": "Inventário parado pode\nsair mais caro?",
+      "texto": "Herdou um imóvel e o inventário está parado?",
       "ilustracao": [
         "casa_travada",
         "grafico_alta"
       ],
-      "fala": "Inventário parado pode sair mais caro? Pode. Veja por quê.",
+      "fala": "Herdou um imóvel e o inventário está parado? Cuidado: ele pode sair mais caro.",
       "duracao": 2.5
     },
     {
