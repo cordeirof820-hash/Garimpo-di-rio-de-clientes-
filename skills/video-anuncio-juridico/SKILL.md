@@ -60,7 +60,9 @@ Dra. tenha pedido para aprovar antes. Ajustes depois são baratos: é só editar
 ## Passo 3: gerar o vídeo
 
 1. Escreva o roteiro em JSON (modelo completo em `exemplos/roteiro-exemplo.json`). Campos:
-   - `marca`: `nome`, `selo` (marca d'água no alto, em texto), `logo` (arquivo da logo: substitui o selo no alto e o nome no card final; PNG com fundo transparente é o ideal, fundo branco é removido sozinho), `area`, `oab` (aparece pequeno e discreto no card final), `contato`.
+   - `marca`: `nome`, `area`, `oab` (opcional, pequeno no card final), `contato`. **Regra da Dra.: sem nada
+     escrito no alto do vídeo** (não use `selo`) e **a logo dela no card final**: o script usa sozinho
+     `assets/logo-fernanda-cordeiro.jpg` (fundo branco removido); `logo` só para trocar de arquivo.
    - `voz`: `{"nome": "pt-BR-FranciscaNeural", "velocidade": "+8%"}` (voz feminina; masculina: `pt-BR-AntonioNeural`),
      ou `{"arquivo": "voz-dra.m4a"}` para usar a **gravação da própria Dra.**: ela grava todas as falas numa tomada só
      (gravador do celular), com ~1 s de pausa entre um trecho e outro; o script corta nas pausas mais longas,
@@ -110,7 +112,7 @@ Dra. tenha pedido para aprovar antes. Ajustes depois são baratos: é só editar
 
 Identidade visual (já embutida no script; não mude sem pedido): só **cinza-escuro e dourado**, nunca vermelho
 ou azul; headline em **caixa preta #1A1A1A com letra dourada espelhada**, Poppins Bold, caixa alta; números
-grandes em dourado; barra de progresso dourada; marca d'água discreta no alto; texto dentro da zona segura
+grandes em dourado; barra de progresso dourada; sem marca d'água no alto e logo no card final; texto dentro da zona segura
 de cada formato (no 9:16, longe do topo e do rodapé, que a interface do Instagram/TikTok cobre).
 
 ### Feito para viralizar e para vender

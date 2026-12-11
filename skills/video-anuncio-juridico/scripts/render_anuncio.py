@@ -244,19 +244,24 @@ def fundo_quadro(cena_fundo, W, H, t, dur):
     return img.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.BILINEAR)
 
 
-def carregar_logo(caminho, altura):
-    """Logo em RGBA com a altura pedida. Fundo branco/claro chapado vira transparente."""
+def carregar_logo(caminho, altura=None, largura=None):
+    """Logo em RGBA. Logo em fundo branco (JPG) vira transparente sem halo claro: a transparência sai
+    de quanto cada pixel se afasta do branco, e a cor é "desmisturada" do branco."""
     img = Image.open(caminho).convert("RGBA")
-    arr = np.array(img)
-    if arr[..., 3].min() == 255:  # sem transparência: apaga o fundo claro
-        claro = (arr[..., :3].min(axis=2) > 235)
-        arr[claro, 3] = 0
-        img = Image.fromarray(arr, "RGBA")
-    caixa = img.getbbox()
+    arr = np.array(img).astype(np.float32)
+    if arr[..., 3].min() == 255:
+        rgb = arr[..., :3]
+        dist = 255 - rgb.min(axis=2)  # 0 = branco puro
+        a = np.clip((dist - 12) / 110.0, 0, 1)
+        cor = (rgb - (1 - a[..., None]) * 255) / np.maximum(a[..., None], 1e-3)
+        arr[..., :3] = np.clip(cor, 0, 255)
+        arr[..., 3] = a * 255
+        img = Image.fromarray(arr.astype(np.uint8), "RGBA")
+    caixa = img.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox()
     if caixa:
         img = img.crop(caixa)
-    esc = altura / img.height
-    return img.resize((max(1, int(img.width * esc)), int(altura)), Image.LANCZOS)
+    esc = (largura / img.width) if largura else (altura / img.height)
+    return img.resize((max(1, int(img.width * esc)), max(1, int(img.height * esc))), Image.LANCZOS)
 
 
 def layout_ilustracao(fmt, tipo):
@@ -372,7 +377,7 @@ def montar_cena(cena, fmt, marca):
         if cena.get("extras"):
             blocos.append((Image.new("RGBA", (1, int(30 * u))), 0.3))
         if marca.get("logo"):
-            blocos.append((carregar_logo(marca["logo"], 150 * u * tam), 0.35))
+            blocos.append((carregar_logo(marca["logo"], largura=min(larg * 0.62, 520 * u)), 0.35))
         else:
             blocos.append((texto_dourado(marca["nome"].upper(), fnome, 4, 4), 0.35))
         if marca.get("area"):
@@ -673,11 +678,8 @@ def renderizar(roteiro, fmt, cenas_info, audio, saida_mp4, capa, rascunho, legen
     u = FORMATOS[fmt][0] / 1080 if vertical else FORMATOS[fmt][1] / 1080
     # marca d'água discreta no alto
     fm = fonte("semibold", int(26 * u))
-    if marca.get("logo"):
-        selo = carregar_logo(marca["logo"], 70 * u)
-        selo.putalpha(selo.getchannel("A").point(lambda v: int(v * 0.9)))
-    else:
-        selo = texto_dourado(marca.get("selo", marca["nome"]).upper(), fm, 2, 2)
+    # Marca d'água no alto: desligada por padrão (pedido da Dra.). Só aparece com "selo" no roteiro.
+    selo = texto_dourado(marca["selo"].upper(), fm, 2, 2) if marca.get("selo") else None
     selo_y = int((topo - 90 * u) if vertical else 34 * u)
 
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -708,7 +710,8 @@ def renderizar(roteiro, fmt, cenas_info, audio, saida_mp4, capa, rascunho, legen
             else:
                 bg = fundo_quadro(fundo_img, *FORMATOS[fmt][:2], t, dur) or canvas_base
                 frame = bg.convert("RGBA")
-            frame.alpha_composite(selo, ((frame.width - selo.width) // 2, selo_y))
+            if selo is not None:
+                frame.alpha_composite(selo, ((frame.width - selo.width) // 2, selo_y))
             if ilus:
                 idx = min(len(ilus) - 1, int(t / (dur / len(ilus))))
                 t_loc = t - idx * dur / len(ilus)
@@ -762,6 +765,9 @@ def main():
     nome = slug(roteiro.get("titulo", "anuncio"))
     tmp = tempfile.mkdtemp(prefix="anuncio_")
 
+    padrao = os.path.join(AQUI, "..", "assets", "logo-fernanda-cordeiro.jpg")
+    if "logo" not in roteiro["marca"] and os.path.exists(padrao):
+        roteiro["marca"]["logo"] = padrao
     logo = roteiro["marca"].get("logo")
     if logo and not os.path.isabs(logo):
         roteiro["marca"]["logo"] = os.path.join(base_dir, logo)
