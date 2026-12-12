@@ -19,11 +19,11 @@ Sem inventário, o imóvel continua
 no nome de quem faleceu.
 
 6
-00:00:06,474 --> 00:00:08,637
+00:00:06,474 --> 00:00:08,638
 E aí nenhum comprador consegue registrar.
 
 7
-00:00:09,087 --> 00:00:10,678
+00:00:09,088 --> 00:00:10,678
 O caminho: fazer o inventário,
 
 8

@@ -774,6 +774,10 @@ def renderizar(roteiro, fmt, cenas_info, audio, saida_mp4, capa, rascunho, legen
                 frame.alpha_composite(im, (int(ilus_c[0] - ilus_px / 2), int(ilus_c[1] - ilus_px / 2)))
             for e in els:
                 e.desenhar(frame, t)
+            # capa limpa: headline + desenho, sem legenda nem barra de progresso
+            if c.get("tipo") == "gancho" and not capa_salva and t >= 1.4:
+                frame.convert("RGB").save(capa, quality=92)
+                capa_salva = True
             for (a, b, txt) in legs:
                 if a <= t < b:
                     if txt not in leg_cache:
@@ -785,9 +789,6 @@ def renderizar(roteiro, fmt, cenas_info, audio, saida_mp4, capa, rascunho, legen
             prog = (t_global + t) / total
             yb = frame.height - int(10 * u)
             d.rectangle([0, yb, int(frame.width * prog), frame.height], fill=DOURADO + (255,))
-            if c.get("tipo") == "gancho" and not capa_salva and t >= 1.4:
-                frame.convert("RGB").save(capa, quality=92)
-                capa_salva = True
             out = frame.convert("RGB")
             if rascunho:
                 out = out.resize((W, H), Image.BILINEAR)
