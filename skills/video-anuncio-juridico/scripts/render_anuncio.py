@@ -733,6 +733,21 @@ def renderizar(roteiro, fmt, cenas_info, audio, saida_mp4, capa, rascunho, legen
     # Marca d'água no alto: desligada por padrão (pedido da Dra.). Só aparece com "selo" no roteiro.
     selo = texto_dourado(marca["selo"].upper(), fm, 2, 2) if marca.get("selo") else None
     selo_y = int((topo - 90 * u) if vertical else 34 * u)
+    # Logo no alto (regra da Dra.): logo + "DIREITO IMOBILIÁRIO" embaixo, em todas as cenas menos o card final
+    # (que já tem a logo grande). Desligue com "logo_topo": false na marca.
+    cabecalho = None
+    if marca.get("logo") and marca.get("logo_topo", True):
+        lg = carregar_logo(marca["logo"], largura=int((380 if vertical else 250) * u))
+        esp = marca.get("especialidade", "Direito Imobiliário").upper()
+        tx = texto_dourado(" ".join(esp), fonte("semibold", int((26 if vertical else 18) * u)))
+        gap = int(10 * u)
+        cabecalho = Image.new("RGBA", (max(lg.width, tx.width), lg.height + gap + tx.height), (0, 0, 0, 0))
+        cabecalho.alpha_composite(lg, ((cabecalho.width - lg.width) // 2, 0))
+        cabecalho.alpha_composite(tx, ((cabecalho.width - tx.width) // 2, lg.height + gap))
+        if vertical:
+            cab_xy = ((FORMATOS[fmt][0] - cabecalho.width) // 2, int(28 * u))
+        else:
+            cab_xy = (int(50 * u), int(40 * u))
 
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
@@ -772,6 +787,8 @@ def renderizar(roteiro, fmt, cenas_info, audio, saida_mp4, capa, rascunho, legen
                 t_loc = t - idx * dur / len(ilus)
                 im = ilustracoes.desenhar(ilus[idx], ilus_px, t_loc, c.get("ilustracao_opcoes", {}))
                 frame.alpha_composite(im, (int(ilus_c[0] - ilus_px / 2), int(ilus_c[1] - ilus_px / 2)))
+            if cabecalho is not None and c.get("tipo") != "cta":
+                frame.alpha_composite(cabecalho, cab_xy)
             for e in els:
                 e.desenhar(frame, t)
             # capa limpa: headline + desenho, sem legenda nem barra de progresso

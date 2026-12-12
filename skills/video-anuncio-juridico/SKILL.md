@@ -60,9 +60,10 @@ Dra. tenha pedido para aprovar antes. Ajustes depois são baratos: é só editar
 ## Passo 3: gerar o vídeo
 
 1. Escreva o roteiro em JSON (modelo completo em `exemplos/roteiro-exemplo.json`). Campos:
-   - `marca`: `nome`, `area`, `oab` (opcional, pequeno no card final), `contato`. **Regra da Dra.: sem nada
-     escrito no alto do vídeo** (não use `selo`) e **a logo dela no card final**: o script usa sozinho
-     `assets/logo-fernanda-cordeiro.jpg` (fundo branco removido); `logo` só para trocar de arquivo.
+   - `marca`: `nome`, `area`, `oab` (opcional, pequeno no card final), `contato`. **Regra da Dra.: logo dela
+     sempre no alto** (com "DIREITO IMOBILIÁRIO" embaixo, em todas as cenas e na capa), nenhum outro texto no alto (não use `selo`),
+     e **logo grande no card final**. O script usa sozinho `assets/logo-fernanda-cordeiro.jpg` (fundo branco removido); `logo` só para
+     trocar de arquivo; `especialidade` troca o texto embaixo da logo; `"logo_topo": false` desliga (só se ela pedir).
    - `voz`: `{"nome": "pt-BR-FranciscaNeural", "velocidade": "+8%"}` (voz feminina; masculina: `pt-BR-AntonioNeural`),
      ou `{"arquivo": "voz-dra.m4a"}` para usar a **gravação da própria Dra.**: ela grava todas as falas numa tomada só
      (gravador do celular), com ~1 s de pausa entre um trecho e outro; o script corta nas pausas mais longas,
@@ -121,7 +122,7 @@ Dra. tenha pedido para aprovar antes. Ajustes depois são baratos: é só editar
 
 Identidade visual (já embutida no script; não mude sem pedido): só **cinza-escuro e dourado**, nunca vermelho
 ou azul; headline em **caixa preta #1A1A1A com letra dourada espelhada**, Poppins Bold, caixa alta; números
-grandes em dourado; barra de progresso dourada; sem marca d'água no alto e logo no card final; texto dentro da zona segura
+grandes em dourado; barra de progresso dourada; logo da Dra. no alto e logo grande no card final; texto dentro da zona segura
 de cada formato (no 9:16, longe do topo e do rodapé, que a interface do Instagram/TikTok cobre).
 
 ### Feito para viralizar e para vender
@@ -159,7 +160,7 @@ Se a pauta repetir um tema já feito, mude o gancho.
 Objetivo: viralizar para fechar contratos. Testar formatos, temas e horários até achar o que traz mais clientes.
 
 **Visual e marca**
-- Nada escrito no alto do vídeo (sem selo). A logo dela (`assets/logo-fernanda-cordeiro.jpg`) vai no card final.
+- **Logo sempre no alto** do vídeo e da capa: logo Fernanda Cordeiro Advocacia com "DIREITO IMOBILIÁRIO" embaixo (o script faz sozinho; campo `especialidade` muda o texto). Nenhum outro texto no alto (sem selo). No card final vai a logo grande.
 - Desenhos animados próprios que mudam a cada 1–2 s, para segurar os 3 primeiros segundos. Também vídeos reais de banco (Pexels) quando houver chave. Alternar os formatos.
 - Headline persuasiva em forma de pergunta, em dourado, na abertura. Ex. aprovado: "HERDOU UM IMÓVEL E O INVENTÁRIO ESTÁ PARADO?"
 - Narração com voz (IA Francisca +15% até ela mandar a própria gravação) e legendas na tela.
