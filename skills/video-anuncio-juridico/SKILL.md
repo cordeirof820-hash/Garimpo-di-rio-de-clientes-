@@ -151,9 +151,46 @@ escritório"), não faça daquele jeito: explique em uma linha e ofereça a vers
 
 ## Vídeo diário (teste de viralização)
 Quando a tarefa agendada pedir o vídeo do dia: pegue a pauta em `campanhas/diario/pautas.md` (regra do número
-do dia está no topo), respeite o formato (D desenhos, B banco de vídeos, M misto), gere 9:16 e 16:9 com voz,
-salve em `campanhas/diario/AAAA-MM-DD/` (roteiro .json, vídeos, capa, .srt e `legenda.md` com legenda do post,
-hashtags padrão e texto do anúncio) e entregue os arquivos com a checagem OAB.
+do dia no topo, contando desde 11/12/2026), respeite o formato (D desenhos, B banco de vídeos, M misto), gere 9:16 e 16:9 com voz,
+salve em `campanhas/diario/AAAA-MM-DD/` (roteiro .json, vídeos, capa, .srt e `legenda.md`) e entregue os arquivos com a checagem OAB.
+Se a pauta repetir um tema já feito, mude o gancho.
+
+## Instruções permanentes da Dra. Fernanda (sempre seguir)
+Objetivo: viralizar para fechar contratos. Testar formatos, temas e horários até achar o que traz mais clientes.
+
+**Visual e marca**
+- Nada escrito no alto do vídeo (sem selo). A logo dela (`assets/logo-fernanda-cordeiro.jpg`) vai no card final.
+- Desenhos animados próprios que mudam a cada 1–2 s, para segurar os 3 primeiros segundos. Também vídeos reais de banco (Pexels) quando houver chave. Alternar os formatos.
+- Headline persuasiva em forma de pergunta, em dourado, na abertura. Ex. aprovado: "HERDOU UM IMÓVEL E O INVENTÁRIO ESTÁ PARADO?"
+- Narração com voz (IA Francisca +15% até ela mandar a própria gravação) e legendas na tela.
+- O mesmo vídeo serve para post orgânico e anúncio.
+- Nunca criar foto realista falsa apresentada como real. História inventada vai como "Imagine…" com o rodapé "Exemplo ilustrativo".
+
+**Final do vídeo e legenda**
+- CTA: "Salve e envie para quem precisa" + "Comenta [PALAVRA] que eu te explico" + botão "Agende a análise do seu caso".
+- Legenda do post com SEO (palavras-chave do tema), pedido para salvar e enviar, "Comenta [PALAVRA]", assinatura
+  "Fernanda Cordeiro | Advogada especialista em Direito Imobiliário" e 5 hashtags:
+  #advogadaimobiliaria #advogadoimobiliario + 2 do serviço (feminino e masculino) + #advogadacuritiba.
+- Uma legenda para cada post. Nunca reaproveitar a mesma legenda em dois vídeos de temas diferentes.
+
+**Urgência e números**
+- Urgência só a verdadeira. ITCMD-PR: hoje 4%; a Reforma (LC 227/2026) obriga alíquota progressiva com teto de 8%. O "4% → até 8%" serve
+  para planejamento sucessório (doação em vida ou falecimento depois da lei nova). Inventário parado de quem já faleceu paga a
+  alíquota da data do falecimento (Súmula 112 STF). Para ele, a urgência certa é: imposto sobre o valor atual, multa e juros se
+  o imposto atrasar, imóvel travado e briga entre herdeiros.
+- Número da OAB: ela prefere não colocar. Recomendar (art. 44 do CED) só no card final, sem insistir. Colocar se ela mandar o número.
+
+**Horários de publicação (Instagram)**
+- Rodízio de 4 horários, pelo número do dia módulo 4: 12h00 · 12h30 · 18h30 · 19h00 (Brasília). Escrever o horário do dia no topo do `legenda.md`.
+- Registrar data, dia da semana, horário, tema e formato em `campanhas/diario/teste-horarios.md`. Pedir os números do post
+  (print 24 h e 72 h) ou puxar pela ferramenta conectada. Depois de 3–4 semanas, comparar e concentrar no que traz mais mensagens.
+
+**Aprovação e publicação**
+- A Dra. aprova tudo. Só publicar depois de ela escrever "aprovado", e só se houver ferramenta de publicação conectada
+  (ex.: Windsor.ai for Social Media). Publicar no horário do dia (agendar lembrete para esse horário).
+- Carrossel: mesmo fluxo (aprovação → publicar no horário do dia).
+- Anúncio pago: nunca ativar campanha nem gastar verba sem o "aprovado" dela.
+- Qualquer instrução nova que ela der vira regra nesta seção.
 
 ## Formato da resposta
 
@@ -162,4 +199,4 @@ hashtags padrão e texto do anúncio) e entregue os arquivos com a checagem OAB.
 3. Textos do anúncio por plataforma + variações de gancho.
 4. Checagem OAB.
 5. Próximo passo sugerido (ex.: "subir as 2 variações de gancho com o mesmo público e comparar o custo por lead em 5 dias").
-A Dra. aprova antes de qualquer coisa ir para a conta de anúncios: esta skill não publica nem altera campanhas.
+Nada vai para o Instagram ou para a conta de anúncios sem o "aprovado" da Dra. (ver Instruções permanentes).
