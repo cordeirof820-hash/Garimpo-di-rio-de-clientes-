@@ -1,7 +1,7 @@
 # Pautas do vídeo diário — Fernanda Cordeiro Advocacia
 
-Escolha da pauta do dia: número do dia = (data de hoje − 2026-12-12) em dias, módulo 30, + 1.
-Ex.: 12/12/2026 → pauta 1; 13/12 → pauta 2; … 11/01/2027 → pauta 1 de novo (aí varie o gancho).
+Escolha da pauta do dia: número do dia = (data de hoje − 2026-12-11) em dias, módulo 30, + 1.
+Ex.: 11/12/2026 → pauta 1; 12/12 → pauta 2; … 10/01/2027 → pauta 1 de novo (aí varie o gancho).
 
 Formato (alternar para testar):
 - **D** = desenhos animados próprios (ilustracoes.py)

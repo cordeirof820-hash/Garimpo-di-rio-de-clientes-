@@ -1,0 +1,22 @@
+{
+  "titulo": "Herdou e nao consegue vender",
+  "formatos": ["9x16", "16x9"],
+  "marca": {"nome": "Fernanda Cordeiro", "area": "Advogada | Inventário e Sucessões"},
+  "voz": {"nome": "pt-BR-FranciscaNeural", "velocidade": "+15%"},
+  "cenas": [
+    {"tipo": "gancho", "texto": "Herdou um imóvel\ne não consegue\nvender?", "ilustracao": ["casa_presente", "casa_travada"],
+     "fala": "Herdou um imóvel e não consegue vender? Tem um motivo.", "duracao": 2.5},
+    {"tipo": "texto", "titulo": "O motivo", "texto": "Sem inventário, o imóvel continua no nome de quem faleceu.", "destaque": "Sem inventário",
+     "ilustracao": ["documento", "cartorio"], "ilustracao_opcoes": {"texto": "MATRÍCULA"},
+     "fala": "Sem inventário, o imóvel continua no nome de quem faleceu. E aí nenhum comprador consegue registrar.", "duracao": 2.5},
+    {"tipo": "lista", "titulo": "O caminho", "itens": ["Inventário: em cartório, se houver acordo", "Imposto e partilha entre os herdeiros", "Imóvel no nome certo: pronto para vender"],
+     "ilustracao": ["familia", "documento", "casa"], "ilustracao_opcoes": {"texto": "PARTILHA", "carimbo": "OK"},
+     "fala": "O caminho: fazer o inventário, em cartório se houver acordo, pagar o imposto e partilhar. Aí o imóvel fica pronto para vender.", "duracao": 2.5},
+    {"tipo": "texto", "texto": "Dá para vender durante o inventário, com autorização.", "destaque": "com autorização",
+     "ilustracao": ["balanca", "placa_vendido"], "ilustracao_opcoes": {"texto": "VENDIDO"},
+     "fala": "E dá para vender até durante o inventário, com a autorização certa.", "duracao": 2.5},
+    {"tipo": "cta", "texto": "Tem um imóvel parado na família?", "extras": ["Salve e envie para quem precisa.", "Comenta HERANÇA que eu te explico."],
+     "destaque": "HERANÇA", "botao": "Agende a análise do seu caso", "ilustracao": "conversa",
+     "fala": "Salve e envie pra quem precisa. Comenta herança que eu te explico.", "duracao": 2.5}
+  ]
+}
