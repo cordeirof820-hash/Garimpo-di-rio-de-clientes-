@@ -3,6 +3,11 @@
 Escolha da pauta do dia: número do dia = (data de hoje − 2026-12-11) em dias, módulo 30, + 1.
 Ex.: 11/12/2026 → pauta 1; 12/12 → pauta 2; … 10/01/2027 → pauta 1 de novo (aí varie o gancho).
 
+Horário de publicação (rodízio para testar o que funciona melhor), mesmo número do dia, módulo 4:
+0 → 12h00 · 1 → 12h30 · 2 → 18h30 · 3 → 19h00 (horário de Brasília).
+Como 4 não divide 7, cada horário cai em dias da semana diferentes ao longo do mês. Anote o horário sugerido no legenda.md
+e registre o resultado em campanhas/diario/teste-horarios.md.
+
 Formato (alternar para testar):
 - **D** = desenhos animados próprios (ilustracoes.py)
 - **B** = banco de vídeos reais (Pexels, scripts/banco_videos.py; buscar em inglês)
