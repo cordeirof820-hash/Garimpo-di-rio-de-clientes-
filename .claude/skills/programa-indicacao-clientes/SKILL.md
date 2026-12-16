@@ -51,6 +51,9 @@ Mensagem de envio (WhatsApp, individual):
 > Oi, [nome]! Tudo bem? Estou organizando uma forma de agradecer os clientes que confiam no escritório
 > e indicam amigos e familiares. Me ajuda respondendo 3 perguntinhas? Leva 1 minuto: [link]
 
+Versão PDF preenchível (campos: nome, prêmio, outro qual, conhece alguém, quem): `indicacao/pesquisa-indicacao.pdf`.
+Opções atuais: hotel com acompanhante | R$ 1.500 em dinheiro | crédito de R$ 1.000 em honorários | Outro (qual?).
+
 ## 4. Controle das indicações
 
 Planilha (ou base Infinitum) com: data | quem indicou | indicado | serviço | fechou? | valor honorários |

@@ -4,7 +4,6 @@
  */
 const OPCOES = [
   'Um fim de semana em hotel próximo de Curitiba, com pensão completa, para mim e um acompanhante',
-  'R$ 750 em dinheiro',
   'R$ 1.500 em dinheiro',
   'Crédito de R$ 1.000 em honorários para usar em qualquer serviço do escritório (para mim ou um familiar)'
 ];
