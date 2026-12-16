@@ -433,6 +433,57 @@ def placa_vendido(c, t, o):
     c.colar(p, 72, 64, ang, max(0.01, esc))
 
 
+def pessoa_cama(c, t, o):
+    """Pessoa doente deitada na cama, com monitor cardíaco pulsando."""
+    # monitor
+    c.ret(58, 10, 92, 36, fill=GRAF, out=OURO, lw=1.4, r=2)
+    pts = []
+    for i in range(33):
+        x = 61 + i
+        fase = (i / 32 * 2 + t * 1.2) % 1.0
+        y = 24
+        if 0.40 < fase < 0.45:
+            y = 14
+        elif 0.45 < fase < 0.50:
+            y = 31
+        pts.append((x, y))
+    c.linha(pts, OURO_CLARO, 1.1)
+    c.linha([(75, 36), (75, 46)], CINZA, 1.0)
+    # cama
+    c.ret(8, 62, 92, 70, fill=OURO_ESC, out=OURO, lw=1.2, r=1)
+    c.ret(8, 46, 13, 86, fill=GRAF_CLARO, out=OURO, lw=1.2, r=1)
+    c.ret(87, 56, 92, 86, fill=GRAF_CLARO, out=OURO, lw=1.2, r=1)
+    # travesseiro e pessoa
+    c.ret(14, 52, 30, 62, fill=PAPEL, out=OURO, lw=1.0, r=3)
+    resp = math.sin(t * 2.2) * 0.8
+    c.circ(23, 50, 6.5, fill=PAPEL, out=OURO)
+    c.ret(30, 52 - resp, 86, 63, fill=GRAF_CLARO, out=OURO, lw=1.2, r=4)  # cobertor
+    # termômetro / cruz
+    a = 0.5 + 0.5 * math.sin(t * 4)
+    cor = (247, 226, 160, int(120 + 135 * a))
+    c.ret(44, 14, 50, 32, fill=cor, out=OURO, lw=0.8, r=0.5)
+    c.ret(38, 20, 56, 26, fill=cor, out=OURO, lw=0.8, r=0.5)
+
+
+def escudo(c, t, o):
+    """Escudo do seguro com check aparecendo."""
+    k = ease(t / 0.5)
+    c.poli([(50, 8), (84, 20), (80, 56), (50, 90), (20, 56), (16, 20)], fill=GRAF, out=OURO, lw=2)
+    c.poli([(50, 16), (76, 25), (73, 54), (50, 81), (27, 54), (24, 25)], fill=OURO_ESC, out=OURO, lw=1)
+    if t > 0.4:
+        e = ease((t - 0.4) / 0.4)
+        p1, p2, p3 = (35, 48), (46, 60), (67, 36)
+        pts = [p1, (p1[0] + (p2[0] - p1[0]) * min(1, e * 2), p1[1] + (p2[1] - p1[1]) * min(1, e * 2))]
+        if e > 0.5:
+            f = (e - 0.5) * 2
+            pts.append((p2[0] + (p3[0] - p2[0]) * f, p2[1] + (p3[1] - p2[1]) * f))
+        c.linha(pts, OURO_CLARO, 4)
+    rot = o.get("texto")
+    if rot:
+        c.texto(50, 72, rot, 5.5, OURO_CLARO)
+    brilhos(c, t, [(14, 12), (88, 70), (84, 10)])
+
+
 ILUSTRACOES = {
     "casa": casa, "casa_travada": casa_travada, "casa_presente": casa_presente,
     "familia": familia, "conflito": conflito, "documento": documento, "cartorio": cartorio,
@@ -440,6 +491,7 @@ ILUSTRACOES = {
     "grafico_alta": grafico_alta, "balanca": balanca, "conversa": conversa, "lupa": lupa,
     "casa_velha": casa_velha, "casa_nova": casa_nova, "casa_reforma": casa_reforma,
     "martelo": martelo, "placa_vendido": placa_vendido,
+    "pessoa_cama": pessoa_cama, "escudo": escudo,
 }
 
 

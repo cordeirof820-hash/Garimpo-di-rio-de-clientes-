@@ -104,7 +104,7 @@ Dra. tenha pedido para aprovar antes. Ajustes depois são baratos: é só editar
        comercial livre; o script grava `creditos.txt`.
        Sem chave do Pexels (erro 401/403), faça a versão com desenhos e avise.
      - Sem fotos reais do imóvel? Conte a história com os desenhos `casa_velha`, `casa_reforma` (a velha vira
-       a reformada; opção `virada`), `casa_nova`, `martelo` (leilão; opção `texto`) e `placa_vendido`, com
+       a reformada; opção `virada`), `casa_nova`, `martelo` (leilão; opção `texto`) `placa_vendido`, `pessoa_cama` (pessoa doente na cama com monitor cardíaco) e `escudo` (seguro; opção `texto`), com
        `rodape: "Imagens ilustrativas."`. Nunca gere foto realista inventada e apresente como o imóvel real.
      - `legenda`: como a fala aparece escrita (ex.: fala "cento e setenta e nove mil", legenda "R$ 179 mil").
      - `rodape`: aviso pequeno no pé da cena (ex.: "Valores sem custos de reforma, impostos e comissões.").
