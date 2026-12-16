@@ -136,7 +136,7 @@ def _carimbo(c, txt, frac=0.36):
     k = Tela(int(c.N / SS * frac))
     k.circ(50, 50, 40, fill=(0, 0, 0, 0), out=OURO, lw=4)
     k.circ(50, 50, 33, fill=(0, 0, 0, 0), out=OURO, lw=1.5)
-    k.texto(50, 50, txt, 20, OURO)
+    k.texto(50, 50, txt, min(20, 84 / max(1, len(txt))), OURO)  # texto longo encolhe
     return k
 
 

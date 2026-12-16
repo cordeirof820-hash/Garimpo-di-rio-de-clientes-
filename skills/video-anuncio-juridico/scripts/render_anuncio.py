@@ -744,6 +744,12 @@ def renderizar(roteiro, fmt, cenas_info, audio, saida_mp4, capa, rascunho, legen
         cabecalho = Image.new("RGBA", (max(lg.width, tx.width), lg.height + gap + tx.height), (0, 0, 0, 0))
         cabecalho.alpha_composite(lg, ((cabecalho.width - lg.width) // 2, 0))
         cabecalho.alpha_composite(tx, ((cabecalho.width - tx.width) // 2, lg.height + gap))
+        Wf, Hf = FORMATOS[fmt][:2]
+        alt = int(cabecalho.height * 2.0 + 40 * u)
+        grad = np.zeros((Hf, Wf, 4), dtype=np.uint8)
+        a = (np.clip(1 - np.arange(alt) / alt, 0, 1) ** 1.4 * 200).astype(np.uint8)
+        grad[:alt, :, 3] = a[:, None]
+        sombra_topo = Image.fromarray(grad, "RGBA")
         if vertical:
             cab_xy = ((FORMATOS[fmt][0] - cabecalho.width) // 2, int(28 * u))
         else:
@@ -788,6 +794,8 @@ def renderizar(roteiro, fmt, cenas_info, audio, saida_mp4, capa, rascunho, legen
                 im = ilustracoes.desenhar(ilus[idx], ilus_px, t_loc, c.get("ilustracao_opcoes", {}))
                 frame.alpha_composite(im, (int(ilus_c[0] - ilus_px / 2), int(ilus_c[1] - ilus_px / 2)))
             if cabecalho is not None and c.get("tipo") != "cta":
+                if c.get("fotos") or c.get("antes") or c.get("videos"):
+                    frame.alpha_composite(sombra_topo)  # escurece o alto para a logo aparecer sobre a foto
                 frame.alpha_composite(cabecalho, cab_xy)
             for e in els:
                 e.desenhar(frame, t)
