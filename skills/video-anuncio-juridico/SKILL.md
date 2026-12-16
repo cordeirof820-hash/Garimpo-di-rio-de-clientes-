@@ -173,6 +173,7 @@ Objetivo: viralizar para fechar contratos. Testar formatos, temas e horários at
   "Fernanda Cordeiro | Advogada especialista em Direito Imobiliário" e 5 hashtags:
   #advogadaimobiliaria #advogadoimobiliario + 2 do serviço (feminino e masculino) + #advogadacuritiba.
 - Uma legenda para cada post. Nunca reaproveitar a mesma legenda em dois vídeos de temas diferentes.
+- **Sempre que entregar um vídeo, mandar JUNTO, no texto da própria resposta (pronta para copiar), a legenda com SEO e as 5 hashtags**, sem esperar ela pedir. Também salvar em `legenda.md`. (Instrução da Dra., 16/12/2026.)
 
 **Urgência e números**
 - Urgência só a verdadeira. ITCMD-PR: hoje 4%; a Reforma (LC 227/2026) obriga alíquota progressiva com teto de 8%. O "4% → até 8%" serve
