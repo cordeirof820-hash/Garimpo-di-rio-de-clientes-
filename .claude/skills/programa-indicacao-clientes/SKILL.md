@@ -22,6 +22,10 @@ sobre prêmio, CAC de indicação, controle de quem indicou quem.
 - Comunicação só individual, para quem já é cliente, em tom de agradecimento — não de "campanha".
 - A decisão é da Dra.; Claude aponta o risco e segue com o que ela escolher.
 
+## Regra de validade
+
+A recompensa só vale quando o indicado **contratar assessoria em leilão, usucapião ou inventário** (tickets altos). Isenção de IR e demais serviços: agradecimento simples, sem prêmio.
+
 ## 2. Cardápio de recompensas e CAC
 
 Preencher sempre esta tabela (valores de hotel/brinde são estimativa: cotar antes de fechar).

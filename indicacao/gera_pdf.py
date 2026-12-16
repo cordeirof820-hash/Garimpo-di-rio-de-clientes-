@@ -27,7 +27,8 @@ y-=5*mm
 c.setFont('Times-Bold',11.5); c.setFillColor(TX); c.drawString(L,y,'Seu nome:')
 f.textfield(name='nome',x=L+20*mm,y=y-2.5*mm,width=R-L-20*mm,height=7.5*mm,borderColor=G,fillColor=white,borderWidth=0.8,fontSize=11,fontName='Times-Roman',tooltip='Seu nome')
 y-=13*mm
-y=para('1. Se você indicasse alguém e essa pessoa fechasse com o escritório, o que você gostaria de ganhar?',y,'Times-Bold',12.5,G)
+y=para('1. Se você indicasse alguém e essa pessoa contratasse assessoria em leilão, usucapião ou inventário, o que você gostaria de ganhar?',y,'Times-Bold',12.5,G)
+y=para('Válido para indicações que contratarem um desses três serviços.',y+1*mm,'Times-Italic',10.5,GR)
 y-=2*mm
 ops=[('hotel','Um fim de semana em hotel próximo de Curitiba, com pensão completa, para você e um acompanhante'),
      ('dinheiro','R$ 1.500 em dinheiro'),

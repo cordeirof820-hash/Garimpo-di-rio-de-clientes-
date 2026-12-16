@@ -12,7 +12,7 @@ function criarPesquisaIndicacao() {
   const form = FormApp.create('Fernanda Cordeiro Advocacia | Pesquisa rápida');
   form.setDescription(
     'Obrigada por confiar no escritório! Queremos saber qual forma de agradecimento faz mais sentido ' +
-    'para você caso indique alguém que se torne nosso cliente. Leva 1 minuto.'
+    'para você caso indique alguém que contrate assessoria em leilão, usucapião ou inventário. Leva 1 minuto.'
   );
   form.setCollectEmail(false);
   form.setProgressBar(false);
@@ -21,7 +21,8 @@ function criarPesquisaIndicacao() {
   form.addTextItem().setTitle('Seu nome').setRequired(true);
 
   form.addMultipleChoiceItem()
-    .setTitle('O que você gostaria de ganhar caso indicasse um cliente e ele fechasse com o escritório?')
+    .setTitle('Se você indicasse alguém e essa pessoa contratasse assessoria em leilão, usucapião ou inventário, o que você gostaria de ganhar?')
+    .setHelpText('Válido para indicações que contratarem assessoria em leilão, usucapião ou inventário.')
     .setChoiceValues(OPCOES)
     .showOtherOption(true) // vira a opção "Outro" com campo para escrever
     .setRequired(true);
