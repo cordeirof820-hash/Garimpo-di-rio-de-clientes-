@@ -1,0 +1,45 @@
+/**
+ * Pesquisa de recompensa por indicação - Fernanda Cordeiro Advocacia
+ * Como usar: script.google.com > Novo projeto > colar > Salvar > Executar "criarPesquisaIndicacao".
+ */
+const OPCOES = [
+  'Um fim de semana em hotel próximo de Curitiba, com pensão completa, para mim e um acompanhante',
+  'R$ 750 em dinheiro',
+  'R$ 1.500 em dinheiro',
+  'Crédito de R$ 1.000 em honorários para usar em qualquer serviço do escritório (para mim ou um familiar)'
+];
+
+function criarPesquisaIndicacao() {
+  const form = FormApp.create('Fernanda Cordeiro Advocacia | Pesquisa rápida');
+  form.setDescription(
+    'Obrigada por confiar no escritório! Queremos saber qual forma de agradecimento faz mais sentido ' +
+    'para você caso indique alguém que se torne nosso cliente. Leva 1 minuto.'
+  );
+  form.setCollectEmail(false);
+  form.setProgressBar(false);
+  form.setConfirmationMessage('Obrigada pela resposta! 💛');
+
+  form.addTextItem().setTitle('Seu nome').setRequired(true);
+
+  form.addMultipleChoiceItem()
+    .setTitle('O que você gostaria de ganhar caso indicasse um cliente e ele fechasse com o escritório?')
+    .setChoiceValues(OPCOES)
+    .showOtherOption(true)
+    .setRequired(true);
+
+  form.addParagraphTextItem()
+    .setTitle('Tem outra ideia de agradecimento que você gostaria? (opcional)');
+
+  form.addMultipleChoiceItem()
+    .setTitle('Hoje você conhece alguém que precise de ajuda com leilão de imóvel, usucapião, inventário ou isenção de IR por doença grave?')
+    .setChoiceValues(['Sim', 'Talvez', 'Não no momento'])
+    .setRequired(false);
+
+  form.addCheckboxItem()
+    .setTitle('Privacidade (LGPD)')
+    .setChoiceValues(['Autorizo o uso destas respostas apenas para organização interna do escritório.'])
+    .setRequired(true);
+
+  Logger.log('Link para enviar aos clientes: ' + form.getPublishedUrl());
+  Logger.log('Link para editar: ' + form.getEditUrl());
+}
