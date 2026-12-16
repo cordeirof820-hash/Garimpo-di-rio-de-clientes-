@@ -5,12 +5,12 @@ Depois de umas 3–4 semanas, comparamos: horário, dia da semana, formato (D/B/
 
 | Data | Dia | Horário | Tema | Formato | Visualizações 24h | Visualizações 72h | Salvos | Compart. | Coment. | Mensagens/leads |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 11/12 | sex | 12h00 | | | | | | | | |
-| 12/12 | sáb | 12h30 | | | | | | | | |
+| 11/12 | sex | 12h00 | Leilão: edital | D | | | | | | | |
+| 12/12 | sáb | 12h30 | Inventário: não consegue vender | D | | | | | | | |
 | 13/12 | dom | 18h30 | | | | | | | | |
 | 14/12 | seg | 19h00 | | | | | | | | |
 | 15/12 | ter | 12h00 | | | | | | | | |
-| 16/12 | qua | 12h30 | | | | | | | | |
+| 16/12 | qua | 12h30 | Inventário em cartório | D (B bloqueado) | | | | | | | |
 | 17/12 | qui | 18h30 | | | | | | | | |
 | 18/12 | sex | 19h00 | | | | | | | | |
 | 19/12 | sáb | 12h00 | | | | | | | | |

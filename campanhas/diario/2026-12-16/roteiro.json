@@ -1,0 +1,23 @@
+{
+  "titulo": "Inventario em cartorio",
+  "formatos": ["9x16", "16x9"],
+  "marca": {"nome": "Fernanda Cordeiro", "area": "Advogada | Inventário e Sucessões"},
+  "voz": {"nome": "pt-BR-FranciscaNeural", "velocidade": "+15%"},
+  "cenas": [
+    {"tipo": "gancho", "texto": "Inventário pode\nser feito em\ncartório?", "ilustracao": ["cartorio", "documento"],
+     "ilustracao_opcoes": {"texto": "ESCRITURA", "carimbo": "OK"},
+     "fala": "Inventário pode ser feito em cartório? Pode. E muita gente não sabe.", "duracao": 2.5},
+    {"tipo": "lista", "titulo": "O que precisa", "itens": ["Acordo entre todos os herdeiros", "Advogado acompanhando", "Escritura pública no cartório"],
+     "ilustracao": ["familia", "conversa", "documento"], "ilustracao_opcoes": {"texto": "ESCRITURA", "carimbo": "OK"},
+     "fala": "O que precisa: acordo entre todos os herdeiros, um advogado acompanhando, e a escritura pública no cartório.", "duracao": 2.5},
+    {"tipo": "texto", "titulo": "Desde 2024", "texto": "Até com herdeiro menor de idade, em certas condições.", "destaque": "herdeiro menor",
+     "ilustracao": ["familia", "balanca"],
+     "fala": "Desde 2024, dá para fazer até com herdeiro menor de idade, em certas condições.", "duracao": 2.5},
+    {"tipo": "texto", "texto": "Sem processo judicial, costuma ser bem mais rápido.", "destaque": "bem mais rápido",
+     "ilustracao": ["ampulheta", "casa"],
+     "fala": "Sem processo na Justiça, costuma ser bem mais rápido.", "duracao": 2.5},
+    {"tipo": "cta", "texto": "Tem um inventário para resolver?", "extras": ["Salve e envie para quem precisa.", "Comenta CARTÓRIO que eu te explico."],
+     "destaque": "CARTÓRIO", "botao": "Agende a análise do seu caso", "ilustracao": "conversa",
+     "fala": "Salve e envie pra quem precisa. Comenta cartório que eu te explico.", "duracao": 2.5}
+  ]
+}
