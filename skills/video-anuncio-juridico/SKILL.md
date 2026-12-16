@@ -167,6 +167,13 @@ Objetivo: viralizar para fechar contratos. Testar formatos, temas e horários at
 - O mesmo vídeo serve para post orgânico e anúncio.
 - Nunca criar foto realista falsa apresentada como real. História inventada vai como "Imagine…" com o rodapé "Exemplo ilustrativo".
 
+**Qualidade e retenção (feedback real da Dra., 16/12: o vídeo ficou escuro e a retenção foi péssima)**
+- Nada de vídeo escuro: fundo grafite mais claro com brilho dourado, fotos realçadas (brilho/contraste/cor) e sombra só na faixa do texto.
+- Fotos com corte a cada 1,6 s no máximo (repete as fotos com zoom diferente), zoom forte, flash no corte. Legenda grande (52u).
+- Preferir vídeos de 15–25 s. Acima de 25 s a retenção cai: encurtar roteiro e falas.
+- Gancho com rosto/pessoa em movimento nos 2 primeiros segundos e a pergunta dourada já na tela.
+- Medir sempre: pedir à Dra. o print das estatísticas (retenção aos 3 s, tempo médio assistido) e registrar em `campanhas/diario/teste-horarios.md`.
+
 **Final do vídeo e legenda**
 - CTA: "Salve e envie para quem precisa" + "Comenta [PALAVRA] que eu te explico" + botão "Agende a análise do seu caso".
 - Legenda do post com SEO (palavras-chave do tema), pedido para salvar e enviar, "Comenta [PALAVRA]", assinatura

@@ -215,8 +215,8 @@ def fundo_base(W, H):
     cx, cy = W / 2, H * 0.38
     dist = np.sqrt(((xx - cx) / W) ** 2 + ((yy - cy) / H) ** 2)
     v = np.clip(1 - dist * 1.3, 0, 1)[..., None]
-    base = np.array(PRETO) * (1 - v) + np.array(GRAFITE) * v
-    brilho = np.clip(1 - dist * 3.2, 0, 1)[..., None] * 0.10
+    base = np.array((40, 40, 42)) * (1 - v) + np.array((70, 68, 66)) * v
+    brilho = np.clip(1 - dist * 2.6, 0, 1)[..., None] * 0.22
     base = base * (1 - brilho) + np.array(DOURADO) * brilho
     return Image.fromarray(base.astype(np.uint8), "RGB")
 
@@ -401,10 +401,12 @@ def montar_cena(cena, fmt, marca):
         e.x += AX
     if cena.get("rodape"):  # aviso pequeno (ex.: imagens ilustrativas, valores sem custos)
         fr = fonte("regular", int(28 * u))
-        im = texto_simples(cena["rodape"], fr, CINZA_CLARO, sombra=False)
+        im = texto_simples(cena["rodape"], fr, BRANCO, sombra=True)
         im.putalpha(im.getchannel("A").point(lambda v: int(v * 0.85)))
-        y = (base + 120 * u) if vertical else (H - 115 * u)
-        els.append(Elemento(im, (W - im.width) // 2, y, 0.3, "sobe"))
+        if vertical:
+            els.append(Elemento(im, (W - im.width) // 2, base + 190 * u, 0.3, "sobe"))
+        else:  # no 16:9 o aviso vai no canto superior direito, longe da legenda
+            els.append(Elemento(im, W - im.width - int(40 * u), int(30 * u), 0.3, "sobe"))
     return els
 
 
@@ -412,14 +414,14 @@ def legenda_img(texto, fmt):
     W, H, topo, base = FORMATOS[fmt]
     vertical = H > W
     u = W / 1080 if vertical else H / 1080
-    f = fonte("semibold", int(40 * u))
-    linhas = quebrar(texto, f, W * (0.80 if vertical else 0.62))
+    f = fonte("bold", int(52 * u))
+    linhas = quebrar(texto, f, W * (0.86 if vertical else 0.66))
     lh = int(f.size * 1.3)
     w = int(max(f.getlength(l) for l in linhas) + 48 * u)
     h = lh * len(linhas) + int(28 * u)
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=int(16 * u), fill=(0, 0, 0, 165))
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=int(16 * u), fill=(0, 0, 0, 185))
     for n, l in enumerate(linhas):
         lw = f.getlength(l)
         d.text(((w - lw) / 2, 12 * u + n * lh), l, font=f, fill=BRANCO + (255,))
@@ -572,8 +574,9 @@ def preparar_foto(caminho, W, H):
         img = img.convert("RGB")
         esc = max(W * 1.18 / img.width, H * 1.18 / img.height)
         img = img.resize((int(img.width * esc), int(img.height * esc)), Image.LANCZOS)
-        img = ImageEnhance.Contrast(img).enhance(1.06)
-        img = ImageEnhance.Color(img).enhance(1.08)
+        img = ImageEnhance.Brightness(img).enhance(1.18)
+        img = ImageEnhance.Contrast(img).enhance(1.10)
+        img = ImageEnhance.Color(img).enhance(1.15)
         _cache_fotos[chave] = img
     return _cache_fotos[chave]
 
@@ -581,7 +584,7 @@ def preparar_foto(caminho, W, H):
 def quadro_foto(img, W, H, t, dur, modo=0):
     """Movimento de câmera sobre a foto: 0 aproxima, 1 afasta, 2 desliza p/ direita, 3 desliza p/ cima."""
     p = max(0.0, min(1.0, t / max(dur, 0.1)))
-    z = {0: 1 + 0.12 * p, 1: 1.12 - 0.12 * p}.get(modo % 4, 1.06)
+    z = {0: 1 + 0.20 * p, 1: 1.20 - 0.20 * p}.get(modo % 4, 1.08)
     s = min(img.width / W, img.height / H) / z
     cw, ch = int(W * s), int(H * s)
     folga_x, folga_y = img.width - cw, img.height - ch
@@ -603,11 +606,11 @@ def sombra_foto(fmt):
         W, H = FORMATOS[fmt][:2]
         if H > W:
             y = np.linspace(0, 1, H)
-            a = np.clip((y - 0.40) / 0.28, 0, 1) * 215 + np.clip((0.12 - y) / 0.12, 0, 1) * 90
+            a = np.clip((y - 0.40) / 0.10, 0, 1) * 185 + np.clip((0.14 - y) / 0.14, 0, 1) * 85
             alfa = np.repeat(a[:, None], W, axis=1)
         else:
             x = np.linspace(0, 1, W)
-            a = np.clip((x - 0.36) / 0.22, 0, 1) * 205
+            a = np.clip((x - 0.38) / 0.14, 0, 1) * 185
             alfa = np.repeat(a[None, :], H, axis=0)
         arr = np.zeros((H, W, 4), np.uint8)
         arr[..., :3] = PRETO
@@ -655,12 +658,14 @@ def fundo_fotos(c, fmt, t, dur):
         frame.alpha_composite(lab, (lx, ly))
         return frame
     fotos = c["fotos"]
-    n = len(fotos)
-    idx = min(n - 1, int(t / (dur / n)))
-    t_loc = t - idx * dur / n
-    img = quadro_foto(preparar_foto(fotos[idx], W, H), W, H, t_loc, dur / n, c.get("_modo0", 0) + idx)
+    n_planos = max(len(fotos), int(math.ceil(dur / 1.6)))
+    seg = dur / n_planos
+    plano = min(n_planos - 1, int(t / seg))
+    t_loc = t - plano * seg
+    idx = plano % len(fotos)
+    img = quadro_foto(preparar_foto(fotos[idx], W, H), W, H, t_loc, seg, c.get("_modo0", 0) + plano)
     frame = img.convert("RGBA")
-    if t_loc < 0.18 and idx > 0:  # corte com leve flash
+    if t_loc < 0.18 and plano > 0:  # corte com leve flash
         a = int(120 * (1 - t_loc / 0.18))
         frame.alpha_composite(Image.new("RGBA", frame.size, (255, 255, 255, a)))
     frame.alpha_composite(sombra_foto(fmt))
