@@ -26,6 +26,10 @@ sobre prêmio, CAC de indicação, controle de quem indicou quem.
 
 A recompensa só vale quando o indicado **contratar assessoria em leilão, usucapião ou inventário** (tickets altos). Isenção de IR e demais serviços: agradecimento simples, sem prêmio.
 
+**Quando pagar:** só depois que o escritório **receber** os honorários do indicado. Caso com honorários de êxito
+(ex.: quitação de financiamento): só após o êxito e o recebimento; se não houver êxito, não há recompensa.
+Contrato parcelado: entregar após a 1ª parcela ou ao fim, conforme a Dra. definir no controle.
+
 ## 2. Cardápio de recompensas e CAC
 
 Preencher sempre esta tabela (valores de hotel/brinde são estimativa: cotar antes de fechar).
