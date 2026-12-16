@@ -23,7 +23,7 @@ function criarPesquisaIndicacao() {
   form.addMultipleChoiceItem()
     .setTitle('O que você gostaria de ganhar caso indicasse um cliente e ele fechasse com o escritório?')
     .setChoiceValues(OPCOES)
-    .showOtherOption(true)
+    .showOtherOption(true) // vira a opção "Outro" com campo para escrever
     .setRequired(true);
 
   form.addParagraphTextItem()
@@ -33,6 +33,9 @@ function criarPesquisaIndicacao() {
     .setTitle('Hoje você conhece alguém que precise de ajuda com leilão de imóvel, usucapião, inventário ou isenção de IR por doença grave?')
     .setChoiceValues(['Sim', 'Talvez', 'Não no momento'])
     .setRequired(false);
+
+  form.addTextItem()
+    .setTitle('Se sim ou talvez, quem? (opcional)');
 
   form.addCheckboxItem()
     .setTitle('Privacidade (LGPD)')
