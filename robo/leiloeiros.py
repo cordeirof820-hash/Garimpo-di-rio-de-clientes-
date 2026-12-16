@@ -18,7 +18,8 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import garimpo as g  # noqa: E402
+import garimpo as g
+import bancos  # noqa: E402
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
 
@@ -174,7 +175,21 @@ def main() -> int:
     pares = sorted({((c.get("ufs") or ["PR"])[0].lower(), x) for c in clientes for x in c["cidades"]})
     cidades = [x for _, x in pares]
     alvo = {(uf.upper(), g.norm(x)) for uf, x in pares}
+    ufs = {u.upper() for u, _ in pares}
     brutos = [i for uf in sorted({u for u, _ in pares}) for i in mega(uf)] + zuk(pares)
+    # leiloeiros de bancos (Frazão, Biasi) e Topo Leilões (Curitiba): ver robo/bancos.py e robo/topo.js
+    for nome, f in (("Frazão", bancos.frazao), ("Biasi", bancos.biasi)):
+        try:
+            brutos += f(ufs)
+        except Exception as e:  # noqa: BLE001  (um site fora do ar não derruba o garimpo)
+            print(f"  aviso: {nome} falhou ({e})", file=sys.stderr)
+    topo = Path(a.saida).with_suffix(".topo.json")
+    topo.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["node", str(Path(__file__).with_name("topo.js")), str(topo),
+                    *sorted({f"{uf.upper()}:{g.norm(x).replace(' ', '-')}" for uf, x in pares})], check=False)
+    if topo.exists():
+        brutos += json.loads(topo.read_text(encoding="utf-8"))
+        topo.unlink()
     unicos = {i["chave"]: i for i in brutos}
     itens = [i for i in unicos.values() if (i["uf"], g.norm(i["cidade"])) in alvo and i.get("preco")]
     for i in itens:
