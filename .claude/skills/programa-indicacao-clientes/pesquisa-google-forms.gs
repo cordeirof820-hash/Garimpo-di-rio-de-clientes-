@@ -5,7 +5,7 @@
 const OPCOES = [
   'Um fim de semana em hotel próximo de Curitiba, com pensão completa, para mim e um acompanhante',
   'R$ 1.500 em dinheiro',
-  'Crédito de R$ 1.000 em honorários para usar em qualquer serviço do escritório (para mim ou um familiar)'
+  'Crédito de R$ 2.500 de desconto em honorários para usar em qualquer serviço do escritório (para mim ou um familiar)'
 ];
 
 function criarPesquisaIndicacao() {

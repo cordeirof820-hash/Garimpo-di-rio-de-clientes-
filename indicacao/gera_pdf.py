@@ -32,7 +32,7 @@ y=para('Válido para indicações que contratarem um desses três serviços. A r
 y-=2*mm
 ops=[('hotel','Um fim de semana em hotel próximo de Curitiba, com pensão completa, para você e um acompanhante'),
      ('dinheiro','R$ 1.500 em dinheiro'),
-     ('credito','Crédito de R$ 1.000 em honorários, para usar em qualquer serviço do escritório (para você ou um familiar)'),
+     ('credito','Crédito de R$ 2.500 de desconto em honorários, para usar em qualquer serviço do escritório (para você ou um familiar)'),
      ('outro','Outro. Qual?')]
 for v,t in ops:
     f.radio(name='premio',value=v,selected=False,x=L,y=y-2*mm,size=6*mm,buttonStyle='circle',shape='circle',borderColor=G,fillColor=white,textColor=G,borderWidth=1,tooltip=t)

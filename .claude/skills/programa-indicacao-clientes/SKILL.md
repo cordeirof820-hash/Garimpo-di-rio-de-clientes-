@@ -39,7 +39,7 @@ Preencher sempre esta tabela (valores de hotel/brinde são estimativa: cotar ant
 | Fim de semana em hotel perto de Curitiba, pensão completa, casal | ~R$ 1.200 a R$ 2.500 (2 diárias) | Morretes, Lapa, hotéis-fazenda da RMC; negociar pacote fixo |
 | R$ 750 em dinheiro | R$ 750 | Risco ético alto |
 | R$ 1.500 em dinheiro | R$ 1.500 | Risco ético alto |
-| Crédito de R$ 1.000 em honorários do escritório | custo marginal (hora da equipe), bem abaixo de R$ 1.000 | Recomendado: melhor CAC e menor risco |
+| Crédito de R$ 2.500 de desconto em honorários do escritório | até R$ 2.500 que deixa de receber, sem saída de caixa (só vale se o cliente contratar de novo) | Recomendado: melhor CAC e menor risco |
 | Doação de R$ 500 em nome do cliente | R$ 500 | Bom para imagem |
 
 **CAC máximo aceitável** = ticket médio do serviço × margem × % que a Dra. aceita investir.
@@ -60,7 +60,7 @@ Mensagem de envio (WhatsApp, individual):
 > e indicam amigos e familiares. Me ajuda respondendo 3 perguntinhas? Leva 1 minuto: [link]
 
 Versão PDF preenchível (campos: nome, prêmio, outro qual, conhece alguém, quem): `indicacao/pesquisa-indicacao.pdf`.
-Opções atuais: hotel com acompanhante | R$ 1.500 em dinheiro | crédito de R$ 1.000 em honorários | Outro (qual?).
+Opções atuais: hotel com acompanhante | R$ 1.500 em dinheiro | crédito de R$ 2.500 de desconto em honorários | Outro (qual?).
 
 ## 4. Controle das indicações
 
