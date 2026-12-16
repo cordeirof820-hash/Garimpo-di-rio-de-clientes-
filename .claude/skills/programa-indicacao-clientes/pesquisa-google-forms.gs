@@ -26,9 +26,6 @@ function criarPesquisaIndicacao() {
     .showOtherOption(true) // vira a opção "Outro" com campo para escrever
     .setRequired(true);
 
-  form.addParagraphTextItem()
-    .setTitle('Tem outra ideia de agradecimento que você gostaria? (opcional)');
-
   form.addMultipleChoiceItem()
     .setTitle('Hoje você conhece alguém que precise de ajuda com leilão de imóvel, usucapião, inventário ou isenção de IR por doença grave?')
     .setChoiceValues(['Sim', 'Talvez', 'Não no momento'])
