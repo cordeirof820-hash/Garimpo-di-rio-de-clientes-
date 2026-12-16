@@ -1,0 +1,92 @@
+{
+ "titulo": "Quitacao financiamento invalidez",
+ "formatos": [
+  "9x16",
+  "16x9"
+ ],
+ "marca": {
+  "nome": "Fernanda Cordeiro",
+  "area": "Advogada | Direito Imobiliário"
+ },
+ "voz": {
+  "arquivo": "audio/voz-fernanda.m4a"
+ },
+ "cenas": [
+  {
+   "tipo": "gancho",
+   "texto": "Ficou incapaz\nde trabalhar e\nainda paga o\nfinanciamento?",
+   "fotos": [
+    "imagens/senhor-preocupado.png",
+    "imagens/paciente-hospital.png"
+   ],
+   "rodape": "Imagens ilustrativas.",
+   "fala": "Quem fica incapaz de trabalhar por doença pode ter o financiamento do imóvel quitado. E quase ninguém sabe.",
+   "duracao": 2.5
+  },
+  {
+   "tipo": "texto",
+   "titulo": "Já está na sua parcela",
+   "texto": "Todo financiamento habitacional tem um seguro obrigatório.",
+   "destaque": "seguro obrigatório",
+   "fala": "Todo financiamento habitacional tem um seguro obrigatório, que já vem embutido na parcela.",
+   "duracao": 2.5,
+   "fotos": [
+    "imagens/lendo-contrato.png"
+   ],
+   "rodape": "Imagem ilustrativa."
+  },
+  {
+   "tipo": "texto",
+   "titulo": "Invalidez permanente",
+   "texto": "Aposentado pelo INSS ou não, o seguro pode quitar o saldo.",
+   "destaque": "pode quitar o saldo",
+   "ilustracao": [
+    "pessoa_cama",
+    "documento"
+   ],
+   "ilustracao_opcoes": {
+    "texto": "CONTRATO",
+    "carimbo": "QUITADO"
+   },
+   "fala": "Se você ficou com invalidez permanente para o trabalho, aposentado pelo INSS ou não, esse seguro pode pagar o saldo que falta.",
+   "duracao": 2.5
+  },
+  {
+   "tipo": "texto",
+   "titulo": "A seguradora negou?",
+   "texto": "Negativa por doença preexistente pode ser revertida.",
+   "destaque": "pode ser revertida",
+   "fotos": [
+    "imagens/senhora-bengala.png"
+   ],
+   "rodape": "Imagem ilustrativa.",
+   "fala": "E se a seguradora negou dizendo que a doença já existia, essa negativa pode ser revertida.",
+   "duracao": 2.5
+  },
+  {
+   "tipo": "texto",
+   "titulo": "Imagine a casa quitada",
+   "texto": "Uma preocupação a menos. Mas existe prazo para pedir.",
+   "destaque": "existe prazo",
+   "fotos": [
+    "imagens/pai-filha-alivio.png"
+   ],
+   "rodape": "Imagem ilustrativa.",
+   "fala": "Imagine a casa quitada: uma preocupação a menos. Mas existe prazo, não deixe pra depois.",
+   "duracao": 2.5
+  },
+  {
+   "tipo": "cta",
+   "texto": "Conhece alguém nessa situação?",
+   "extras": [
+    "Salve e envie para quem precisa.",
+    "Comenta QUITAR que eu te explico."
+   ],
+   "destaque": "QUITAR",
+   "botao": "Agende a análise do seu caso",
+   "ilustracao": "conversa",
+   "fala": "Salve e envie pra quem precisa. Comenta quitar que eu te explico.",
+   "duracao": 2.5
+  }
+ ]
+}
