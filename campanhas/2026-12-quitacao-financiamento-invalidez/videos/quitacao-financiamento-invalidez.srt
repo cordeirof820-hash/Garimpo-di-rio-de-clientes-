@@ -47,25 +47,33 @@ o saldo que falta.
 E se a seguradora negou dizendo
 
 13
-00:00:19,408 --> 00:00:20,931
+00:00:19,408 --> 00:00:20,930
 que a doença já existia, essa
 
 14
-00:00:20,931 --> 00:00:22,401
+00:00:20,930 --> 00:00:22,401
 negativa pode ser revertida.
 
 15
-00:00:22,851 --> 00:00:24,492
-Mas atenção: existe prazo.
+00:00:22,851 --> 00:00:24,145
+Imagine a casa quitada:
 
 16
-00:00:24,492 --> 00:00:25,818
-Não deixe pra depois.
+00:00:24,145 --> 00:00:25,495
+uma preocupação a menos.
 
 17
-00:00:26,268 --> 00:00:27,867
-Salve e envie pra quem precisa.
+00:00:25,495 --> 00:00:26,676
+Mas existe prazo, não
 
 18
-00:00:27,867 --> 00:00:29,570
+00:00:26,676 --> 00:00:27,633
+deixe pra depois.
+
+19
+00:00:28,083 --> 00:00:29,682
+Salve e envie pra quem precisa.
+
+20
+00:00:29,682 --> 00:00:31,384
 Comenta quitar que eu te explico.
