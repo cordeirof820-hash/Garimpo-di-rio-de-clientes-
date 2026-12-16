@@ -68,7 +68,7 @@ PADROES_CLIENTE = {
     "exige_financiamento": False,
     "roi_min": 30,
     "aceita_ocupado": False,
-    "custo_desocupacao": 10000,   # honorários + custas da imissão na posse (estimativa)
+    "custo_desocupacao": 4000,    # regra da Dra. (16/12/2026): desocupação custa no máximo R$ 4 mil
     "meses_extra_ocupado": 6,     # prazo extra até ter o imóvel livre
     "capital_min": None,     # piso do custo TOTAL da operação
     "capital_max": None,     # teto do custo TOTAL da operação (lance + todos os custos)
