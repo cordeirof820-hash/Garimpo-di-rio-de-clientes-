@@ -5,7 +5,7 @@ Muitos dos clientes do escritório chegam por indicação de quem já foi atendi
 Te mandei uma pesquisa rapidinha em PDF, leva 1 minuto. Dá para preencher no próprio arquivo e me devolver aqui. Se for mais fácil, é só me responder por mensagem com o número da opção.
 
 Obrigada pela confiança! 💛
-Fernanda
+Fernanda Cordeiro Advocacia
 
 ---
 Versão com link (formulário no Infinitum, respostas caem no POP "Pesquisa de Indicação – Clientes"):
@@ -17,4 +17,4 @@ Muitos dos clientes do escritório chegam por indicação de quem já foi atendi
 Me ajuda respondendo uma pesquisa rapidinha? Leva 1 minuto e é só clicar no link: https://crm.infinitum.app.br/public/forms/4df74503-3863-4a01-9a79-ff3000fbd150
 
 Obrigada pela confiança! 💛
-Fernanda
+Fernanda Cordeiro Advocacia
