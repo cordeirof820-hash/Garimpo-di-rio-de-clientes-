@@ -24,7 +24,7 @@ sobre prêmio, CAC de indicação, controle de quem indicou quem.
 
 ## Regra de validade
 
-A recompensa só vale quando o indicado **contratar assessoria em leilão, usucapião ou inventário** (tickets altos). Isenção de IR e demais serviços: agradecimento simples, sem prêmio.
+A recompensa só vale quando o indicado **contratar assessoria em leilão, usucapião, inventário ou distrato imobiliário (rescisão de contrato de imóvel adquirido na planta)** (tickets altos). Isenção de IR e demais serviços: agradecimento simples, sem prêmio.
 
 **Quando pagar:** só depois que o escritório **receber** os honorários do indicado. Caso com honorários de êxito
 (ex.: quitação de financiamento): só após o êxito e o recebimento; se não houver êxito, não há recompensa.

@@ -27,8 +27,8 @@ y-=5*mm
 c.setFont('Times-Bold',11.5); c.setFillColor(TX); c.drawString(L,y,'Seu nome:')
 f.textfield(name='nome',x=L+20*mm,y=y-2.5*mm,width=R-L-20*mm,height=7.5*mm,borderColor=G,fillColor=white,borderWidth=0.8,fontSize=11,fontName='Times-Roman',tooltip='Seu nome')
 y-=13*mm
-y=para('1. Se você indicasse alguém e essa pessoa contratasse assessoria em leilão, usucapião ou inventário, o que você gostaria de ganhar?',y,'Times-Bold',12.5,G)
-y=para('Válido para indicações que contratarem um desses três serviços. A recompensa é entregue depois que o escritório receber os honorários do indicado; nos casos com honorários de êxito, só após o êxito e o recebimento.',y+1*mm,'Times-Italic',10.5,GR)
+y=para('1. Se você indicasse alguém e essa pessoa contratasse assessoria em leilão, usucapião, inventário ou distrato imobiliário (rescisão de contrato de imóvel adquirido na planta), o que você gostaria de ganhar?',y,'Times-Bold',12.5,G)
+y=para('Válido para indicações que contratarem um desses quatro serviços. A recompensa é entregue depois que o escritório receber os honorários do indicado; nos casos com honorários de êxito, só após o êxito e o recebimento.',y+1*mm,'Times-Italic',10.5,GR)
 y-=2*mm
 ops=[('hotel','Um fim de semana em hotel próximo de Curitiba, com pensão completa, para você e um acompanhante'),
      ('dinheiro','R$ 1.500 em dinheiro'),
@@ -44,7 +44,7 @@ for v,t in ops:
     else:
         y=para(t,y,x=L+10*mm)-3.5*mm
 y-=3*mm
-y=para('2. Hoje você conhece alguém que precise de ajuda com leilão de imóvel, usucapião, inventário ou isenção de IR por doença grave?',y,'Times-Bold',12.5,G)
+y=para('2. Hoje você conhece alguém que precise de ajuda com leilão de imóvel, usucapião, inventário, distrato de imóvel na planta ou isenção de IR por doença grave?',y,'Times-Bold',12.5,G)
 y-=2*mm; x=L
 for v,t in [('sim','Sim'),('talvez','Talvez'),('nao','Não no momento')]:
     f.radio(name='conhece',value=v,selected=False,x=x,y=y-2*mm,size=6*mm,buttonStyle='circle',shape='circle',borderColor=G,fillColor=white,textColor=G,borderWidth=1,tooltip=t)

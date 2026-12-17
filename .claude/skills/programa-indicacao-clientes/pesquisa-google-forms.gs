@@ -12,7 +12,7 @@ function criarPesquisaIndicacao() {
   const form = FormApp.create('Fernanda Cordeiro Advocacia | Pesquisa rápida');
   form.setDescription(
     'Obrigada por confiar no escritório! Queremos saber qual forma de agradecimento faz mais sentido ' +
-    'para você caso indique alguém que contrate assessoria em leilão, usucapião ou inventário. Leva 1 minuto.'
+    'para você caso indique alguém que contrate assessoria em leilão, usucapião, inventário ou distrato imobiliário (rescisão de contrato de imóvel adquirido na planta). Leva 1 minuto.'
   );
   form.setCollectEmail(false);
   form.setProgressBar(false);
@@ -21,14 +21,14 @@ function criarPesquisaIndicacao() {
   form.addTextItem().setTitle('Seu nome').setRequired(true);
 
   form.addMultipleChoiceItem()
-    .setTitle('Se você indicasse alguém e essa pessoa contratasse assessoria em leilão, usucapião ou inventário, o que você gostaria de ganhar?')
-    .setHelpText('Válido para indicações que contratarem assessoria em leilão, usucapião ou inventário. A recompensa é entregue depois que o escritório receber os honorários do indicado; nos casos com honorários de êxito, só após o êxito e o recebimento.')
+    .setTitle('Se você indicasse alguém e essa pessoa contratasse assessoria em leilão, usucapião, inventário ou distrato imobiliário (rescisão de contrato de imóvel adquirido na planta), o que você gostaria de ganhar?')
+    .setHelpText('Válido para indicações que contratarem assessoria em leilão, usucapião, inventário ou distrato imobiliário (rescisão de contrato de imóvel adquirido na planta). A recompensa é entregue depois que o escritório receber os honorários do indicado; nos casos com honorários de êxito, só após o êxito e o recebimento.')
     .setChoiceValues(OPCOES)
     .showOtherOption(true) // vira a opção "Outro" com campo para escrever
     .setRequired(true);
 
   form.addMultipleChoiceItem()
-    .setTitle('Hoje você conhece alguém que precise de ajuda com leilão de imóvel, usucapião, inventário ou isenção de IR por doença grave?')
+    .setTitle('Hoje você conhece alguém que precise de ajuda com leilão de imóvel, usucapião, inventário, distrato de imóvel na planta ou isenção de IR por doença grave?')
     .setChoiceValues(['Sim', 'Talvez', 'Não no momento'])
     .setRequired(false);
 
