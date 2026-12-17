@@ -78,6 +78,7 @@ Rascunho, aplicando a skill **formatacao-pecas-fernanda-cordeiro**:
 - Mensagem quinzenal ao cliente com o status, mesmo sem novidade.
 - Criar tarefa no card com prazo e margem; prazos são confirmados pela Dra.
 - Documentos recebidos vão para o Drive usando a skill **drive-usucapiao-extrajudicial**.
+- **Peça aprovada (OK da Dra.) sobe na hora para o Drive**, em Word e PDF, sem perguntar: `Usucapião extrajudicial/<nome do cliente>`. Procurar a pasta do cliente antes; se não existir, criar; se existir, usar a mesma e nunca duplicar. Rascunho com pendência em vermelho não sobe.
 - Se migrar para o judicial: petição inicial de usucapião (CPC, arts. 246, § 3º, e 259, I), com citação dos confrontantes e ciência das Fazendas.
 
 ## Regras de conduta
