@@ -62,6 +62,9 @@ Mensagem de envio (WhatsApp, individual):
 Versão PDF preenchível (campos: nome, prêmio, outro qual, conhece alguém, quem): `indicacao/pesquisa-indicacao.pdf`.
 Opções atuais: hotel com acompanhante | R$ 1.500 em dinheiro | crédito de R$ 2.500 de desconto em honorários | Outro (qual?).
 
+**Formulário em uso (Infinitum):** https://crm.infinitum.app.br/public/forms/4df74503-3863-4a01-9a79-ff3000fbd150
+Cada resposta vira card no POP "Pesquisa de Indicação – Clientes" (fases: 1. Respostas recebidas → 2. Indicou alguém – contatar → 3. Analisada).
+
 ## 4. Controle das indicações
 
 Planilha (ou base Infinitum) com: data | quem indicou | indicado | serviço | fechou? | valor honorários |

@@ -8,13 +8,13 @@ Obrigada pela confiança! 💛
 Fernanda
 
 ---
-Versão com link do Google Forms:
+Versão com link (formulário no Infinitum, respostas caem no POP "Pesquisa de Indicação – Clientes"):
 
 Oi, [nome]! Tudo bem?
 
 Muitos dos clientes do escritório chegam por indicação de quem já foi atendido por nós, e eu quero agradecer quem indicar alguém para assessoria em leilão, usucapião ou inventário, de um jeito que faça sentido para você.
 
-Me ajuda respondendo uma pesquisa rapidinha? Leva 1 minuto e é só clicar no link: [LINK]
+Me ajuda respondendo uma pesquisa rapidinha? Leva 1 minuto e é só clicar no link: https://crm.infinitum.app.br/public/forms/4df74503-3863-4a01-9a79-ff3000fbd150
 
 Obrigada pela confiança! 💛
 Fernanda
